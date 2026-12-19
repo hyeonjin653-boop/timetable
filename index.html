@@ -1518,7 +1518,7 @@
         <!-- 📱 위젯 실시간 피드 (Scriptable iOS 위젯용 Apps Script 웹 앱) -->
         <div class="p-3.5 rounded-2xl bg-pastel-grayBg/70 border border-pastel-grayBorder space-y-2 text-xs">
           <div class="font-bold text-pastel-grayDark flex items-center gap-1.5">📱 위젯 실시간 피드 URL <span class="font-normal text-pastel-grayMuted">(선택 · iOS Scriptable 위젯)</span></div>
-          <p class="text-[11px] text-pastel-grayMuted leading-relaxed">Apps Script 웹 앱(<code class="font-mono">/exec?token=...</code>) 주소를 넣으면 시간표를 바꿀 때마다 아이폰 Scriptable 위젯용 JSON을 자동으로 보내요. 주소(토큰 포함)는 다른 기기·Drive와 동기화되지 않고 <strong>이 브라우저에만</strong> 저장됩니다.</p>
+          <p class="text-[11px] text-pastel-grayMuted leading-relaxed">Apps Script 웹 앱(<code class="font-mono">/exec?token=...</code>) 주소를 넣으면 일정이나 테마를 바꿀 때마다 아이폰 Scriptable 위젯용 JSON을 자동으로 보내요. 주소(토큰 포함)는 다른 기기·Drive와 동기화되지 않고 <strong>이 브라우저에만</strong> 저장됩니다.</p>
           <input id="widgetFeedUrlInput" type="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec?token=..." oninput="onWidgetFeedUrlInput()" class="w-full px-3 py-2 rounded-xl bg-pastel-card border border-pastel-grayBorder focus:outline-none focus:border-pastel-pinkDeep font-mono text-[11px]" />
           <div class="flex items-center justify-between gap-2">
             <span id="widgetFeedStatus" class="text-[11px] text-pastel-grayMuted truncate">아직 설정되지 않음</span>
@@ -1666,37 +1666,134 @@
     // 앱에 내장되는 기본 Google OAuth 클라이언트 ID (비밀 키 아님 — 브라우저에 공개돼도 안전한 공개 식별자)
     const DEFAULT_GOOGLE_CLIENT_ID = '174653286474-9qoocigdpv6m9295s0udc5m2hfecva9b.apps.googleusercontent.com';
 
-    // 카테고리 기본 색 — 채도 낮은 뮤트 파스텔 (크림·모카/세이지 무드에 맞춘 톤)
-    const CATEGORY_STYLES = {
-      '학교 수업': { bg: '#F3EEE7', border: '#C9B8A6', text: '#5E5044' },
-      '과외·알바·약속': { bg: '#EFF1EC', border: '#A9B8A5', text: '#4C5E4D' },
-      '과외': { bg: '#EDF0EE', border: '#9FB4A6', text: '#48604F' },
-      '알바': { bg: '#F1EFEC', border: '#C5BDB4', text: '#5C544D' },
-      '공부': { bg: '#F4EFE9', border: '#CDBBA9', text: '#6A5646' },
-      '운동': { bg: '#EEF0F2', border: '#B2BBC2', text: '#4E5A64' },
-      '약속': { bg: '#F5EFF0', border: '#CFB5BC', text: '#6E4A55' },
-      '기타': { bg: '#F3F2F0', border: '#CFCAC4', text: '#5F5A55' }
+    // 테마별 일정 색 팔레트 — 앱 테마(cream-mocha / sage / pale-blue / dusty-rose)마다
+    // 카테고리 기본 색과 일정별 파스텔 컬러(7종)가 테마 분위기에 맞춰 함께 바뀐다.
+    // (미확정 일정 TENTATIVE_STYLE은 테마와 무관하게 웜 그레이 고정)
+    const THEME_EVENT_PALETTES = {
+      'cream-mocha': {
+        name: '크림·모카',
+        // 웜 크림 / 모카 / 라떼 / 테라코타 톤
+        category: {
+          '학교 수업': { bg: '#F3EEE7', border: '#C9B8A6', text: '#5E5044' },
+          '과외·알바·약속': { bg: '#EFF1EC', border: '#A9B8A5', text: '#4C5E4D' },
+          '과외': { bg: '#EDF0EE', border: '#9FB4A6', text: '#48604F' },
+          '알바': { bg: '#F1EFEC', border: '#C5BDB4', text: '#5C544D' },
+          '공부': { bg: '#F4EFE9', border: '#CDBBA9', text: '#6A5646' },
+          '운동': { bg: '#EEF0F2', border: '#B2BBC2', text: '#4E5A64' },
+          '약속': { bg: '#F5EFF0', border: '#CFB5BC', text: '#6E4A55' },
+          '기타': { bg: '#F3F2F0', border: '#CFCAC4', text: '#5F5A55' }
+        },
+        pastel: {
+          dustyRose: { name: '더스티 로즈', bg: '#F5E9EC', border: '#D9A7B4', text: '#8F5767' },
+          milkPeach: { name: '밀크 피치', bg: '#FAEFE5', border: '#E3BE9E', text: '#93603F' },
+          butterCream: { name: '버터 크림', bg: '#F9F3DF', border: '#DCCB8E', text: '#7E6A33' },
+          sageMint: { name: '세이지 민트', bg: '#EAF1EC', border: '#A9C2AE', text: '#4F6E59' },
+          paleSky: { name: '페일 스카이', bg: '#EAF1F5', border: '#A8C0D1', text: '#48667E' },
+          softLavender: { name: '소프트 라벤더', bg: '#F0EDF6', border: '#BCB0D4', text: '#63558A' },
+          warmGray: { name: '웜 그레이', bg: '#F1EFEC', border: '#C7C0B8', text: '#655C54' }
+        }
+      },
+      'sage': {
+        name: '세이지',
+        // 세이지 / 올리브 / 에크루 / 유칼립투스 톤
+        category: {
+          '학교 수업': { bg: '#F3F1E4', border: '#C6C29C', text: '#5A5B3D' },
+          '과외·알바·약속': { bg: '#EDF3E9', border: '#A8C09A', text: '#455B3E' },
+          '과외': { bg: '#E6F0E7', border: '#93B199', text: '#3E5C49' },
+          '알바': { bg: '#F0EFE1', border: '#BFBA90', text: '#55533A' },
+          '공부': { bg: '#EAF1ED', border: '#96B4A5', text: '#3F6050' },
+          '운동': { bg: '#EDF1E2', border: '#ACBC8A', text: '#4B5E30' },
+          '약속': { bg: '#F4EEE2', border: '#D0BE98', text: '#665736' },
+          '기타': { bg: '#F0F0EA', border: '#C5C6B7', text: '#585A4E' }
+        },
+        pastel: {
+          dustyRose: { name: '더스티 로즈', bg: '#F5EAEA', border: '#D2A9A6', text: '#7D5452' },
+          milkPeach: { name: '밀크 피치', bg: '#F8EFE2', border: '#DCC0A0', text: '#7C5C3E' },
+          butterCream: { name: '버터 크림', bg: '#F6F2D9', border: '#D6CB8B', text: '#6F6836' },
+          sageMint: { name: '세이지 민트', bg: '#E6F0E7', border: '#9ABA9F', text: '#42634E' },
+          paleSky: { name: '페일 스카이', bg: '#E9F0F0', border: '#A3BEC0', text: '#456468' },
+          softLavender: { name: '소프트 라벤더', bg: '#EDECF0', border: '#B4B0C4', text: '#57536E' },
+          warmGray: { name: '웜 그레이', bg: '#EFEEE6', border: '#C4C0AE', text: '#5C594C' }
+        }
+      },
+      'pale-blue': {
+        name: '페일 블루',
+        // 스카이 / 슬레이트 / 라벤더 / 민트 / 쿨 그레이 톤
+        category: {
+          '학교 수업': { bg: '#EAF1F6', border: '#A3BCCE', text: '#3F5C71' },
+          '과외·알바·약속': { bg: '#E6F2EF', border: '#95BFB7', text: '#3A625C' },
+          '과외': { bg: '#E5EEF5', border: '#8FADC6', text: '#3A5C78' },
+          '알바': { bg: '#EDF0F4', border: '#AFB9C7', text: '#49566A' },
+          '공부': { bg: '#ECEDF7', border: '#A5AAD3', text: '#434B7D' },
+          '운동': { bg: '#E7F1F2', border: '#86B2B8', text: '#35606B' },
+          '약속': { bg: '#F0EDF5', border: '#B8AECC', text: '#554B75' },
+          '기타': { bg: '#EFF1F3', border: '#C2C9CE', text: '#566069' }
+        },
+        pastel: {
+          dustyRose: { name: '더스티 로즈', bg: '#F4ECEF', border: '#CDA9B6', text: '#7A5060' },
+          milkPeach: { name: '밀크 피치', bg: '#F7F0E9', border: '#D8BFA8', text: '#7A5E49' },
+          butterCream: { name: '버터 크림', bg: '#F4F3E6', border: '#D0CBA0', text: '#67623F' },
+          sageMint: { name: '세이지 민트', bg: '#E7F2EF', border: '#9BC0BA', text: '#3E635D' },
+          paleSky: { name: '페일 스카이', bg: '#E6F0F7', border: '#9BBBD2', text: '#3E627D' },
+          softLavender: { name: '소프트 라벤더', bg: '#EEEFF7', border: '#AFB4D6', text: '#4C5382' },
+          warmGray: { name: '웜 그레이', bg: '#EFF1F2', border: '#C3C9CE', text: '#565E67' }
+        }
+      },
+      'dusty-rose': {
+        name: '더스티 로즈',
+        // 로즈 / 모브 / 베이지 / 블러시 / 플럼 그레이 톤
+        category: {
+          '학교 수업': { bg: '#F6F1E8', border: '#D2C3AE', text: '#655645' },
+          '과외·알바·약속': { bg: '#F7ECEE', border: '#D3AFB0', text: '#6E4A50' },
+          '과외': { bg: '#F3E3E8', border: '#C795A8', text: '#774456' },
+          '알바': { bg: '#F1E9EC', border: '#C2A6B4', text: '#604A57' },
+          '공부': { bg: '#F1E8E4', border: '#C0A595', text: '#5E4A3E' },
+          '운동': { bg: '#EFEBF0', border: '#B7AEC0', text: '#544C60' },
+          '약속': { bg: '#F8ECE6', border: '#D8B3A0', text: '#7A5242' },
+          '기타': { bg: '#F2EFF0', border: '#C8BFC3', text: '#5A5156' }
+        },
+        pastel: {
+          dustyRose: { name: '더스티 로즈', bg: '#F4E4E9', border: '#CF9FB0', text: '#7B4859' },
+          milkPeach: { name: '밀크 피치', bg: '#F8EDE4', border: '#DBB9A0', text: '#805A41' },
+          butterCream: { name: '버터 크림', bg: '#F6F0E2', border: '#D6C69C', text: '#6F6039' },
+          sageMint: { name: '세이지 민트', bg: '#EEF1EA', border: '#B2BFA9', text: '#4F5F4A' },
+          paleSky: { name: '페일 스카이', bg: '#ECF0F3', border: '#B0C0CB', text: '#4F6575' },
+          softLavender: { name: '소프트 라벤더', bg: '#F0ECF2', border: '#BCB0C8', text: '#5E5172' },
+          warmGray: { name: '웜 그레이', bg: '#F2EFEE', border: '#C8BFBB', text: '#5C5453' }
+        }
+      }
     };
 
-    // 일정별 은은한 파스텔 컬러 피커 (7종)
-    const EVENT_PASTEL_COLORS = {
-      dustyRose: { name: '더스티 로즈', bg: '#F5E9EC', border: '#D9A7B4', text: '#8F5767' },
-      milkPeach: { name: '밀크 피치', bg: '#FAEFE5', border: '#E3BE9E', text: '#93603F' },
-      butterCream: { name: '버터 크림', bg: '#F9F3DF', border: '#DCCB8E', text: '#7E6A33' },
-      sageMint: { name: '세이지 민트', bg: '#EAF1EC', border: '#A9C2AE', text: '#4F6E59' },
-      paleSky: { name: '페일 스카이', bg: '#EAF1F5', border: '#A8C0D1', text: '#48667E' },
-      softLavender: { name: '소프트 라벤더', bg: '#F0EDF6', border: '#BCB0D4', text: '#63558A' },
-      warmGray: { name: '웜 그레이', bg: '#F1EFEC', border: '#C7C0B8', text: '#655C54' }
-    };
+    // 현재 테마의 카테고리/파스텔 팔레트를 가리키는 별칭 (테마 변경 시 applyThemeEventPalette가 교체)
+    let CATEGORY_STYLES = THEME_EVENT_PALETTES['cream-mocha'].category;
+    let EVENT_PASTEL_COLORS = THEME_EVENT_PALETTES['cream-mocha'].pastel;
 
-    // 미확정 / 예정(취소 가능) 일정: 차분한 웜 그레이 + 점선
+    // 미확정 / 예정(취소 가능) 일정: 차분한 웜 그레이 + 점선 (테마와 무관하게 고정)
     const TENTATIVE_STYLE = { bg: '#F0EEEA', border: '#B8B0A6', text: '#6A645C' };
 
-    // 일정 스타일 결정: 미확정 → 웜 그레이, 지정 컬러 → 파스텔, 그 외 → 카테고리 색
-    function getEventVisualStyle(ev) {
+    // 테마 키 정규화 + 해당 테마 일정 팔레트 반환
+    function normalizeThemeKey(theme) {
+      if (THEME_EVENT_PALETTES[theme]) return theme;
+      if (typeof currentTheme !== 'undefined' && THEME_EVENT_PALETTES[currentTheme]) return currentTheme;
+      return 'cream-mocha';
+    }
+    function getThemeEventPalette(theme) {
+      return THEME_EVENT_PALETTES[normalizeThemeKey(theme)] || THEME_EVENT_PALETTES['cream-mocha'];
+    }
+    // 테마가 바뀔 때 현재 테마 팔레트를 CATEGORY_STYLES / EVENT_PASTEL_COLORS에 반영
+    function applyThemeEventPalette(theme) {
+      const pal = getThemeEventPalette(theme);
+      CATEGORY_STYLES = pal.category;
+      EVENT_PASTEL_COLORS = pal.pastel;
+      return pal;
+    }
+
+    // 일정 스타일 결정: 미확정 → 웜 그레이, 지정 컬러 → 테마별 파스텔, 그 외 → 테마별 카테고리 색
+    function getEventVisualStyle(ev, theme) {
       if (ev && ev.isTentative) return TENTATIVE_STYLE;
-      if (ev && ev.pastelColor && EVENT_PASTEL_COLORS[ev.pastelColor]) return EVENT_PASTEL_COLORS[ev.pastelColor];
-      return CATEGORY_STYLES[ev && ev.category] || CATEGORY_STYLES['기타'];
+      const pal = getThemeEventPalette(theme);
+      if (ev && ev.pastelColor && pal.pastel[ev.pastelColor]) return pal.pastel[ev.pastelColor];
+      return pal.category[ev && ev.category] || pal.category['기타'];
     }
 
     // 한국 공휴일 (2025~2027년 월력요항 기준 · 임시공휴일 제외)
@@ -2927,6 +3024,8 @@ create policy "room_update_policy"
       return {
         app: 'pastel-timetable-widget-feed',
         version: 1,
+        // 현재 선택된 앱 테마 — 위젯이 이 값으로 배경·헤더·상태줄·일정 블록 팔레트를 고른다 (개인정보 아님)
+        theme: getSavedTheme(),
         updatedAt: state.updatedAt || '',
         pushedAt: nowIso,
         state: {
@@ -4610,10 +4709,19 @@ create policy "room_update_policy"
     }
 
     // ==================== THEME (기기별 저장: 크림·모카 / 세이지 / 페일 블루 / 더스티 로즈) ====================
+    // 저장된(현재) 테마 키 — 위젯 피드 payload 등에 사용
+    function getSavedTheme() {
+      if (uiPrefs && APP_THEMES.includes(uiPrefs.theme)) return uiPrefs.theme;
+      if (typeof currentTheme !== 'undefined' && APP_THEMES.includes(currentTheme)) return currentTheme;
+      return 'cream-mocha';
+    }
+
     function applyAppTheme(theme) {
       const t = APP_THEMES.includes(theme) ? theme : 'cream-mocha';
       currentTheme = t;
       document.documentElement.setAttribute('data-theme', t);
+      // 테마에 맞춰 일정 블록·파스텔 컬러 팔레트도 함께 교체
+      applyThemeEventPalette(t);
       const sel = document.getElementById('themeSelect');
       if (sel) sel.value = t;
       const meta = document.querySelector('meta[name="theme-color"]');
@@ -4623,11 +4731,20 @@ create policy "room_update_policy"
       }
     }
 
+    // 테마 변경 사실을 화면(시간표 블록·모달 컬러 피커)에 다시 반영
+    function refreshUIAfterThemeChange() {
+      if (document.getElementById('boardTitleInput')) renderAll();
+      if (document.getElementById('evColorPalette')) renderEventColorPalette();
+    }
+
     function setAppTheme(theme) {
       const t = APP_THEMES.includes(theme) ? theme : 'cream-mocha';
       uiPrefs.theme = t;
       saveUiPrefs();
       applyAppTheme(t);
+      refreshUIAfterThemeChange();
+      // 위젯 실시간 피드 URL이 설정돼 있으면 테마 변경도 위젯으로 자동 푸시
+      if (typeof WidgetFeed !== 'undefined' && WidgetFeed && WidgetFeed.isConfigured()) WidgetFeed.schedulePush();
       showToast(`테마를 변경했습니다: ${{ 'cream-mocha': '🤍 크림·모카', 'sage': '🌿 세이지', 'pale-blue': '🩵 페일 블루', 'dusty-rose': '🌸 더스티 로즈' }[t]}`);
     }
 
