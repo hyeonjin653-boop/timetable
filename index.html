@@ -570,6 +570,9 @@
           </div>
         </div>
       </div>
+
+      <!-- 이번 달 예상 수입 (과외·알바 일정에 입력한 건당/시간당 수입 자동 합산) -->
+      <div id="incomeCard" class="lg:col-span-12 bg-pastel-card rounded-2xl border border-pastel-grayBorder px-3 py-2.5 shadow-sm"></div>
     </section>
 
     <!-- ==================== VIEW 1: TIMETABLE + CHECKLIST ==================== -->
@@ -818,6 +821,16 @@
 
         <div id="completedSummary" class="flex flex-wrap items-center gap-1.5 text-[11px]"></div>
 
+        <!-- 예상 평점 시뮬레이션 모드 (미공개 과목에만 임시 예상 등급 · 실제 성적/Drive 저장 안 함) -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 rounded-2xl border border-pastel-grayBorder bg-pastel-grayBg/60 text-xs">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" id="simModeToggleBtn" onclick="toggleSimMode()" class="px-3 py-1.5 rounded-xl font-bold bg-pastel-card border border-pastel-pink text-pastel-pinkText hover:bg-pastel-pinkSoft">🔮 예상 평점 시뮬레이션</button>
+            <span id="simModeHint" class="text-[11px] text-pastel-grayMuted">미공개 과목에 임시 예상 등급을 넣어 예상 평점을 미리 계산해요 (실제 성적은 그대로 유지)</span>
+          </div>
+          <button type="button" id="simResetBtn" onclick="resetSimGrades()" class="hidden px-2.5 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder hover:bg-pastel-pinkSoft text-[11px] font-semibold text-pastel-grayDark">예상 등급 초기화</button>
+        </div>
+        <div id="simSummaryBox" class="hidden"></div>
+
         <form onsubmit="addCompletedCourse(event)" class="grid grid-cols-2 sm:grid-cols-12 gap-2 text-xs bg-pastel-pinkSoft/40 p-3 rounded-2xl border border-pastel-pink">
           <input id="compTitle" type="text" required placeholder="과목명" aria-label="기이수 과목명" class="col-span-2 sm:col-span-3 min-w-0 px-2.5 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
           <input id="compSemester" type="text" required list="semesterOptions" placeholder="학기 (예: 2026-1)" aria-label="이수 학기" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
@@ -997,6 +1010,37 @@
           </div>
         </div>
 
+        <!-- 반복 일정: 특정 날짜만 휴강 / 시간·장소 변경 -->
+        <div id="evExceptionBlock" class="hidden p-3 rounded-2xl bg-pastel-warnSoft/60 border border-pastel-warnBorder space-y-2.5">
+          <div class="font-bold text-pastel-warnText flex items-center gap-1.5">
+            <span>📌 반복 일정 — 특정 날짜만 휴강 / 변경</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[10px] font-semibold text-pastel-grayDark mb-1">적용할 날짜</label>
+              <input id="evExceptionDate" type="date" onchange="onExceptionDateChange()" class="w-full px-2 py-1.5 rounded-xl border border-pastel-grayBorder bg-pastel-card" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-pastel-grayDark mb-1">그날만 시작 시각</label>
+              <select id="evExStart" class="w-full px-2 py-1.5 rounded-xl border border-pastel-grayBorder bg-pastel-card"></select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-pastel-grayDark mb-1">그날만 종료 시각</label>
+              <select id="evExEnd" class="w-full px-2 py-1.5 rounded-xl border border-pastel-grayBorder bg-pastel-card"></select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="evExLocation" type="text" placeholder="그날만 장소 변경 (비우면 원래 장소)" class="px-2.5 py-1.5 rounded-xl border border-pastel-grayBorder bg-pastel-card" />
+            <input id="evExNote" type="text" placeholder="그날만 메모 (예: 휴강 안내)" class="px-2.5 py-1.5 rounded-xl border border-pastel-grayBorder bg-pastel-card" />
+          </div>
+          <p id="evExceptionHint" class="text-[10px] text-pastel-grayMuted leading-relaxed"></p>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="addExcludedDateForEditing()" class="px-3 py-1.5 rounded-xl bg-pastel-dangerSoft border border-pastel-dangerBorder text-pastel-dangerText font-bold text-[11px]">🚫 이 날짜만 휴강(제외)</button>
+            <button type="button" onclick="applyDateOverrideForEditing()" class="px-3 py-1.5 rounded-xl bg-pastel-card border border-pastel-warnBorder text-pastel-warnText font-bold text-[11px]">🕒 이 날짜만 시간·장소 변경 적용</button>
+          </div>
+          <div id="evExceptionList" class="space-y-1.5"></div>
+        </div>
+
         <!-- School Course Fields -->
         <div class="p-3 rounded-2xl bg-pastel-pinkSoft/40 border border-pastel-pink space-y-2.5">
           <label class="flex items-center gap-2 font-bold text-pastel-pinkText cursor-pointer">
@@ -1023,6 +1067,19 @@
         <div id="tutorFieldWrap" class="hidden">
           <label class="block font-semibold text-pastel-grayDark mb-1">과외 학생 이름 (퀴즈 현황 자동 연동)</label>
           <input id="evStudentName" type="text" placeholder="예: 김민수" class="w-full px-3 py-2 rounded-xl border border-pastel-grayBorder" />
+        </div>
+
+        <!-- 💰 수입 (선택): 과외·알바 월 예상 수입 자동 계산 -->
+        <div class="p-3 rounded-2xl bg-pastel-grayBg/60 border border-pastel-grayBorder space-y-2.5">
+          <label class="block font-bold text-pastel-grayDark">💰 건당 / 시간당 수입 (선택, 원)</label>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="evPayAmount" type="number" min="0" step="1000" inputmode="numeric" placeholder="예: 30000" class="w-full px-2.5 py-1.5 rounded-xl border border-pastel-grayBorder bg-pastel-card" />
+            <select id="evPayUnit" class="w-full px-2.5 py-1.5 rounded-xl border border-pastel-grayBorder bg-pastel-card">
+              <option value="per_session">회당 (건당)</option>
+              <option value="hourly">시간당 (시급)</option>
+            </select>
+          </div>
+          <p class="text-[10px] text-pastel-grayMuted leading-relaxed">입력하면 주간·월간 시간표와 요약 카드에 '이 달 예상 수입'이 자동 합산돼요. (휴강·제외한 날짜는 빼고 계산 · 시간당은 그날 수업 시간 기준)</p>
         </div>
 
         <div>
@@ -1921,6 +1978,41 @@ create policy "room_update_policy"
       };
     }
 
+    // 특정 날짜만 휴강/제외(excludedDates): 유효한 YYYY-MM-DD만 중복 제거 후 정렬
+    function normalizeExcludedDates(src) {
+      if (!Array.isArray(src)) return [];
+      const set = new Set();
+      src.forEach(v => { const s = String(v || ''); if (isValidDateStr(s)) set.add(s); });
+      return Array.from(set).sort();
+    }
+
+    // 특정 날짜만 시간/장소 변경(dateOverrides): { 'YYYY-MM-DD': { start, end, location, note } }
+    function normalizeDateOverrides(src) {
+      const out = {};
+      if (!src || typeof src !== 'object' || Array.isArray(src)) return out;
+      Object.keys(src).forEach(ymd => {
+        if (!isValidDateStr(ymd)) return;
+        const o = src[ymd];
+        if (!o || typeof o !== 'object') return;
+        const s = Number(o.start);
+        const e = Number(o.end);
+        let start = Number.isFinite(s) ? Math.min(23.5, Math.max(0, s)) : null;
+        let end = Number.isFinite(e) ? Math.min(24, Math.max(0.5, e)) : null;
+        if (start === null || end === null) return;
+        if (end <= start) {
+          const tmp = start; start = end; end = tmp;
+          if (end <= start) end = Math.min(24, start + 0.5);
+        }
+        out[ymd] = {
+          start,
+          end,
+          location: typeof o.location === 'string' ? o.location.trim() : '',
+          note: typeof o.note === 'string' ? o.note.trim() : ''
+        };
+      });
+      return out;
+    }
+
     function normalizeState(raw) {
       const def = createDefaultState();
       if (!raw || typeof raw !== 'object' || !Array.isArray(raw.plans) || raw.plans.length === 0) {
@@ -2000,6 +2092,10 @@ create policy "room_update_policy"
             lates: Number(ev.lates) || 0,
             maxAbsences: Number(ev.maxAbsences) || 4,
             cancelNote: String(ev.cancelNote || ''),
+            excludedDates: normalizeExcludedDates(ev.excludedDates),
+            dateOverrides: normalizeDateOverrides(ev.dateOverrides),
+            payAmount: Math.max(0, Math.round(Number(ev.payAmount) || 0)),
+            payUnit: ev.payUnit === 'hourly' ? 'hourly' : 'per_session',
             examDate: String(ev.examDate || ''),
             examRoom: String(ev.examRoom || ''),
             examScope: String(ev.examScope || ''),
@@ -3128,6 +3224,8 @@ create policy "room_update_policy"
       const ov = state.overridesByWeek[weekKey]?.[ev.id];
       const day = ov ? Number(ov.day) : Number(ev.day);
       const occDate = addDays(weekMonday, day);
+      // 특정 날짜 하루만 휴강/제외된 날짜는 이 주에서도 비활성
+      if (Array.isArray(ev.excludedDates) && ev.excludedDates.includes(toYMD(occDate))) return false;
       const startDate = parseYMD(ev.recStart);
       const endDate = parseYMD(ev.recEnd);
 
@@ -3163,11 +3261,20 @@ create policy "room_update_policy"
       }
       const weekKey = toYMD(weekMonday);
       const ov = state.overridesByWeek[weekKey]?.[ev.id];
+      const day = ov ? Number(ov.day) : Number(ev.day);
+      const occYmd = toYMD(addDays(weekMonday, day));
+      // 특정 날짜만 시간/장소 변경(dateOverrides)이 있으면 그 날짜만 덮어쓰기
+      const dOv = (ev.dateOverrides && typeof ev.dateOverrides === 'object' && ev.dateOverrides[occYmd]) ? ev.dateOverrides[occYmd] : null;
+      const dStart = dOv ? Number(dOv.start) : NaN;
+      const dEnd = dOv ? Number(dOv.end) : NaN;
       return {
-        day: ov ? Number(ov.day) : Number(ev.day),
-        start: ov ? Number(ov.start) : Number(ev.start),
-        end: ov ? Number(ov.end) : Number(ev.end),
-        isOverridden: Boolean(ov)
+        day,
+        start: (dOv && Number.isFinite(dStart)) ? dStart : (ov ? Number(ov.start) : Number(ev.start)),
+        end: (dOv && Number.isFinite(dEnd)) ? dEnd : (ov ? Number(ov.end) : Number(ev.end)),
+        isOverridden: Boolean(ov),
+        isDateOverridden: Boolean(dOv),
+        dateOverride: dOv || null,
+        occYmd
       };
     }
 
@@ -3177,7 +3284,13 @@ create policy "room_update_policy"
         if (isMultiDayEvent(ev)) {
           expandMultiDayEventForWeek(ev, weekMonday).forEach(segEv => out.push(segEv));
         } else if (isEventActiveInWeek(ev, weekMonday)) {
-          out.push({ ...ev, ...getEffectiveEventSlot(ev, weekMonday) });
+          const slot = getEffectiveEventSlot(ev, weekMonday);
+          const merged = { ...ev, ...slot };
+          if (slot.dateOverride) {
+            if (slot.dateOverride.location) merged.location = slot.dateOverride.location;
+            if (slot.dateOverride.note) merged.memo = slot.dateOverride.note;
+          }
+          out.push(merged);
         }
       });
       return out;
@@ -3310,6 +3423,98 @@ create policy "room_update_policy"
       return `${label} · 남은 ${count}회 (총 ${totalH}h)`;
     }
 
+    // ==================== 과외·알바 월 예상 수입 자동 계산 ====================
+    function getPayUnitLabel(unit) {
+      return unit === 'hourly' ? '시간당' : '회당';
+    }
+
+    function formatWon(n) {
+      const v = Math.round(Number(n) || 0);
+      const sign = v < 0 ? '-' : '';
+      const digits = String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return `${sign}${digits}원`;
+    }
+
+    // 일정 1회 수입: 회당(per_session)은 고정 금액, 시급(hourly)은 그날 수업 시간(시간) × 시급
+    function getEventPayAmount(ev, durationHours) {
+      const pay = Number(ev && ev.payAmount) || 0;
+      if (pay <= 0) return 0;
+      if (ev.payUnit === 'hourly') {
+        const h = Math.max(0, Number(durationHours) || 0);
+        return Math.round(pay * h);
+      }
+      return Math.round(pay);
+    }
+
+    // 해당 연·월에 실제로 잡힌 수입 일정(반복 횟수 − 휴강 제외 + 단일 일정)의 총 예상 수입과 건수
+    function getMonthIncomeSummary(year, month, plan = null) {
+      const thePlan = plan || getActivePlan();
+      const monthStart = new Date(year, month, 1);
+      const monthEnd = new Date(year, month + 1, 0);
+      const items = [];
+      let total = 0;
+      let count = 0;
+      (thePlan.events || []).forEach(ev => {
+        const pay = Number(ev && ev.payAmount) || 0;
+        if (pay <= 0) return;
+        if (isMultiDayEvent(ev)) {
+          const s = parseYMD(ev.multiStartDate), e = parseYMD(ev.multiEndDate);
+          if (!s || !e || s < monthStart || s > monthEnd) return;
+          const totalDays = getMultiDayTotalDays(ev);
+          const hours = Math.max(0, (totalDays - 1) * 24 - clampHourValue(ev.start, 0, 24) + clampHourValue(ev.end, 0, 24));
+          const amount = getEventPayAmount(ev, hours);
+          if (amount <= 0) return;
+          total += amount;
+          count += 1;
+          items.push({ ev, ymd: toYMD(s), amount });
+          return;
+        }
+        const occs = getEventOccurrenceSegments(ev, monthStart, monthEnd);
+        occs.forEach(occ => {
+          if (Array.isArray(ev.excludedDates) && ev.excludedDates.includes(occ.ymd)) return;
+          const amount = getEventPayAmount(ev, occ.end - occ.start);
+          if (amount <= 0) return;
+          total += amount;
+          count += 1;
+          items.push({ ev, ymd: occ.ymd, amount });
+        });
+      });
+      items.sort((a, b) => a.ymd.localeCompare(b.ymd));
+      return { year, month, total: Math.round(total), count, items };
+    }
+
+    // 주간·월간 상단 요약 카드용 HTML (수입이 없으면 조용히 '수입 미설정' 한 줄)
+    function renderIncomeCardHtml(year, month) {
+      const sum = getMonthIncomeSummary(year, month);
+      const label = `${year}년 ${month + 1}월 예상 수입`;
+      if (!sum.count) {
+        return `
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-pastel-grayMuted">
+            <span>💰</span>
+            <span class="font-semibold text-pastel-grayDark">${label}</span>
+            <span>· 수입 미설정</span>
+            <span class="hidden sm:inline text-[10px]">(일정 수정 → 💰 건당/시간당 수입을 입력하면 자동 계산돼요)</span>
+          </div>`;
+      }
+      const chips = sum.items.slice(0, 6).map(it => `
+        <span class="inline-flex items-center gap-1 max-w-[210px] px-2 py-0.5 rounded-full bg-pastel-card border border-pastel-grayBorder text-[10px] font-semibold text-pastel-grayDark">
+          <span class="truncate">${escapeHtml(it.ev.title)}</span>
+          <span class="text-pastel-pinkText font-bold whitespace-nowrap">${escapeHtml(formatWon(it.amount))}</span>
+        </span>`).join('');
+      const more = sum.items.length > 6 ? `<span class="text-[10px] text-pastel-grayMuted">+${sum.items.length - 6}건</span>` : '';
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2 w-full">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-8 h-8 rounded-xl bg-pastel-pinkSoft border border-pastel-pink flex items-center justify-center text-sm shrink-0">💰</span>
+            <div class="min-w-0">
+              <div class="text-[10px] text-pastel-grayMuted font-semibold">${label}</div>
+              <div class="text-base font-extrabold text-pastel-pinkText leading-tight">${escapeHtml(formatWon(sum.total))} <span class="text-[11px] font-semibold text-pastel-grayMuted">· 총 ${sum.count}건</span></div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1 flex-1 justify-end">${chips}${more}</div>
+        </div>`;
+    }
+
     // ==================== FORM TIME SELECTS ====================
     function populateTimeSelects(multiDay = false) {
       const startSel = document.getElementById('evStart');
@@ -3420,6 +3625,13 @@ create policy "room_update_policy"
         mini.innerHTML = `
           <span>학점 <strong class="text-pastel-pinkText">${total}</strong> / ${Number(state.targetCredits)} (${pct}%) · 전공 ${major} · 교양 ${gen}</span>
           <span>공강 <strong class="text-pastel-pinkText">${escapeHtml(freeWeekdays.length ? freeWeekdays.join('·') : '없음')}</strong></span>`;
+      }
+
+      // 주간 시간표 상단: 보고 있는 주(목요일 기준 월)의 예상 수입 카드
+      const incomeEl = document.getElementById('incomeCard');
+      if (incomeEl) {
+        const viewedMonthDate = addDays(currentWeekMonday, 3);
+        incomeEl.innerHTML = renderIncomeCardHtml(viewedMonthDate.getFullYear(), viewedMonthDate.getMonth());
       }
     }
 
@@ -3668,7 +3880,7 @@ create policy "room_update_policy"
                   ${isTentative ? `<span class="shrink-0 px-1 py-[1px] rounded-md bg-pastel-card/85 border border-dashed text-[8px] font-extrabold leading-tight">예정</span>` : ''}
                   <span class="ev-title font-bold text-[11px] leading-[1.25] ${height >= 70 ? 'line-clamp-3' : 'line-clamp-2'} ${isDone ? 'line-through' : ''}">${escapeHtml(ev.title)}</span>
                 </div>
-                <span class="hidden sm:inline text-[9px] shrink-0">${isTentative ? '⏳' : isMultiSeg ? '🌙' : (ev.isFixed ? '🔒' : '🔄')}${ev.isOverridden ? '⏱' : ''}</span>
+                <span class="hidden sm:inline text-[9px] shrink-0">${isTentative ? '⏳' : isMultiSeg ? '🌙' : (ev.isFixed ? '🔒' : '🔄')}${ev.isOverridden ? '⏱' : ''}${ev.isDateOverridden ? '📌' : ''}</span>
               </div>
               ${locPillHtml}
               ${timeSubHtml}
@@ -3775,6 +3987,7 @@ create policy "room_update_policy"
                     <span class="px-2 py-0.5 rounded-lg bg-pastel-card/85 text-[10px] font-bold">${escapeHtml(timeBadgeText)}</span>
                     <span class="text-[10px] font-semibold opacity-80">${escapeHtml(ev.category)} ${isTentative ? '⏳ 예정' : isMultiSeg ? '🌙 연속' : (ev.isFixed ? '🔒' : '🔄')}</span>
                     ${ev.isOverridden ? '<span class="text-[10px] font-bold text-pastel-warnText">⏱임시이동</span>' : ''}
+                    ${ev.isDateOverridden ? '<span class="text-[10px] font-bold text-pastel-warnText">📌이 날짜만 변경</span>' : ''}
                   </div>
                   <div class="font-bold text-sm mt-1 ${isDone ? 'line-through' : ''}">${escapeHtml(ev.title)}</div>
                   ${multiInfo}
@@ -3998,7 +4211,7 @@ create policy "room_update_policy"
           const isRec = isRecurringEvent(ev);
           const examMark = ev.isSchool && ev.examDate === ymd ? '🔥 ' : '';
           const multiMark = isMultiDayEvent(ev) ? '🌙 ' : '';
-          const label = `${examMark}${multiMark}${isTent ? '예정 · ' : ''}${ev.title}`;
+          const label = `${examMark}${multiMark}${ev.isDateOverridden ? '📌 ' : ''}${isTent ? '예정 · ' : ''}${ev.title}`;
           return `<button type="button" data-action="open-event" data-event-id="${escapeHtml(ev.id)}" class="w-full text-left truncate rounded-md px-1 py-[1px] text-[9px] sm:text-[10px] font-bold leading-tight hover:brightness-95 ${isTent ? 'tentative-block' : ''} ${isRec ? 'opacity-85' : ''}" style="background-color:${st.bg}; border:1px solid ${st.border}; color:${st.text};${isTent ? ' border-style:dashed;' : ''}" title="${escapeHtml(ev.title)}">${escapeHtml(label)}</button>`;
         }).join('');
         const moreCount = shown.length - maxChips;
@@ -4033,6 +4246,7 @@ create policy "room_update_policy"
         if (isTent) tags.push('⏳ 예정');
         if (isMulti) tags.push(`🌙 ${getMultiDayBadgeText(ev)}`);
         if (isRec) tags.push(ev.recurrence === 'biweekly' ? '격주 반복' : '매주 반복');
+        if (ev.isDateOverridden) tags.push('📌 이 날짜만 변경');
         if (isExam) tags.push('🔥 시험');
         return `
           <button type="button" data-action="open-event" data-event-id="${escapeHtml(ev.id)}" class="w-full text-left p-2.5 rounded-xl border ${isTent ? 'tentative-block' : ''} hover:shadow-sm transition-all flex items-start gap-2" style="background-color:${st.bg}; border-color:${st.border}; color:${st.text};">
@@ -4067,6 +4281,7 @@ create policy "room_update_policy"
             <button type="button" onclick="openMonthDayAddModal('${selectedMonthDayYmd}')" class="px-2.5 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white text-[11px] font-bold">＋ 이 날 일정 추가</button>
           </div>
         </div>
+        <div class="bg-pastel-card rounded-2xl border border-pastel-grayBorder shadow-sm px-3.5 py-2.5">${renderIncomeCardHtml(y, m)}</div>
         <div class="bg-pastel-card rounded-3xl border border-pastel-grayBorder shadow-sm overflow-hidden">
           <div class="grid grid-cols-7 bg-pastel-grayBg/70 text-[10px] sm:text-[11px] font-bold text-pastel-grayDark border-b border-pastel-grayBorder">
             ${DAYS.map((d, i) => `<div class="py-1.5 text-center border-r last:border-r-0 border-pastel-grayBorder ${i >= 5 ? 'text-pastel-grayMuted' : ''}">${d}</div>`).join('')}
@@ -4663,6 +4878,45 @@ create policy "room_update_policy"
     let editingRequiredId = null;
     let pendingMoveReqId = null;
 
+    // ==================== 예상 평점 시뮬레이션 (기기 로컬 전용 · state/Drive에 저장하지 않음) ====================
+    // 실제 completedCourses.grade('미공개')는 건드리지 않고, 별도 simGrades 맵에만 임시 예상 등급을 둔다.
+    const SIM_STORE_KEY = 'pastel_timetable_sim_v1';
+    const SIM_GRADE_OPTIONS = Object.keys(GRADE_POINTS);
+    let simMode = false;
+    let simGrades = {};
+
+    function loadSimStore() {
+      try {
+        const raw = localStorage.getItem(SIM_STORE_KEY);
+        const p = raw ? JSON.parse(raw) : {};
+        simMode = Boolean(p && p.on);
+        const g = (p && p.grades && typeof p.grades === 'object') ? p.grades : {};
+        const out = {};
+        Object.keys(g).forEach(k => {
+          const v = String(g[k] || '').trim().toUpperCase();
+          if (Object.prototype.hasOwnProperty.call(GRADE_POINTS, v)) out[k] = v;
+        });
+        simGrades = out;
+      } catch (e) {
+        simMode = false;
+        simGrades = {};
+      }
+    }
+
+    function saveSimStore() {
+      try {
+        const clean = {};
+        Object.keys(simGrades || {}).forEach(k => {
+          const v = String(simGrades[k] || '').trim().toUpperCase();
+          if (Object.prototype.hasOwnProperty.call(GRADE_POINTS, v)) clean[k] = v;
+        });
+        if (!Object.keys(clean).length && !simMode) localStorage.removeItem(SIM_STORE_KEY);
+        else localStorage.setItem(SIM_STORE_KEY, JSON.stringify({ on: Boolean(simMode), grades: clean }));
+      } catch (e) {}
+    }
+
+    loadSimStore();
+
     function formatCredits(n) {
       const v = Number(n) || 0;
       return Number.isInteger(v) ? String(v) : String(Math.round(v * 10) / 10);
@@ -4769,6 +5023,87 @@ create policy "room_update_policy"
       return (typeof gpa === 'number' && isFinite(gpa)) ? `${gpa.toFixed(2)} / ${GPA_MAX.toFixed(2)}` : DEFAULT_GRADE;
     }
 
+    // 예상 평점 계산: 확정 성적 없는 과목(미공개)에만 simGrades의 임시 등급을 덧씌워 전체/학기별 평점 계산
+    function getSimulatedGpaSummary(courses, sim) {
+      const list = Array.isArray(courses) ? courses : [];
+      const map = (sim && typeof sim === 'object') ? sim : {};
+      let gradedCredits = 0, weighted = 0, gradedCount = 0, simCredits = 0, simCount = 0;
+      const bySemester = {};
+      list.forEach(c => {
+        const semKey = String((c && c.semester) || '').trim();
+        if (!bySemester[semKey]) bySemester[semKey] = { gradedCredits: 0, weighted: 0, gradedCount: 0, simCredits: 0 };
+        const actual = normalizeGrade(c && c.grade);
+        let eff = actual;
+        let isSim = false;
+        // 임시 예상 등급은 실제 성적이 아직 '미공개'인 과목에만 적용 (P/NP 등 확정 성적은 그대로)
+        if (actual === DEFAULT_GRADE) {
+          const guess = normalizeGrade(map[c && c.id]);
+          if (Object.prototype.hasOwnProperty.call(GRADE_POINTS, guess)) { eff = guess; isSim = true; }
+        }
+        if (!Object.prototype.hasOwnProperty.call(GRADE_POINTS, eff)) return;
+        const cr = Number(c && c.credits) || 0;
+        if (cr <= 0) return;
+        const pts = GRADE_POINTS[eff] * cr;
+        weighted += pts;
+        gradedCredits += cr;
+        gradedCount += 1;
+        bySemester[semKey].weighted += pts;
+        bySemester[semKey].gradedCredits += cr;
+        bySemester[semKey].gradedCount += 1;
+        if (isSim) {
+          simCredits += cr;
+          simCount += 1;
+          bySemester[semKey].simCredits += cr;
+        }
+      });
+      Object.keys(bySemester).forEach(k => {
+        const sem = bySemester[k];
+        sem.gradedCredits = Math.round(sem.gradedCredits * 10) / 10;
+        sem.simCredits = Math.round(sem.simCredits * 10) / 10;
+        sem.gpa = sem.gradedCredits > 0 ? Math.round((sem.weighted / sem.gradedCredits) * 100) / 100 : null;
+        delete sem.weighted;
+      });
+      gradedCredits = Math.round(gradedCredits * 10) / 10;
+      simCredits = Math.round(simCredits * 10) / 10;
+      return {
+        hasGraded: gradedCredits > 0,
+        gradedCount,
+        gradedCredits,
+        simCredits,
+        simCount,
+        gpa: gradedCredits > 0 ? Math.round((weighted / gradedCredits) * 100) / 100 : null,
+        bySemester
+      };
+    }
+
+    function toggleSimMode(force) {
+      simMode = typeof force === 'boolean' ? force : !simMode;
+      if (!simMode) simGrades = {};   // 끄면 원래 '미공개' 상태로 되돌림
+      saveSimStore();
+      renderCompletedCourses();
+      showToast(simMode ? '예상 평점 시뮬레이션 ON — 미공개 과목 옆 [예상]에서 임시 등급을 골라 보세요.' : '예상 평점 시뮬레이션을 껐습니다. 실제 성적만 표시합니다.');
+    }
+
+    function resetSimGrades() {
+      simGrades = {};
+      saveSimStore();
+      renderCompletedCourses();
+      showToast('예상 등급을 초기화했습니다. (실제 성적·미공개 과목은 그대로)');
+    }
+
+    function setSimGrade(courseId, value) {
+      if (!simMode) return;
+      const v = String(value || '').trim();
+      if (!v) delete simGrades[courseId];
+      else {
+        const g = v.toUpperCase();
+        if (Object.prototype.hasOwnProperty.call(GRADE_POINTS, g)) simGrades[courseId] = g;
+        else delete simGrades[courseId];
+      }
+      saveSimStore();
+      renderCompletedCourses();
+    }
+
     // 기이수 목록 기준 학점 합산: 총학점 / 전공(전공필수·전공선택) / 교양(교양필수·교양선택) / 기타(학문의기초·일반선택)
     function getCompletedCreditsSummary() {
       const list = Array.isArray(state.completedCourses) ? state.completedCourses : [];
@@ -4805,16 +5140,59 @@ create policy "room_update_policy"
 
       const s = getCompletedCreditsSummary();
       const gpa = getCompletedGpaSummary(list);
+      const sim = getSimulatedGpaSummary(list, simGrades);
       const g = state.graduation || {};
       const sumEl = document.getElementById('completedSummary');
       if (sumEl) {
         sumEl.innerHTML = `
           <span class="px-2 py-0.5 rounded-full bg-pastel-pinkSoft text-pastel-pinkText border border-pastel-pink font-bold">${s.count}과목 · ${formatCredits(s.total)}학점</span>
           <span class="px-2 py-0.5 rounded-full bg-pastel-card text-pastel-grayDark border border-pastel-pink font-bold">전체 평점 <strong class="text-pastel-pinkText">${formatGpa(gpa.gpa)}</strong>${gpa.hasGraded ? ` <span class="text-pastel-grayMuted font-normal">(산출 ${formatCredits(gpa.gradedCredits)}학점)</span>` : ''}</span>
+          ${simMode ? `<span class="px-2 py-0.5 rounded-full bg-pastel-pinkSoft text-pastel-pinkText border border-pastel-pink font-bold">🔮 예상 전체 평점 <strong>${formatGpa(sim.gpa)}</strong>${sim.simCount ? ` <span class="font-normal">(예상 ${sim.simCount}과목 · ${formatCredits(sim.simCredits)}학점 포함)</span>` : ''}</span>` : ''}
           <span class="px-2 py-0.5 rounded-full bg-pastel-card text-pastel-grayDark border border-pastel-grayBorder">전공 <strong>${formatCredits(s.major)}</strong></span>
           <span class="px-2 py-0.5 rounded-full bg-pastel-card text-pastel-grayDark border border-pastel-grayBorder">교양 <strong>${formatCredits(s.gen)}</strong></span>
           <span class="px-2 py-0.5 rounded-full bg-pastel-card text-pastel-grayMuted border border-pastel-grayBorder">기타(학문의기초·일반선택) <strong>${formatCredits(s.other)}</strong></span>
           <span class="text-pastel-grayMuted ml-1">→ 시뮬레이터 입력값: 총 <strong>${formatCredits(g.earnedTotal)}</strong> · 전공 <strong>${formatCredits(g.earnedMajor)}</strong> · 교양 <strong>${formatCredits(g.earnedGen)}</strong></span>`;
+      }
+
+      // 시뮬레이션 모드 토글 버튼·힌트·초기화 버튼 상태
+      const simToggleBtn = document.getElementById('simModeToggleBtn');
+      if (simToggleBtn) {
+        simToggleBtn.className = simMode
+          ? 'px-3 py-1.5 rounded-xl font-bold bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white shadow-sm'
+          : 'px-3 py-1.5 rounded-xl font-bold bg-pastel-card border border-pastel-pink text-pastel-pinkText hover:bg-pastel-pinkSoft';
+        simToggleBtn.textContent = simMode ? '🔮 예상 평점 시뮬레이션 ON' : '🔮 예상 평점 시뮬레이션';
+      }
+      const simHintEl = document.getElementById('simModeHint');
+      if (simHintEl) simHintEl.textContent = simMode
+        ? '미공개 과목 옆 [🔮 예상 …]에서 임시 등급을 골라 보세요 · 실제 성적은 바뀌지 않아요'
+        : '미공개 과목에 임시 예상 등급을 넣어 예상 평점을 미리 계산해요 (실제 성적은 그대로 유지)';
+      const simResetBtn = document.getElementById('simResetBtn');
+      if (simResetBtn) simResetBtn.classList.toggle('hidden', !simMode);
+      const simBox = document.getElementById('simSummaryBox');
+      if (simBox) {
+        if (!simMode) {
+          simBox.classList.add('hidden');
+          simBox.innerHTML = '';
+        } else {
+          simBox.classList.remove('hidden');
+          const simSemKeys = Object.keys(sim.bySemester || {}).filter(k => sim.bySemester[k].simCredits > 0).sort((a, b) => b.localeCompare(a, 'en', { numeric: true }));
+          const semChips = simSemKeys.map(k => {
+            const semSim = sim.bySemester[k];
+            const semAct = (gpa.bySemester && gpa.bySemester[k]) || { gpa: null };
+            return `<span class="px-2 py-0.5 rounded-full bg-pastel-card border border-pastel-pink text-pastel-grayDark font-semibold">${escapeHtml(formatTermLabel(k))} 예상 <strong class="text-pastel-pinkText">${formatGpa(semSim.gpa)}</strong> <span class="text-pastel-grayMuted font-normal">(확정 ${formatGpa(semAct.gpa)} · 예상 ${formatCredits(semSim.simCredits)}학점 포함)</span></span>`;
+          }).join('');
+          simBox.innerHTML = `
+            <div class="p-3.5 rounded-2xl border border-pastel-pink bg-pastel-pinkSoft/40 space-y-2 text-xs">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-pastel-pinkText">🔮 예상 전체 평점</span>
+                <span class="text-lg font-extrabold text-pastel-pinkText">${sim.simCount ? formatGpa(sim.gpa) : '—'}</span>
+                <span class="text-[11px] text-pastel-grayMuted">확정 평점 ${formatGpa(gpa.gpa)} (확정 ${formatCredits(gpa.gradedCredits)}학점)${sim.simCount ? ` + 예상 ${sim.simCount}과목 · ${formatCredits(sim.simCredits)}학점` : ''}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                ${semChips || `<span class="text-pastel-grayMuted">미공개 과목 옆 [🔮 예상 …]에서 등급을 고르면 학기별 예상 평점도 함께 계산돼요. (임시 값은 이 기기에만 저장되고 Drive·실제 성적에는 저장되지 않아요)</span>`}
+              </div>
+            </div>`;
+        }
       }
 
       if (!list.length) {
@@ -4838,6 +5216,7 @@ create policy "room_update_policy"
         const items = groups.get(key);
         const semTotal = Math.round(items.reduce((a, c) => a + (Number(c.credits) || 0), 0) * 10) / 10;
         const semGpa = (gpa.bySemester && gpa.bySemester[key]) || { gpa: null, gradedCredits: 0 };
+        const simSemGpa = (sim.bySemester && sim.bySemester[key]) || { gpa: null, simCredits: 0 };
         return `
           <div class="space-y-1.5">
             <div class="flex items-center justify-between gap-2 px-1 flex-wrap">
@@ -4845,6 +5224,7 @@ create policy "room_update_policy"
                 <span class="px-2 py-0.5 rounded-lg bg-pastel-pinkSoft text-pastel-pinkText border border-pastel-pink text-[11px] font-bold">${escapeHtml(formatTermLabel(key))}</span>
                 <span class="text-[11px] text-pastel-grayMuted">${items.length}과목 · ${formatCredits(semTotal)}학점</span>
                 <span class="px-2 py-0.5 rounded-full border text-[11px] font-semibold ${semGpa.gradedCredits ? 'bg-pastel-okSoft text-pastel-okText border-pastel-okBorder' : 'bg-pastel-grayBg text-pastel-grayMuted border-dashed border-pastel-grayBorder'}" title="${escapeHtml(formatTermLabel(key))} 평점">평점 ${formatGpa(semGpa.gpa)}${semGpa.gradedCredits ? ` <span class="font-normal">(산출 ${formatCredits(semGpa.gradedCredits)}학점)</span>` : ''}</span>
+                ${simMode && simSemGpa.simCredits > 0 ? `<span class="px-2 py-0.5 rounded-full border text-[11px] font-semibold bg-pastel-pinkSoft text-pastel-pinkText border-pastel-pink" title="${escapeHtml(formatTermLabel(key))} 예상 평점">🔮 예상 평점 ${formatGpa(simSemGpa.gpa)} <span class="font-normal">(예상 ${formatCredits(simSemGpa.simCredits)}학점 포함)</span></span>` : ''}
               </div>
             </div>
             <div class="space-y-1.5">${items.map(renderCompletedCourseRow).join('')}</div>
@@ -4875,8 +5255,13 @@ create policy "room_update_policy"
             <span class="px-1.5 py-0.5 rounded-md border text-[10px] font-bold ${courseTypeBadgeClass(c.courseType)}">${escapeHtml(c.courseType || '구분 없음')}</span>
             <span class="px-1.5 py-0.5 rounded-md bg-pastel-card border border-pastel-grayBorder text-[10px] font-semibold text-pastel-grayDark">${formatCredits(c.credits)}학점</span>
             ${c.note ? `<span class="text-[10px] text-pastel-grayMuted">${escapeHtml(c.note)}</span>` : ''}
+            ${simMode && simGrades[c.id] && normalizeGrade(c.grade) === DEFAULT_GRADE ? `<span class="px-1.5 py-0.5 rounded-md bg-pastel-pinkSoft text-pastel-pinkText border border-dashed border-pastel-pinkMid text-[10px] font-bold">🔮 예상 ${escapeHtml(simGrades[c.id])} 적용 중</span>` : ''}
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
+          <div class="flex items-center gap-1.5 shrink-0 flex-wrap justify-end">
+            ${simMode && normalizeGrade(c.grade) === DEFAULT_GRADE ? `<select data-action="set-sim-grade" data-id="${escapeHtml(c.id)}" aria-label="${escapeHtml(c.title)} 예상 등급" title="임시 예상 등급 — 시뮬레이션 전용 (실제 성적 아님)" class="px-2 py-1 rounded-xl border border-dashed border-pastel-pinkMid bg-pastel-card text-[11px] font-bold text-pastel-pinkText cursor-pointer">
+              <option value="">🔮 예상 …</option>
+              ${SIM_GRADE_OPTIONS.map(g => `<option value="${g}" ${simGrades[c.id] === g ? 'selected' : ''}>${g} (${GRADE_POINTS[g].toFixed(1)})</option>`).join('')}
+            </select>` : ''}
             <select data-action="set-completed-grade" data-id="${escapeHtml(c.id)}" aria-label="${escapeHtml(c.title)} 성적" title="성적 바로 선택" class="px-2 py-1 rounded-xl border text-[11px] font-bold cursor-pointer ${gradeBadgeClass(c.grade)}">${gradeOptionsHtml(c.grade)}</select>
             <button type="button" data-action="edit-completed" data-id="${escapeHtml(c.id)}" class="px-2.5 py-1 rounded-xl bg-pastel-card border border-pastel-grayBorder hover:bg-pastel-pinkSoft text-[11px] font-semibold text-pastel-grayDark">수정</button>
             <button type="button" data-action="del-completed" data-id="${escapeHtml(c.id)}" class="px-2.5 py-1 rounded-xl bg-pastel-card border border-pastel-grayBorder hover:text-pastel-danger text-[11px]">삭제</button>
@@ -4938,6 +5323,10 @@ create policy "room_update_policy"
       item.credits = Number.isFinite(credits) && credits >= 0 ? credits : 0;
       item.grade = normalizeGrade(val('grade'));
       item.note = val('note').trim();
+      if (Object.prototype.hasOwnProperty.call(GRADE_POINTS, item.grade) && simGrades[item.id]) {
+        delete simGrades[item.id];
+        saveSimStore();
+      }
       editingCompletedId = null;
       saveState();
       renderSimulator();
@@ -4950,6 +5339,11 @@ create policy "room_update_policy"
       const g = normalizeGrade(grade);
       if (normalizeGrade(item.grade) === g) return;
       item.grade = g;
+      // 실제 성적이 생기면 더 이상 필요 없는 임시 예상 등급은 정리
+      if (Object.prototype.hasOwnProperty.call(GRADE_POINTS, g) && simGrades[id]) {
+        delete simGrades[id];
+        saveSimStore();
+      }
       saveState();
       renderSimulator();
       showToast(`'${item.title}' 성적을 '${g}'(으)로 설정했습니다.`);
@@ -4959,6 +5353,7 @@ create policy "room_update_policy"
       const item = (state.completedCourses || []).find(c => c.id === id);
       state.completedCourses = (state.completedCourses || []).filter(c => c.id !== id);
       if (editingCompletedId === id) editingCompletedId = null;
+      if (simGrades[id]) { delete simGrades[id]; saveSimStore(); }
       saveState();
       renderSimulator();
       if (item) showToast(`'${item.title}' 과목을 기이수 목록에서 삭제했습니다.`);
@@ -5285,6 +5680,25 @@ create policy "room_update_policy"
       onRecurrenceChange();
       toggleSchoolFields();
       document.getElementById('tutorFieldWrap').classList.toggle('hidden', !['과외', '과외·알바·약속'].includes(document.getElementById('evCategory').value));
+
+      // 💰 수입(선택) 필드 초기화
+      const payAmountEl = document.getElementById('evPayAmount');
+      const payUnitEl = document.getElementById('evPayUnit');
+      if (payAmountEl) payAmountEl.value = (isEdit && Number(preset.payAmount) > 0) ? String(Math.round(Number(preset.payAmount))) : '';
+      if (payUnitEl) payUnitEl.value = (isEdit && preset.payUnit === 'hourly') ? 'hourly' : 'per_session';
+
+      // 📌 반복 일정 예외(특정 날짜만 휴강/변경) 패널 초기화
+      populateExceptionTimeSelects();
+      const exBlock = document.getElementById('evExceptionBlock');
+      const repeatForExcept = isEdit && !isMultiDayEvent(preset) && ['weekly', 'biweekly'].includes(preset.recurrence || 'weekly');
+      if (exBlock) exBlock.classList.toggle('hidden', !repeatForExcept);
+      if (repeatForExcept) {
+        const slot0 = getEffectiveEventSlot(preset, currentWeekMonday);
+        const defYmd = toYMD(addDays(currentWeekMonday, slot0.day));
+        const exDateEl = document.getElementById('evExceptionDate');
+        if (exDateEl) exDateEl.value = defYmd;
+        onExceptionDateChange();
+      }
       openModalById('eventModal');
     }
 
@@ -5371,6 +5785,184 @@ create policy "room_update_policy"
         endInput.value = '';
         onRecStartDateChange();
       }
+      const exBlock = document.getElementById('evExceptionBlock');
+      if (exBlock) {
+        const id = document.getElementById('evId').value;
+        const ev = id ? getActivePlan().events.find(e => e.id === id) : null;
+        exBlock.classList.toggle('hidden', !(ev && !isMultiDayEvent(ev) && (rec === 'weekly' || rec === 'biweekly')));
+      }
+    }
+
+    // ==================== 반복 일정 특정 날짜만 휴강 / 시간·장소 변경 ====================
+    function populateExceptionTimeSelects() {
+      const startSel = document.getElementById('evExStart');
+      const endSel = document.getElementById('evExEnd');
+      if (!startSel || !endSel) return;
+      let startOpts = '';
+      let endOpts = '';
+      for (let h = 0; h < 24; h += 0.5) startOpts += `<option value="${h}">${formatHour(h)}</option>`;
+      for (let h = 0.5; h <= 24; h += 0.5) endOpts += `<option value="${h}">${formatHour(h)}</option>`;
+      startSel.innerHTML = startOpts;
+      endSel.innerHTML = endOpts;
+    }
+
+    function getEditingEvent() {
+      const id = document.getElementById('evId').value;
+      return id ? (getActivePlan().events.find(e => e.id === id) || null) : null;
+    }
+
+    function formatYmdDayLabel(ymd) {
+      const d = parseYMD(ymd);
+      if (!d) return String(ymd || '');
+      return `${d.getMonth() + 1}/${d.getDate()} (${DAYS[(d.getDay() + 6) % 7]})`;
+    }
+
+    // 해당 날짜가 이 반복 일정의 정상 발생일인지 (요일·시작일·종료일·격주 주기)
+    function isEventOccurrenceOnDate(ev, ymd) {
+      if (!ev || !isValidDateStr(ymd) || isMultiDayEvent(ev)) return false;
+      const d = parseYMD(ymd);
+      const dow = (d.getDay() + 6) % 7;
+      if (dow !== Number(ev.day)) return false;
+      const startD = parseYMD(ev.recStart);
+      const endD = parseYMD(ev.recEnd);
+      if (ev.recurrence === 'once') return startD ? toYMD(startD) === ymd : false;
+      if (startD && d < startD) return false;
+      if (endD && d > endD) return false;
+      if (ev.recurrence === 'biweekly') {
+        const anchorMonday = startD ? getMondayOfDate(startD) : getMondayOfDate(new Date());
+        const monday = getMondayOfDate(d);
+        const diffWeeks = Math.round((monday - anchorMonday) / (7 * 86400000));
+        return Math.abs(diffWeeks) % 2 === 0;
+      }
+      return true;
+    }
+
+    function renderEventExceptionList() {
+      const listEl = document.getElementById('evExceptionList');
+      const hintEl = document.getElementById('evExceptionHint');
+      const id = document.getElementById('evId').value;
+      const ev = id ? getActivePlan().events.find(e => e.id === id) : null;
+      if (!listEl || !ev) return;
+      const exDates = Array.isArray(ev.excludedDates) ? ev.excludedDates.slice().sort() : [];
+      const ovMap = (ev.dateOverrides && typeof ev.dateOverrides === 'object') ? ev.dateOverrides : {};
+      const ovDates = Object.keys(ovMap).sort();
+      const rows = [];
+      exDates.forEach(ymd => {
+        rows.push(`
+          <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-pastel-card border border-pastel-dangerBorder text-[11px]">
+            <span class="font-semibold text-pastel-dangerText truncate">🚫 ${escapeHtml(formatYmdDayLabel(ymd))} 휴강(제외)</span>
+            <button type="button" onclick="removeExcludedDateForEditing('${escapeHtml(ymd)}')" class="px-2.5 py-1 rounded-lg bg-pastel-okSoft border border-pastel-okBorder text-pastel-okText font-bold text-[10px] shrink-0">복구</button>
+          </div>`);
+      });
+      ovDates.forEach(ymd => {
+        const o = ovMap[ymd];
+        const parts = [`${formatHour(o.start)}~${formatHour(o.end)}`];
+        if (o.location) parts.push('📍 ' + o.location);
+        if (o.note) parts.push('📝 ' + o.note);
+        rows.push(`
+          <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-pastel-card border border-pastel-warnBorder text-[11px]">
+            <span class="font-semibold text-pastel-warnText truncate">🕒 ${escapeHtml(formatYmdDayLabel(ymd))}만 변경 · ${escapeHtml(parts.join(' · '))}</span>
+            <button type="button" onclick="removeDateOverrideForEditing('${escapeHtml(ymd)}')" class="px-2.5 py-1 rounded-lg bg-pastel-grayBg border border-pastel-grayBorder text-pastel-grayDark font-bold text-[10px] shrink-0">해제</button>
+          </div>`);
+      });
+      listEl.innerHTML = rows.length
+        ? `<div class="text-[10px] font-bold text-pastel-grayMuted px-0.5">적용된 예외</div>${rows.join('')}`
+        : `<div class="text-[10px] text-pastel-grayMuted px-0.5">아직 적용된 휴강·변경 날짜가 없어요.</div>`;
+      if (hintEl) {
+        const dateStr = (document.getElementById('evExceptionDate') || {}).value || '';
+        if (!isValidDateStr(dateStr)) {
+          hintEl.textContent = '날짜를 선택하면 그날만 휴강 처리하거나 시간·장소를 바꿀 수 있어요.';
+        } else {
+          const lbl = formatYmdDayLabel(dateStr);
+          if (!isEventOccurrenceOnDate(ev, dateStr)) {
+            hintEl.textContent = `⚠️ ${lbl}은(는) 이 반복 일정이 열리지 않는 날짜예요. (원래 ${DAYS[Number(ev.day)]}요일 · 시작 기준일 ${ev.recStart || '미지정'}${ev.recEnd ? ' ~ ' + ev.recEnd : ''})`;
+          } else if (exDates.includes(dateStr)) {
+            hintEl.textContent = `🚫 ${lbl}은(는) 휴강(제외) 처리된 날짜예요. 복구하려면 아래 목록의 [복구]를 누르세요.`;
+          } else if (ovMap[dateStr]) {
+            hintEl.textContent = `🕒 ${lbl}만 ${formatHour(ovMap[dateStr].start)}~${formatHour(ovMap[dateStr].end)}${ovMap[dateStr].location ? ' · 📍 ' + ovMap[dateStr].location : ''}(으)로 변경돼 있어요.`;
+          } else {
+            hintEl.textContent = `${lbl} 원래 시간 ${formatHour(ev.start)}~${formatHour(ev.end)} → 아래에서 휴강 또는 그날만 변경을 적용할 수 있어요.`;
+          }
+        }
+      }
+    }
+
+    function onExceptionDateChange() {
+      const dateEl = document.getElementById('evExceptionDate');
+      const ev = getEditingEvent();
+      if (!ev || !dateEl) return;
+      const ymd = dateEl.value;
+      const ov = (ev.dateOverrides && ev.dateOverrides[ymd]) ? ev.dateOverrides[ymd] : null;
+      const sSel = document.getElementById('evExStart');
+      const eSel = document.getElementById('evExEnd');
+      if (sSel) sSel.value = String(ov ? ov.start : ev.start);
+      if (eSel) eSel.value = String(ov ? ov.end : ev.end);
+      const locEl = document.getElementById('evExLocation');
+      if (locEl) locEl.value = ov ? (ov.location || '') : '';
+      const noteEl = document.getElementById('evExNote');
+      if (noteEl) noteEl.value = ov ? (ov.note || '') : '';
+      renderEventExceptionList();
+    }
+
+    function addExcludedDateForEditing() {
+      const ev = getEditingEvent();
+      if (!ev) return;
+      const dateEl = document.getElementById('evExceptionDate');
+      const ymd = dateEl ? dateEl.value : '';
+      if (!isValidDateStr(ymd)) return showToast('휴강할 날짜를 먼저 선택해 주세요.');
+      if (!isEventOccurrenceOnDate(ev, ymd)) return showToast('이 날짜에는 이 반복 일정이 없어요.');
+      if (!Array.isArray(ev.excludedDates)) ev.excludedDates = [];
+      if (ev.excludedDates.includes(ymd)) return showToast('이미 휴강 처리된 날짜입니다.');
+      ev.excludedDates.push(ymd);
+      ev.excludedDates.sort();
+      if (ev.dateOverrides && ev.dateOverrides[ymd]) delete ev.dateOverrides[ymd];
+      saveState();
+      renderAll();
+      renderEventExceptionList();
+      showToast(`${formatYmdDayLabel(ymd)} 휴강 처리했습니다. 시간표·월간·수입 계산에서 빠집니다.`);
+    }
+
+    function removeExcludedDateForEditing(ymd) {
+      const ev = getEditingEvent();
+      if (!ev || !Array.isArray(ev.excludedDates)) return;
+      ev.excludedDates = ev.excludedDates.filter(d => d !== ymd);
+      saveState();
+      renderAll();
+      renderEventExceptionList();
+      showToast(`${formatYmdDayLabel(ymd)} 휴강을 복구했습니다.`);
+    }
+
+    function applyDateOverrideForEditing() {
+      const ev = getEditingEvent();
+      if (!ev) return;
+      const dateEl = document.getElementById('evExceptionDate');
+      const ymd = dateEl ? dateEl.value : '';
+      if (!isValidDateStr(ymd)) return showToast('변경할 날짜를 먼저 선택해 주세요.');
+      if (!isEventOccurrenceOnDate(ev, ymd)) return showToast('이 날짜에는 이 반복 일정이 없어요.');
+      const start = Number(document.getElementById('evExStart').value);
+      const end = Number(document.getElementById('evExEnd').value);
+      if (!(Number.isFinite(start) && Number.isFinite(end))) return showToast('변경할 시작·종료 시각을 선택해 주세요.');
+      if (start >= end) return showToast('종료 시각은 시작 시각보다 늦어야 합니다.');
+      const location = (document.getElementById('evExLocation').value || '').trim();
+      const note = (document.getElementById('evExNote').value || '').trim();
+      if (!ev.dateOverrides || typeof ev.dateOverrides !== 'object') ev.dateOverrides = {};
+      ev.dateOverrides[ymd] = { start, end, location, note };
+      if (Array.isArray(ev.excludedDates)) ev.excludedDates = ev.excludedDates.filter(d => d !== ymd);
+      saveState();
+      renderAll();
+      renderEventExceptionList();
+      showToast(`${formatYmdDayLabel(ymd)}만 ${formatHour(start)}~${formatHour(end)}${location ? ' · ' + location : ''}(으)로 변경했습니다.`);
+    }
+
+    function removeDateOverrideForEditing(ymd) {
+      const ev = getEditingEvent();
+      if (!ev || !ev.dateOverrides || !ev.dateOverrides[ymd]) return;
+      delete ev.dateOverrides[ymd];
+      saveState();
+      renderAll();
+      if (document.getElementById('evExceptionDate') && document.getElementById('evExceptionDate').value === ymd) onExceptionDateChange();
+      else renderEventExceptionList();
+      showToast(`${formatYmdDayLabel(ymd)}만 변경을 해제했습니다.`);
     }
 
     function onRecStartDateChange() {
@@ -5444,7 +6036,11 @@ create policy "room_update_policy"
         examDate: existing ? existing.examDate : '',
         examRoom: existing ? existing.examRoom : '',
         examScope: existing ? existing.examScope : '',
-        tasks: existing ? existing.tasks : []
+        tasks: existing ? existing.tasks : [],
+        excludedDates: existing && Array.isArray(existing.excludedDates) ? existing.excludedDates.slice() : [],
+        dateOverrides: existing && existing.dateOverrides && typeof existing.dateOverrides === 'object' ? JSON.parse(JSON.stringify(existing.dateOverrides)) : {},
+        payAmount: Math.max(0, Math.round(Number((document.getElementById('evPayAmount') || {}).value) || 0)),
+        payUnit: (document.getElementById('evPayUnit') || {}).value === 'hourly' ? 'hourly' : 'per_session'
       };
     }
 
@@ -5548,10 +6144,21 @@ create policy "room_update_policy"
         : `${DAYS[slot.day]}요일 ${formatHour(slot.start)} ~ ${formatHour(slot.end)} (${calcRecurrenceSummary(ev)})`;
 
       const detailLines = [];
+      const dOv = slot.dateOverride || null;
+      const effLocation = (dOv && dOv.location) ? dOv.location : ev.location;
+      const effMemo = (dOv && dOv.note) ? dOv.note : ev.memo;
       if (ev.isSchool) detailLines.push(`🎓 <strong>${escapeHtml(ev.courseType)}</strong> · ${Number(ev.credits)}학점 · 결석 ${Number(ev.absences)}회 / 지각 ${Number(ev.lates)}회`);
-      if (ev.location) detailLines.push(`📍 장소: <strong>${escapeHtml(ev.location)}</strong>`);
+      if (slot.isDateOverridden) detailLines.push(`📌 <strong>이 날짜만 변경</strong>: ${formatHour(slot.start)}~${formatHour(slot.end)}${dOv && dOv.location ? ' · 📍 ' + escapeHtml(dOv.location) : ''}${dOv && dOv.note ? ' · 📝 ' + escapeHtml(dOv.note) : ''} <span class="text-pastel-grayMuted">(원래 ${formatHour(ev.start)}~${formatHour(ev.end)})</span>`);
+      if (effLocation) detailLines.push(`📍 장소: <strong>${escapeHtml(effLocation)}</strong>`);
+      if (Number(ev.payAmount) > 0) {
+        const dur = Math.max(0, slot.end - slot.start);
+        detailLines.push(ev.payUnit === 'hourly'
+          ? `💰 수입: 시간당 <strong>${escapeHtml(formatWon(ev.payAmount))}</strong> → 이번 회 ${formatHour(slot.start)}~${formatHour(slot.end)} (${dur}시간) 기준 <strong>${escapeHtml(formatWon(getEventPayAmount(ev, dur)))}</strong>`
+          : `💰 수입: 회당 <strong>${escapeHtml(formatWon(ev.payAmount))}</strong>`);
+      }
+      if (Array.isArray(ev.excludedDates) && ev.excludedDates.length) detailLines.push(`🚫 휴강(제외) 날짜: ${ev.excludedDates.length}개 <span class="text-pastel-grayMuted">(${ev.excludedDates.map(d => escapeHtml(formatYmdDayLabel(d))).join(', ')})</span>`);
       if (ev.bufferBefore || ev.bufferAfter) detailLines.push(`🚶 이동 버퍼: 앞 ${Math.round(ev.bufferBefore * 60)}분 / 뒤 ${Math.round(ev.bufferAfter * 60)}분`);
-      if (ev.memo) detailLines.push(`📝 메모: ${escapeHtml(ev.memo)}`);
+      if (effMemo) detailLines.push(`📝 메모: ${escapeHtml(effMemo)}`);
       if (ev.tasks && ev.tasks.length) {
         const undone = ev.tasks.filter(t => !t.done).length;
         detailLines.push(`📌 남은 과제: <strong>${undone}건</strong> (전체 ${ev.tasks.length}건)`);
@@ -7317,6 +7924,8 @@ create policy "room_update_policy"
       });
 
       document.getElementById('completedList').addEventListener('change', (e) => {
+        const simSel = e.target.closest('[data-action="set-sim-grade"]');
+        if (simSel) return setSimGrade(simSel.dataset.id, simSel.value);
         const gradeSel = e.target.closest('[data-action="set-completed-grade"]');
         if (!gradeSel) return;
         changeCompletedGrade(gradeSel.dataset.id, gradeSel.value);
