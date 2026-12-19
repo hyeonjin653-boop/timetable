@@ -598,6 +598,82 @@
           <div id="candidateList" class="space-y-2 max-h-[380px] overflow-y-auto"></div>
         </div>
       </div>
+
+      <!-- Completed Courses (기이수 내역) -->
+      <div class="bg-white rounded-3xl border border-pastel-grayBorder p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h3 class="font-bold text-sm text-pastel-grayDark flex items-center gap-1.5">
+              <i data-lucide="book-open-check" class="w-4 h-4 text-pastel-pinkText"></i>
+              이미 들은 과목 (기이수 내역)
+            </h3>
+            <p class="text-[11px] text-pastel-grayMuted mt-0.5">학기별로 묶어서 보여줘요 · 자동 계산: 총학점 / 전공(전공필수·전공선택) / 교양(교양필수·교양선택)</p>
+          </div>
+          <button type="button" onclick="applyCompletedCreditsToGraduation()" class="px-3 py-2 rounded-xl bg-pastel-pinkDeep hover:bg-pink-500 text-white text-[11px] font-bold shadow-sm shrink-0">
+            목록에서 기이수 학점 자동 계산
+          </button>
+        </div>
+
+        <div id="completedSummary" class="flex flex-wrap items-center gap-1.5 text-[11px]"></div>
+
+        <form onsubmit="addCompletedCourse(event)" class="grid grid-cols-2 sm:grid-cols-12 gap-2 text-xs bg-pastel-pinkSoft/40 p-3 rounded-2xl border border-pastel-pink">
+          <input id="compTitle" type="text" required placeholder="과목명" aria-label="기이수 과목명" class="col-span-2 sm:col-span-3 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+          <input id="compSemester" type="text" required list="semesterOptions" placeholder="학기 (예: 2026-1)" aria-label="이수 학기" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+          <select id="compType" aria-label="이수 구분" class="col-span-1 sm:col-span-2 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder">
+            <option value="전공필수">전공필수</option>
+            <option value="전공선택">전공선택</option>
+            <option value="교양필수">교양필수</option>
+            <option value="교양선택">교양선택</option>
+            <option value="학문의기초">학문의기초</option>
+            <option value="일반선택">일반선택</option>
+          </select>
+          <input id="compCredits" type="number" min="0" max="12" step="0.5" value="3" placeholder="학점" aria-label="학점" class="col-span-1 sm:col-span-1 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+          <input id="compNote" type="text" placeholder="메모 (예: P/F, 일반교양)" aria-label="메모" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+          <button type="submit" class="col-span-2 sm:col-span-2 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pink-500 text-white font-bold">과목 추가</button>
+        </form>
+
+        <div id="completedList" class="space-y-3"></div>
+      </div>
+
+      <!-- Remaining Required Courses -->
+      <div class="bg-white rounded-3xl border border-pastel-grayBorder p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h3 class="font-bold text-sm text-pastel-grayDark flex items-center gap-1.5">
+              <i data-lucide="clipboard-list" class="w-4 h-4 text-pastel-pinkText"></i>
+              남은 필수 과목 &amp; 권장 수강 시기
+            </h3>
+            <p class="text-[11px] text-pastel-grayMuted mt-0.5">권장 시기별로 묶어서 보여줘요 · 체크하면 이수 완료, [기이수로] 옮기면 '이미 들은 과목' 목록에 추가돼요</p>
+          </div>
+          <div id="remainingSummary" class="flex flex-wrap items-center gap-1.5 text-[11px]"></div>
+        </div>
+
+        <form onsubmit="addRequiredCourse(event)" class="grid grid-cols-2 sm:grid-cols-12 gap-2 text-xs bg-pastel-pinkSoft/40 p-3 rounded-2xl border border-pastel-pink">
+          <input id="reqTitle" type="text" required placeholder="과목명" aria-label="남은 필수 과목명" class="col-span-2 sm:col-span-3 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+          <select id="reqType" aria-label="이수 구분" class="col-span-1 sm:col-span-2 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder">
+            <option value="전공필수">전공필수</option>
+            <option value="전공선택">전공선택</option>
+            <option value="교양필수">교양필수</option>
+            <option value="교양선택">교양선택</option>
+            <option value="학문의기초">학문의기초</option>
+            <option value="일반선택">일반선택</option>
+          </select>
+          <input id="reqCredits" type="number" min="0" max="12" step="0.5" value="3" placeholder="학점" aria-label="학점" class="col-span-1 sm:col-span-1 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+          <input id="reqTerm" type="text" list="recommendedTermOptions" placeholder="권장 시기 (예: 2-1)" aria-label="권장 수강 시기" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+          <input id="reqNote" type="text" placeholder="메모 (선택)" aria-label="메모" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+          <button type="submit" class="col-span-2 sm:col-span-2 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pink-500 text-white font-bold">과목 추가</button>
+        </form>
+
+        <div id="remainingList" class="space-y-3"></div>
+      </div>
+
+      <datalist id="semesterOptions"></datalist>
+      <datalist id="recommendedTermOptions">
+        <option value="1-1"></option><option value="1-2"></option>
+        <option value="2-1"></option><option value="2-2"></option>
+        <option value="3-1"></option><option value="3-2"></option>
+        <option value="4-1"></option><option value="4-2"></option>
+      </datalist>
     </section>
   </main>
 
@@ -1485,6 +1561,8 @@ create policy "room_update_policy"
       if (!s || typeof s !== 'object') return false;
       if (Array.isArray(s.plans) && s.plans.some(p => Array.isArray(p && p.events) && p.events.length > 0)) return true;
       if (Array.isArray(s.candidates) && s.candidates.length > 0) return true;
+      if (Array.isArray(s.completedCourses) && s.completedCourses.length > 0) return true;
+      if (Array.isArray(s.remainingRequired) && s.remainingRequired.length > 0) return true;
       if (Array.isArray(s.quizzes) && s.quizzes.length > 0) return true;
       if (s.checksByWeek && Object.keys(s.checksByWeek).length > 0) return true;
       if (s.overridesByWeek && Object.keys(s.overridesByWeek).length > 0) return true;
@@ -1514,6 +1592,8 @@ create policy "room_update_policy"
         categoryGoals: { '학교 수업': 12, '과외·알바·약속': 10, '공부': 10, '과외': 4, '알바': 6, '운동': 3, '약속': 2, '기타': 1 },
         graduation: { reqTotal: 130, earnedTotal: 84, reqMajor: 60, earnedMajor: 39, reqGen: 30, earnedGen: 24 },
         candidates: [],
+        completedCourses: [],
+        remainingRequired: [],
         quizzes: [],
         quizEndpoint: '',
         calendarWebhookUrl: '',
@@ -1541,6 +1621,23 @@ create policy "room_update_policy"
         categoryGoals: { ...def.categoryGoals, ...(raw.categoryGoals || {}) },
         graduation: { ...def.graduation, ...(raw.graduation || {}) },
         candidates: Array.isArray(raw.candidates) ? raw.candidates : def.candidates,
+        completedCourses: Array.isArray(raw.completedCourses) ? raw.completedCourses.map(c => ({
+          id: String((c && c.id) || uid('cc')),
+          semester: String((c && c.semester) || '').trim(),
+          title: String((c && c.title) || '제목 없음'),
+          courseType: String((c && c.courseType) || '교양선택'),
+          credits: Number(c && c.credits) || 0,
+          note: String((c && c.note) || '')
+        })) : def.completedCourses,
+        remainingRequired: Array.isArray(raw.remainingRequired) ? raw.remainingRequired.map(r => ({
+          id: String((r && r.id) || uid('rr')),
+          title: String((r && r.title) || '제목 없음'),
+          courseType: String((r && r.courseType) || '전공필수'),
+          credits: Number(r && r.credits) || 0,
+          recommendedTerm: String((r && r.recommendedTerm) || '').trim(),
+          done: Boolean(r && r.done),
+          note: String((r && r.note) || '')
+        })) : def.remainingRequired,
         quizzes: Array.isArray(raw.quizzes) ? raw.quizzes : def.quizzes,
         checksByWeek: raw.checksByWeek && typeof raw.checksByWeek === 'object' ? raw.checksByWeek : {},
         reviewsByWeek: raw.reviewsByWeek && typeof raw.reviewsByWeek === 'object' ? raw.reviewsByWeek : {},
@@ -3439,6 +3536,9 @@ create policy "room_update_policy"
           </div>`;
       }).join('');
 
+      renderCompletedCourses();
+      renderRemainingRequired();
+
       const listEl = document.getElementById('candidateList');
       if (!state.candidates.length) {
         listEl.innerHTML = `<div class="py-8 text-center text-xs text-pastel-grayMuted">등록된 수강 후보 과목이 없습니다.</div>`;
@@ -3542,6 +3642,481 @@ create policy "room_update_policy"
       state.candidates = state.candidates.filter(c => c.id !== candId);
       saveState();
       renderSimulator();
+    }
+
+    // ==================== COMPLETED COURSES (기이수 내역) & REMAINING REQUIRED ====================
+    const COURSE_TYPE_OPTIONS = ['전공필수', '전공선택', '교양필수', '교양선택', '학문의기초', '일반선택'];
+    const RECOMMENDED_TERM_OPTIONS = ['1-1', '1-2', '2-1', '2-2', '3-1', '3-2', '4-1', '4-2'];
+    let editingCompletedId = null;
+    let editingRequiredId = null;
+    let pendingMoveReqId = null;
+
+    function formatCredits(n) {
+      const v = Number(n) || 0;
+      return Number.isInteger(v) ? String(v) : String(Math.round(v * 10) / 10);
+    }
+
+    // 현재 학기 표기 (예: 2026-12 → '2026-2', 2027-3 → '2027-1')
+    function getCurrentAcademicTerm(baseDate) {
+      const d = baseDate || new Date();
+      const y = d.getFullYear();
+      const m = d.getMonth() + 1;
+      if (m === 1 || m === 2) return `${y - 1}-2`;
+      if (m <= 8) return `${y}-1`;
+      return `${y}-2`;
+    }
+
+    function getNextAcademicTerm(term) {
+      const m = /^(\d{4})-([12])$/.exec(String(term || ''));
+      if (!m) return '';
+      return m[2] === '1' ? `${m[1]}-2` : `${Number(m[1]) + 1}-1`;
+    }
+
+    function formatTermLabel(term) {
+      const t = String(term || '').trim();
+      if (!t) return '학기 미입력';
+      return /^\d{4}-[12]$/.test(t) ? `${t}학기` : t;
+    }
+
+    function courseTypeBadgeClass(type) {
+      const t = String(type || '');
+      if (t.includes('전공필수')) return 'bg-pastel-pinkSoft text-pastel-pinkText border-pastel-pink';
+      if (t.includes('전공')) return 'bg-pink-50 text-pink-700 border-pink-200';
+      if (t.includes('교양필수')) return 'bg-amber-50 text-amber-700 border-amber-200';
+      if (t.includes('교양')) return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      if (t.includes('학문')) return 'bg-sky-50 text-sky-700 border-sky-200';
+      return 'bg-pastel-grayBg text-pastel-grayMuted border-pastel-grayBorder';
+    }
+
+    function courseTypeOptionsHtml(selected) {
+      const cur = String(selected || '');
+      const list = COURSE_TYPE_OPTIONS.slice();
+      if (cur && !list.includes(cur)) list.unshift(cur);
+      return list.map(t => `<option value="${escapeHtml(t)}" ${t === cur ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('');
+    }
+
+    // 기이수 목록 기준 학점 합산: 총학점 / 전공(전공필수·전공선택) / 교양(교양필수·교양선택) / 기타(학문의기초·일반선택)
+    function getCompletedCreditsSummary() {
+      const list = Array.isArray(state.completedCourses) ? state.completedCourses : [];
+      let total = 0, major = 0, gen = 0;
+      list.forEach(c => {
+        const cr = Number(c.credits) || 0;
+        total += cr;
+        const t = String(c.courseType || '');
+        if (t.includes('전공')) major += cr;
+        else if (t.includes('교양')) gen += cr;
+      });
+      const round1 = (v) => Math.round(v * 10) / 10;
+      return { count: list.length, total: round1(total), major: round1(major), gen: round1(gen), other: round1(total - major - gen) };
+    }
+
+    function refreshSemesterDatalist() {
+      const dl = document.getElementById('semesterOptions');
+      if (!dl) return;
+      const set = new Set();
+      (state.completedCourses || []).forEach(c => { const s = String(c.semester || '').trim(); if (s) set.add(s); });
+      const cur = getCurrentAcademicTerm();
+      set.add(cur);
+      const next = getNextAcademicTerm(cur);
+      if (next) set.add(next);
+      dl.innerHTML = Array.from(set).sort().reverse().map(t => `<option value="${escapeHtml(t)}"></option>`).join('');
+    }
+
+    function renderCompletedCourses() {
+      const listEl = document.getElementById('completedList');
+      if (!listEl) return;
+      const list = Array.isArray(state.completedCourses) ? state.completedCourses : [];
+      if (editingCompletedId && !list.some(c => c.id === editingCompletedId)) editingCompletedId = null;
+      refreshSemesterDatalist();
+
+      const s = getCompletedCreditsSummary();
+      const g = state.graduation || {};
+      const sumEl = document.getElementById('completedSummary');
+      if (sumEl) {
+        sumEl.innerHTML = `
+          <span class="px-2 py-0.5 rounded-full bg-pastel-pinkSoft text-pastel-pinkText border border-pastel-pink font-bold">${s.count}과목 · ${formatCredits(s.total)}학점</span>
+          <span class="px-2 py-0.5 rounded-full bg-white text-pastel-grayDark border border-pastel-grayBorder">전공 <strong>${formatCredits(s.major)}</strong></span>
+          <span class="px-2 py-0.5 rounded-full bg-white text-pastel-grayDark border border-pastel-grayBorder">교양 <strong>${formatCredits(s.gen)}</strong></span>
+          <span class="px-2 py-0.5 rounded-full bg-white text-pastel-grayMuted border border-pastel-grayBorder">기타(학문의기초·일반선택) <strong>${formatCredits(s.other)}</strong></span>
+          <span class="text-pastel-grayMuted ml-1">→ 시뮬레이터 입력값: 총 <strong>${formatCredits(g.earnedTotal)}</strong> · 전공 <strong>${formatCredits(g.earnedMajor)}</strong> · 교양 <strong>${formatCredits(g.earnedGen)}</strong></span>`;
+      }
+
+      if (!list.length) {
+        listEl.innerHTML = `<div class="py-8 text-center text-xs text-pastel-grayMuted">등록된 기이수 과목이 없습니다. 위 폼에서 이미 들은 과목을 추가해 보세요.</div>`;
+        return;
+      }
+
+      const groups = new Map();
+      list.forEach(c => {
+        const key = String(c.semester || '').trim();
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(c);
+      });
+      const keys = Array.from(groups.keys()).sort((a, b) => {
+        if (!a) return 1;
+        if (!b) return -1;
+        return b.localeCompare(a, 'en', { numeric: true });
+      });
+
+      listEl.innerHTML = keys.map(key => {
+        const items = groups.get(key);
+        const semTotal = Math.round(items.reduce((a, c) => a + (Number(c.credits) || 0), 0) * 10) / 10;
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2 px-1 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-lg bg-pastel-pinkSoft text-pastel-pinkText border border-pastel-pink text-[11px] font-bold">${escapeHtml(formatTermLabel(key))}</span>
+                <span class="text-[11px] text-pastel-grayMuted">${items.length}과목 · ${formatCredits(semTotal)}학점</span>
+              </div>
+            </div>
+            <div class="space-y-1.5">${items.map(renderCompletedCourseRow).join('')}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderCompletedCourseRow(c) {
+      if (editingCompletedId === c.id) {
+        return `
+          <form onsubmit="saveCompletedCourseEdit(event)" data-id="${escapeHtml(c.id)}" class="grid grid-cols-2 sm:grid-cols-12 gap-2 p-3 rounded-2xl border border-pastel-pinkDeep bg-pastel-pinkSoft/50 text-xs">
+            <input data-field="title" type="text" required value="${escapeHtml(c.title)}" aria-label="과목명" class="col-span-2 sm:col-span-3 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+            <input data-field="semester" type="text" required list="semesterOptions" value="${escapeHtml(c.semester)}" aria-label="이수 학기" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+            <select data-field="courseType" aria-label="이수 구분" class="col-span-1 sm:col-span-2 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder">${courseTypeOptionsHtml(c.courseType)}</select>
+            <input data-field="credits" type="number" min="0" max="12" step="0.5" value="${Number(c.credits) || 0}" aria-label="학점" class="col-span-1 sm:col-span-1 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+            <input data-field="note" type="text" value="${escapeHtml(c.note || '')}" placeholder="메모" aria-label="메모" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+            <div class="col-span-2 sm:col-span-2 flex items-center gap-1.5">
+              <button type="submit" class="flex-1 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pink-500 text-white font-bold">저장</button>
+              <button type="button" onclick="cancelCompletedCourseEdit()" class="px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder font-semibold text-pastel-grayDark">취소</button>
+            </div>
+          </form>`;
+      }
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-2xl border border-pastel-grayBorder bg-pastel-grayBg/40 text-xs">
+          <div class="min-w-0 flex-1 flex items-center gap-1.5 flex-wrap">
+            <strong class="text-pastel-grayDark ev-title">${escapeHtml(c.title)}</strong>
+            <span class="px-1.5 py-0.5 rounded-md border text-[10px] font-bold ${courseTypeBadgeClass(c.courseType)}">${escapeHtml(c.courseType || '구분 없음')}</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-white border border-pastel-grayBorder text-[10px] font-semibold text-pastel-grayDark">${formatCredits(c.credits)}학점</span>
+            ${c.note ? `<span class="text-[10px] text-pastel-grayMuted">${escapeHtml(c.note)}</span>` : ''}
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-action="edit-completed" data-id="${escapeHtml(c.id)}" class="px-2.5 py-1 rounded-xl bg-white border border-pastel-grayBorder hover:bg-pastel-pinkSoft text-[11px] font-semibold text-pastel-grayDark">수정</button>
+            <button type="button" data-action="del-completed" data-id="${escapeHtml(c.id)}" class="px-2.5 py-1 rounded-xl bg-white border border-pastel-grayBorder hover:text-red-500 text-[11px]">삭제</button>
+          </div>
+        </div>`;
+    }
+
+    function addCompletedCourse(e) {
+      e.preventDefault();
+      const title = document.getElementById('compTitle').value.trim();
+      const semester = document.getElementById('compSemester').value.trim();
+      if (!title) return;
+      if (!semester) return showToast('이수 학기를 입력해 주세요. (예: 2026-1)');
+      if (!Array.isArray(state.completedCourses)) state.completedCourses = [];
+      const rawCredits = Number(document.getElementById('compCredits').value);
+      state.completedCourses.push({
+        id: uid('cc'),
+        semester,
+        title,
+        courseType: document.getElementById('compType').value,
+        credits: Number.isFinite(rawCredits) && rawCredits >= 0 ? rawCredits : 0,
+        note: document.getElementById('compNote').value.trim()
+      });
+      document.getElementById('compTitle').value = '';
+      document.getElementById('compCredits').value = '3';
+      document.getElementById('compNote').value = '';
+      saveState();
+      renderSimulator();
+      showToast(`'${title}' 과목을 기이수 목록에 추가했습니다.`);
+      const t = document.getElementById('compTitle');
+      if (t) t.focus();
+    }
+
+    function editCompletedCourse(id) {
+      editingCompletedId = id;
+      renderCompletedCourses();
+    }
+
+    function cancelCompletedCourseEdit() {
+      editingCompletedId = null;
+      renderCompletedCourses();
+    }
+
+    function saveCompletedCourseEdit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const item = (state.completedCourses || []).find(c => c.id === form.dataset.id);
+      if (!item) { editingCompletedId = null; renderCompletedCourses(); return; }
+      const val = (field) => { const el = form.querySelector(`[data-field="${field}"]`); return el ? el.value : ''; };
+      const title = val('title').trim();
+      if (!title) return;
+      const credits = Number(val('credits'));
+      item.title = title;
+      item.semester = val('semester').trim();
+      item.courseType = val('courseType') || '교양선택';
+      item.credits = Number.isFinite(credits) && credits >= 0 ? credits : 0;
+      item.note = val('note').trim();
+      editingCompletedId = null;
+      saveState();
+      renderSimulator();
+      showToast(`'${item.title}' 과목을 수정했습니다.`);
+    }
+
+    function deleteCompletedCourse(id) {
+      const item = (state.completedCourses || []).find(c => c.id === id);
+      state.completedCourses = (state.completedCourses || []).filter(c => c.id !== id);
+      if (editingCompletedId === id) editingCompletedId = null;
+      saveState();
+      renderSimulator();
+      if (item) showToast(`'${item.title}' 과목을 기이수 목록에서 삭제했습니다.`);
+    }
+
+    function applyCompletedCreditsToGraduation() {
+      const s = getCompletedCreditsSummary();
+      if (!s.count) return showToast('기이수 과목을 먼저 추가해 주세요.');
+      state.graduation.earnedTotal = s.total;
+      state.graduation.earnedMajor = s.major;
+      state.graduation.earnedGen = s.gen;
+      saveState();
+      renderSimulator();
+      showToast(`기이수 학점을 반영했습니다 — 총 ${formatCredits(s.total)} · 전공 ${formatCredits(s.major)} · 교양 ${formatCredits(s.gen)}학점`);
+    }
+
+    function getRemainingCreditsSummary() {
+      const list = Array.isArray(state.remainingRequired) ? state.remainingRequired : [];
+      const active = list.filter(r => !r.done);
+      const activeCredits = Math.round(active.reduce((a, r) => a + (Number(r.credits) || 0), 0) * 10) / 10;
+      return { total: list.length, activeCount: active.length, activeCredits, doneCount: list.length - active.length };
+    }
+
+    function recommendedTermSortKey(term) {
+      const t = String(term || '').trim();
+      const idx = RECOMMENDED_TERM_OPTIONS.indexOf(t);
+      if (idx >= 0) return idx;
+      return t ? 100 : 200;
+    }
+
+    function renderRemainingRequired() {
+      const listEl = document.getElementById('remainingList');
+      if (!listEl) return;
+      const list = Array.isArray(state.remainingRequired) ? state.remainingRequired : [];
+      if (editingRequiredId && !list.some(r => r.id === editingRequiredId)) editingRequiredId = null;
+
+      const s = getRemainingCreditsSummary();
+      const sumEl = document.getElementById('remainingSummary');
+      if (sumEl) {
+        sumEl.innerHTML = `
+          <span class="px-2 py-0.5 rounded-full bg-pastel-pinkSoft text-pastel-pinkText border border-pastel-pink font-bold">남은 ${s.activeCount}과목 · ${formatCredits(s.activeCredits)}학점</span>
+          ${s.doneCount ? `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">이수 완료 ${s.doneCount}과목</span>` : ''}`;
+      }
+
+      if (!list.length) {
+        listEl.innerHTML = `<div class="py-8 text-center text-xs text-pastel-grayMuted">등록된 남은 필수 과목이 없습니다. 위 폼에서 졸업 전 이수해야 할 필수 과목을 추가해 보세요.</div>`;
+        return;
+      }
+
+      const groups = new Map();
+      list.forEach(r => {
+        const key = String(r.recommendedTerm || '').trim();
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(r);
+      });
+      const keys = Array.from(groups.keys()).sort((a, b) => {
+        const d = recommendedTermSortKey(a) - recommendedTermSortKey(b);
+        if (d !== 0) return d;
+        return String(a).localeCompare(String(b), 'en', { numeric: true });
+      });
+
+      listEl.innerHTML = keys.map(key => {
+        const items = groups.get(key).slice().sort((a, b) => Number(Boolean(a.done)) - Number(Boolean(b.done)));
+        const activeItems = items.filter(r => !r.done);
+        const activeCredits = Math.round(activeItems.reduce((a, r) => a + (Number(r.credits) || 0), 0) * 10) / 10;
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2 px-1 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-full ${key ? 'bg-pastel-pink text-pastel-pinkText border-pastel-pinkMid' : 'bg-pastel-grayBg text-pastel-grayMuted border-pastel-grayBorder'} border text-[11px] font-bold">권장 ${escapeHtml(key || '시기 미정')}</span>
+                <span class="text-[11px] text-pastel-grayMuted">${activeItems.length ? `${activeItems.length}과목 · ${formatCredits(activeCredits)}학점` : '모두 완료'}</span>
+              </div>
+            </div>
+            <div class="space-y-1.5">${items.map(renderRemainingRequiredRow).join('')}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderRemainingRequiredRow(r) {
+      if (editingRequiredId === r.id) {
+        return `
+          <form onsubmit="saveRequiredCourseEdit(event)" data-id="${escapeHtml(r.id)}" class="grid grid-cols-2 sm:grid-cols-12 gap-2 p-3 rounded-2xl border border-pastel-pinkDeep bg-pastel-pinkSoft/50 text-xs">
+            <input data-field="title" type="text" required value="${escapeHtml(r.title)}" aria-label="과목명" class="col-span-2 sm:col-span-3 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+            <select data-field="courseType" aria-label="이수 구분" class="col-span-1 sm:col-span-2 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder">${courseTypeOptionsHtml(r.courseType)}</select>
+            <input data-field="credits" type="number" min="0" max="12" step="0.5" value="${Number(r.credits) || 0}" aria-label="학점" class="col-span-1 sm:col-span-1 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+            <input data-field="recommendedTerm" type="text" list="recommendedTermOptions" value="${escapeHtml(r.recommendedTerm || '')}" placeholder="권장 시기 (예: 2-1)" aria-label="권장 수강 시기" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+            <input data-field="note" type="text" value="${escapeHtml(r.note || '')}" placeholder="메모" aria-label="메모" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+            <div class="col-span-2 sm:col-span-2 flex items-center gap-1.5">
+              <button type="submit" class="flex-1 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pink-500 text-white font-bold">저장</button>
+              <button type="button" onclick="cancelRequiredCourseEdit()" class="px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder font-semibold text-pastel-grayDark">취소</button>
+            </div>
+          </form>`;
+      }
+      const done = Boolean(r.done);
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-2xl border ${done ? 'border-pastel-grayBorder bg-pastel-grayBg/60' : 'border-pastel-pink bg-pastel-pinkSoft/30'} text-xs">
+          <div class="min-w-0 flex-1 flex items-center gap-1.5 flex-wrap">
+            <button type="button" data-action="toggle-req-done" data-id="${escapeHtml(r.id)}" aria-label="${done ? '이수 완료 해제' : '이수 완료 체크'}" aria-pressed="${done ? 'true' : 'false'}" title="${done ? '이수 완료 해제' : '이수 완료로 표시'}" class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 text-[11px] font-bold ${done ? 'bg-pastel-pinkDeep border-pastel-pinkDeep text-white' : 'border-pastel-pinkMid bg-white text-transparent hover:text-pastel-pinkMid'}">✓</button>
+            <strong class="${done ? 'line-through text-pastel-grayMuted' : 'text-pastel-grayDark'} ev-title">${escapeHtml(r.title)}</strong>
+            <span class="px-1.5 py-0.5 rounded-md border text-[10px] font-bold ${courseTypeBadgeClass(r.courseType)}">${escapeHtml(r.courseType || '구분 없음')}</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-white border border-pastel-grayBorder text-[10px] font-semibold text-pastel-grayDark">${formatCredits(r.credits)}학점</span>
+            ${r.recommendedTerm ? `<span class="px-1.5 py-0.5 rounded-md bg-white border border-pastel-pink text-pastel-pinkText text-[10px] font-semibold">권장 ${escapeHtml(r.recommendedTerm)}</span>` : ''}
+            ${done ? '<span class="px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">이수 완료</span>' : ''}
+            ${r.note ? `<span class="text-[10px] text-pastel-grayMuted">${escapeHtml(r.note)}</span>` : ''}
+          </div>
+          <div class="flex items-center gap-1 shrink-0 flex-wrap justify-end">
+            <button type="button" data-action="move-req-to-completed" data-id="${escapeHtml(r.id)}" title="이미 들은 과목(기이수)으로 옮기기" class="px-2.5 py-1 rounded-xl bg-pastel-pinkSoft border border-pastel-pink hover:bg-pastel-pink text-[11px] font-bold text-pastel-pinkText">기이수로</button>
+            <button type="button" data-action="send-req-to-candidate" data-id="${escapeHtml(r.id)}" title="수강신청 후보 과목 폼에 과목명·구분·학점을 채우기" class="px-2.5 py-1 rounded-xl bg-white border border-pastel-grayBorder hover:bg-pastel-pinkSoft text-[11px] font-semibold text-pastel-grayDark">수강 후보로</button>
+            <button type="button" data-action="edit-req" data-id="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-xl bg-white border border-pastel-grayBorder hover:bg-pastel-pinkSoft text-[11px] font-semibold text-pastel-grayDark">수정</button>
+            <button type="button" data-action="del-req" data-id="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-xl bg-white border border-pastel-grayBorder hover:text-red-500 text-[11px]">삭제</button>
+          </div>
+        </div>`;
+    }
+
+    function addRequiredCourse(e) {
+      e.preventDefault();
+      const title = document.getElementById('reqTitle').value.trim();
+      if (!title) return;
+      if (!Array.isArray(state.remainingRequired)) state.remainingRequired = [];
+      const rawCredits = Number(document.getElementById('reqCredits').value);
+      state.remainingRequired.push({
+        id: uid('rr'),
+        title,
+        courseType: document.getElementById('reqType').value,
+        credits: Number.isFinite(rawCredits) && rawCredits >= 0 ? rawCredits : 0,
+        recommendedTerm: document.getElementById('reqTerm').value.trim(),
+        done: false,
+        note: document.getElementById('reqNote').value.trim()
+      });
+      document.getElementById('reqTitle').value = '';
+      document.getElementById('reqTerm').value = '';
+      document.getElementById('reqNote').value = '';
+      document.getElementById('reqCredits').value = '3';
+      saveState();
+      renderSimulator();
+      showToast(`'${title}' 과목을 남은 필수 목록에 추가했습니다.`);
+      const t = document.getElementById('reqTitle');
+      if (t) t.focus();
+    }
+
+    function toggleRequiredDone(id) {
+      const r = (state.remainingRequired || []).find(x => x.id === id);
+      if (!r) return;
+      r.done = !r.done;
+      saveState();
+      renderSimulator();
+      showToast(r.done ? `'${r.title}'을(를) 이수 완료로 표시했습니다.` : `'${r.title}'을(를) 미이수로 되돌렸습니다.`);
+    }
+
+    function editRequiredCourse(id) {
+      editingRequiredId = id;
+      renderRemainingRequired();
+    }
+
+    function cancelRequiredCourseEdit() {
+      editingRequiredId = null;
+      renderRemainingRequired();
+    }
+
+    function saveRequiredCourseEdit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const item = (state.remainingRequired || []).find(r => r.id === form.dataset.id);
+      if (!item) { editingRequiredId = null; renderRemainingRequired(); return; }
+      const val = (field) => { const el = form.querySelector(`[data-field="${field}"]`); return el ? el.value : ''; };
+      const title = val('title').trim();
+      if (!title) return;
+      const credits = Number(val('credits'));
+      item.title = title;
+      item.courseType = val('courseType') || '전공필수';
+      item.credits = Number.isFinite(credits) && credits >= 0 ? credits : 0;
+      item.recommendedTerm = val('recommendedTerm').trim();
+      item.note = val('note').trim();
+      editingRequiredId = null;
+      saveState();
+      renderSimulator();
+      showToast(`'${item.title}' 과목을 수정했습니다.`);
+    }
+
+    function deleteRequiredCourse(id) {
+      const item = (state.remainingRequired || []).find(r => r.id === id);
+      state.remainingRequired = (state.remainingRequired || []).filter(r => r.id !== id);
+      if (editingRequiredId === id) editingRequiredId = null;
+      saveState();
+      renderSimulator();
+      if (item) showToast(`'${item.title}' 과목을 남은 필수 목록에서 삭제했습니다.`);
+    }
+
+    function openMoveRequiredToCompleted(id) {
+      const r = (state.remainingRequired || []).find(x => x.id === id);
+      if (!r) return;
+      pendingMoveReqId = id;
+      const suggested = getCurrentAcademicTerm();
+      openUtilityModal(
+        '기이수 과목으로 옮기기',
+        `<div class="space-y-2.5 leading-relaxed">
+          <p><strong>${escapeHtml(r.title)}</strong> <span class="text-pastel-grayMuted">(${escapeHtml(r.courseType)} · ${formatCredits(r.credits)}학점)</span>을(를) <strong>이미 들은 과목</strong> 목록에 추가합니다. 남은 필수 목록에서는 빠져요.</p>
+          <label for="moveReqSemester" class="block font-semibold text-pastel-grayDark">이수 학기</label>
+          <input id="moveReqSemester" type="text" list="semesterOptions" value="${escapeHtml(suggested)}" placeholder="예: 2027-1" class="w-full px-3 py-2 rounded-xl bg-white border border-pastel-grayBorder focus:outline-none focus:border-pastel-pinkDeep" />
+          <p class="text-[11px] text-pastel-grayMuted">학기는 나중에 '이미 들은 과목' 목록의 [수정]에서 바꿀 수 있어요.</p>
+        </div>`,
+        `<button type="button" onclick="cancelMoveRequiredToCompleted()" class="px-4 py-2 rounded-xl bg-pastel-grayBg text-xs font-semibold">취소</button>
+         <button type="button" onclick="confirmMoveRequiredToCompleted()" class="px-4 py-2 rounded-xl bg-pastel-pinkDeep text-white text-xs font-bold">옮기기</button>`
+      );
+    }
+
+    function cancelMoveRequiredToCompleted() {
+      pendingMoveReqId = null;
+      closeModalById('utilityModal');
+    }
+
+    function confirmMoveRequiredToCompleted() {
+      const id = pendingMoveReqId;
+      pendingMoveReqId = null;
+      const r = (state.remainingRequired || []).find(x => x.id === id);
+      if (!r) { closeModalById('utilityModal'); return; }
+      const input = document.getElementById('moveReqSemester');
+      const semester = (input && input.value.trim()) || getCurrentAcademicTerm();
+      if (!Array.isArray(state.completedCourses)) state.completedCourses = [];
+      state.completedCourses.push({
+        id: uid('cc'),
+        semester,
+        title: r.title,
+        courseType: r.courseType,
+        credits: Number(r.credits) || 0,
+        note: r.note || ''
+      });
+      state.remainingRequired = (state.remainingRequired || []).filter(x => x.id !== id);
+      closeModalById('utilityModal');
+      saveState();
+      renderSimulator();
+      showToast(`'${r.title}'을(를) 기이수 목록으로 옮겼습니다. (${semester})`);
+    }
+
+    // 남은 필수 과목의 과목명·구분·학점을 수강신청 후보 과목 폼에 미리 채워준다 (요일·시간은 직접 선택)
+    function sendRequiredToCandidate(id) {
+      const r = (state.remainingRequired || []).find(x => x.id === id);
+      if (!r) return;
+      const titleEl = document.getElementById('candTitle');
+      if (!titleEl) return;
+      titleEl.value = r.title;
+      const typeEl = document.getElementById('candType');
+      if (typeEl) {
+        const t = String(r.courseType || '');
+        typeEl.value = t.includes('전공필수') ? '전공필수' : (t.includes('전공') ? '전공선택' : '교양');
+      }
+      const creditsEl = document.getElementById('candCredits');
+      if (creditsEl) creditsEl.value = Number(r.credits) || 3;
+      const form = titleEl.closest('form');
+      if (form && typeof form.scrollIntoView === 'function') form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const dayEl = document.getElementById('candDay');
+      if (dayEl) setTimeout(() => { try { dayEl.focus({ preventScroll: true }); } catch (e) { dayEl.focus(); } }, 350);
+      showToast(`'${r.title}'을(를) 수강 후보 폼에 채웠어요. 요일·시간을 고르고 [후보 추가]를 눌러 주세요.`);
     }
 
     // ==================== EVENT MODAL (ADD / EDIT / CONFLICT / TRAVEL WARNING) ====================
@@ -5452,6 +6027,26 @@ create policy "room_update_policy"
         if (app) return applyCandidateToTimetable(app.dataset.candId);
         const del = e.target.closest('[data-action="del-cand"]');
         if (del) return deleteCandidateCourse(del.dataset.candId);
+      });
+
+      document.getElementById('completedList').addEventListener('click', (e) => {
+        const edit = e.target.closest('[data-action="edit-completed"]');
+        if (edit) return editCompletedCourse(edit.dataset.id);
+        const del = e.target.closest('[data-action="del-completed"]');
+        if (del) return deleteCompletedCourse(del.dataset.id);
+      });
+
+      document.getElementById('remainingList').addEventListener('click', (e) => {
+        const tgl = e.target.closest('[data-action="toggle-req-done"]');
+        if (tgl) return toggleRequiredDone(tgl.dataset.id);
+        const mv = e.target.closest('[data-action="move-req-to-completed"]');
+        if (mv) return openMoveRequiredToCompleted(mv.dataset.id);
+        const cand = e.target.closest('[data-action="send-req-to-candidate"]');
+        if (cand) return sendRequiredToCandidate(cand.dataset.id);
+        const edit = e.target.closest('[data-action="edit-req"]');
+        if (edit) return editRequiredCourse(edit.dataset.id);
+        const del = e.target.closest('[data-action="del-req"]');
+        if (del) return deleteRequiredCourse(del.dataset.id);
       });
 
       document.getElementById('cdTaskList').addEventListener('click', (e) => {
