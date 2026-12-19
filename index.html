@@ -599,42 +599,6 @@
         </div>
       </div>
 
-      <!-- Completed Courses (기이수 내역) -->
-      <div class="bg-white rounded-3xl border border-pastel-grayBorder p-5 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="min-w-0">
-            <h3 class="font-bold text-sm text-pastel-grayDark flex items-center gap-1.5">
-              <i data-lucide="book-open-check" class="w-4 h-4 text-pastel-pinkText"></i>
-              이미 들은 과목 (기이수 내역)
-            </h3>
-            <p class="text-[11px] text-pastel-grayMuted mt-0.5">학기별로 묶어서 보여줘요 · 자동 계산: 총학점 / 전공(전공필수·전공선택) / 교양(교양필수·교양선택)</p>
-          </div>
-          <button type="button" onclick="applyCompletedCreditsToGraduation()" class="px-3 py-2 rounded-xl bg-pastel-pinkDeep hover:bg-pink-500 text-white text-[11px] font-bold shadow-sm shrink-0">
-            목록에서 기이수 학점 자동 계산
-          </button>
-        </div>
-
-        <div id="completedSummary" class="flex flex-wrap items-center gap-1.5 text-[11px]"></div>
-
-        <form onsubmit="addCompletedCourse(event)" class="grid grid-cols-2 sm:grid-cols-12 gap-2 text-xs bg-pastel-pinkSoft/40 p-3 rounded-2xl border border-pastel-pink">
-          <input id="compTitle" type="text" required placeholder="과목명" aria-label="기이수 과목명" class="col-span-2 sm:col-span-3 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
-          <input id="compSemester" type="text" required list="semesterOptions" placeholder="학기 (예: 2026-1)" aria-label="이수 학기" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
-          <select id="compType" aria-label="이수 구분" class="col-span-1 sm:col-span-2 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder">
-            <option value="전공필수">전공필수</option>
-            <option value="전공선택">전공선택</option>
-            <option value="교양필수">교양필수</option>
-            <option value="교양선택">교양선택</option>
-            <option value="학문의기초">학문의기초</option>
-            <option value="일반선택">일반선택</option>
-          </select>
-          <input id="compCredits" type="number" min="0" max="12" step="0.5" value="3" placeholder="학점" aria-label="학점" class="col-span-1 sm:col-span-1 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
-          <input id="compNote" type="text" placeholder="메모 (예: P/F, 일반교양)" aria-label="메모" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
-          <button type="submit" class="col-span-2 sm:col-span-2 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pink-500 text-white font-bold">과목 추가</button>
-        </form>
-
-        <div id="completedList" class="space-y-3"></div>
-      </div>
-
       <!-- Remaining Required Courses -->
       <div class="bg-white rounded-3xl border border-pastel-grayBorder p-5 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -665,6 +629,56 @@
         </form>
 
         <div id="remainingList" class="space-y-3"></div>
+      </div>
+
+      <!-- Completed Courses (기이수 내역) -->
+      <div class="bg-white rounded-3xl border border-pastel-grayBorder p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h3 class="font-bold text-sm text-pastel-grayDark flex items-center gap-1.5">
+              <i data-lucide="book-open-check" class="w-4 h-4 text-pastel-pinkText"></i>
+              이미 들은 과목 (기이수 내역)
+            </h3>
+            <p class="text-[11px] text-pastel-grayMuted mt-0.5">학기별로 묶어서 보여줘요 · 성적을 고르면 평점(4.5 만점) 자동 계산(미공개·P·NP 제외) · 자동 계산: 총학점 / 전공 / 교양</p>
+          </div>
+          <button type="button" onclick="applyCompletedCreditsToGraduation()" class="px-3 py-2 rounded-xl bg-pastel-pinkDeep hover:bg-pink-500 text-white text-[11px] font-bold shadow-sm shrink-0">
+            목록에서 기이수 학점 자동 계산
+          </button>
+        </div>
+
+        <div id="completedSummary" class="flex flex-wrap items-center gap-1.5 text-[11px]"></div>
+
+        <form onsubmit="addCompletedCourse(event)" class="grid grid-cols-2 sm:grid-cols-12 gap-2 text-xs bg-pastel-pinkSoft/40 p-3 rounded-2xl border border-pastel-pink">
+          <input id="compTitle" type="text" required placeholder="과목명" aria-label="기이수 과목명" class="col-span-2 sm:col-span-3 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+          <input id="compSemester" type="text" required list="semesterOptions" placeholder="학기 (예: 2026-1)" aria-label="이수 학기" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+          <select id="compType" aria-label="이수 구분" class="col-span-1 sm:col-span-2 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder">
+            <option value="전공필수">전공필수</option>
+            <option value="전공선택">전공선택</option>
+            <option value="교양필수">교양필수</option>
+            <option value="교양선택">교양선택</option>
+            <option value="학문의기초">학문의기초</option>
+            <option value="일반선택">일반선택</option>
+          </select>
+          <input id="compCredits" type="number" min="0" max="12" step="0.5" value="3" placeholder="학점" aria-label="학점" class="col-span-1 sm:col-span-1 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+          <select id="compGrade" aria-label="성적" class="col-span-1 sm:col-span-2 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder">
+            <option value="미공개" selected>성적 미공개</option>
+            <option value="A+">A+ (4.5)</option>
+            <option value="A0">A0 (4.0)</option>
+            <option value="B+">B+ (3.5)</option>
+            <option value="B0">B0 (3.0)</option>
+            <option value="C+">C+ (2.5)</option>
+            <option value="C0">C0 (2.0)</option>
+            <option value="D+">D+ (1.5)</option>
+            <option value="D0">D0 (1.0)</option>
+            <option value="F">F (0.0)</option>
+            <option value="P">P (평점 제외)</option>
+            <option value="NP">NP (평점 제외)</option>
+          </select>
+          <input id="compNote" type="text" placeholder="메모 (예: P/F, 일반교양)" aria-label="메모" class="col-span-2 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+          <button type="submit" class="col-span-2 sm:col-span-2 sm:col-start-11 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pink-500 text-white font-bold">과목 추가</button>
+        </form>
+
+        <div id="completedList" class="space-y-3"></div>
       </div>
 
       <datalist id="semesterOptions"></datalist>
@@ -1361,6 +1375,11 @@
     // 수정한 적 없는 초기 기본 상태를 나타내는 타임스탬프.
     // (빈 기본 상태가 현재 시각을 갖고 Drive의 실제 시간표를 덮어쓰는 사고를 막기 위함)
     const UNTOUCHED_TIMESTAMP = '1970-01-01T00:00:00.000Z';
+    // 기이수 과목 성적 옵션 (4.5 만점). 미공개·P·NP는 평점 산출(분모 학점)에서 제외
+    const DEFAULT_GRADE = '미공개';
+    const GRADE_OPTIONS = ['미공개', 'A+', 'A0', 'B+', 'B0', 'C+', 'C0', 'D+', 'D0', 'F', 'P', 'NP'];
+    const GRADE_POINTS = { 'A+': 4.5, 'A0': 4.0, 'B+': 3.5, 'B0': 3.0, 'C+': 2.5, 'C0': 2.0, 'D+': 1.5, 'D0': 1.0, 'F': 0.0 };
+    const GPA_MAX = 4.5;
     // Google Drive 자동 저장 (Google Identity Services + Drive API)
     const GOOGLE_CLIENT_ID_KEY = 'pastel_timetable_google_client_id_v1';
     const DRIVE_CFG_KEY = 'pastel_timetable_drive_cfg_v1';
@@ -1577,6 +1596,33 @@ create policy "room_update_policy"
       return !u || u === UNTOUCHED_TIMESTAMP;
     }
 
+    // updatedAt을 제외한 실제 시간표 내용을 키 순서와 무관하게 안정적으로 직렬화
+    function stableStringify(value) {
+      if (value === null || value === undefined) return 'null';
+      if (typeof value !== 'object') return JSON.stringify(value);
+      if (Array.isArray(value)) return '[' + value.map(stableStringify).join(',') + ']';
+      const keys = Object.keys(value).sort();
+      return '{' + keys.map(k => JSON.stringify(k) + ':' + stableStringify(value[k])).join(',') + '}';
+    }
+
+    // 내용 해시(지문): 타임스탬프가 같아도 실제 내용이 같은지/다른지 판별
+    function stateContentFingerprint(s) {
+      if (!s || typeof s !== 'object') return '';
+      try {
+        const copy = {};
+        Object.keys(s).forEach(k => { if (k !== 'updatedAt') copy[k] = s[k]; });
+        const str = stableStringify(copy);
+        let hash = 0x811c9dc5;
+        for (let i = 0; i < str.length; i++) {
+          hash ^= str.charCodeAt(i);
+          hash = Math.imul(hash, 0x01000193) >>> 0;
+        }
+        return (hash >>> 0).toString(16).padStart(8, '0') + '-' + str.length;
+      } catch (e) {
+        return '';
+      }
+    }
+
     function createDefaultState() {
       const monYmd = toYMD(getMondayOfDate(new Date()));
       return {
@@ -1627,6 +1673,7 @@ create policy "room_update_policy"
           title: String((c && c.title) || '제목 없음'),
           courseType: String((c && c.courseType) || '교양선택'),
           credits: Number(c && c.credits) || 0,
+          grade: normalizeGrade(c && c.grade),
           note: String((c && c.note) || '')
         })) : def.completedCourses,
         remainingRequired: Array.isArray(raw.remainingRequired) ? raw.remainingRequired.map(r => ({
@@ -2082,8 +2129,8 @@ create policy "room_update_policy"
       // 원격과 로컬을 비교해
       //  - 'pull'   : Drive 내용을 이 기기에 불러오기
       //  - 'push'   : 이 기기 내용을 Drive에 올리기
-      //  - 'choose' : 둘 다 사용자 일정이 있고 서로 다름 → 사용자가 선택
       //  - 'same'   : 이미 같은 상태
+      // 둘 다 내용이 있는 경우에도 팝업 없이 updatedAt이 더 최신인 쪽을 자동 선택한다.
       resolveSyncDecision(remote) {
         const remoteState = remote && remote.state;
         const localHas = hasUserContent(state);
@@ -2092,7 +2139,6 @@ create policy "room_update_policy"
         const remoteUntouched = !remote || isUntouchedState(remote);
         const localUpdated = state.updatedAt || UNTOUCHED_TIMESTAMP;
         const remoteUpdated = (remote && remote.updatedAt) || UNTOUCHED_TIMESTAMP;
-        if (localUpdated === remoteUpdated && localHas === remoteHas) return 'same';
         // 수정한 적 없는 초기 기본 상태는 Drive에 내용이 있으면 무조건 Drive를 불러온다
         if (localUntouched && !localHas) return remoteHas ? 'pull' : 'same';
         // Drive 쪽이 빈 기본 상태라면 로컬 일정을 절대 잃지 않도록 로컬을 올린다
@@ -2102,44 +2148,29 @@ create policy "room_update_policy"
         // Drive가 비었는데 이 기기에 일정이 있으면 로컬을 올린다
         if (localHas && !remoteHas) return 'push';
         if (!localHas && !remoteHas) return 'same';
-        // 둘 다 일정이 있고 타임스탬프가 다르면 자동 덮어쓰기 대신 사용자에게 묻는다
-        return localUpdated === remoteUpdated ? 'same' : 'choose';
-      },
-      describeStateSummary(s, updatedAt) {
-        const plans = (s && Array.isArray(s.plans)) ? s.plans : [];
-        const evCount = plans.reduce((n, p) => n + (Array.isArray(p && p.events) ? p.events.length : 0), 0);
-        const t = updatedAt && updatedAt !== UNTOUCHED_TIMESTAMP ? this.formatTime(updatedAt) : '';
-        return `일정 ${evCount}개${t ? ' · 마지막 수정 ' + t : ''}`;
-      },
-      promptDriveConflict(remote, fileId) {
-        window._pendingDriveConflict = { remote, fileId };
-        const localSummary = this.describeStateSummary(state, state.updatedAt);
-        const remoteSummary = this.describeStateSummary(remote.state, remote.updatedAt);
-        openUtilityModal(
-          'Google Drive에 다른 시간표가 있습니다',
-          `<div class="space-y-2.5 leading-relaxed">
-            <p>Google Drive와 이 기기의 시간표가 서로 다릅니다. 어느 쪽을 쓸지 골라 주세요.</p>
-            <div class="grid grid-cols-1 gap-2">
-              <div class="p-2.5 rounded-xl bg-pastel-pinkSoft/60 border border-pastel-pink text-pastel-pinkText">
-                <div class="font-bold">☁️ Google Drive</div>
-                <div>${escapeHtml(remoteSummary)}</div>
-              </div>
-              <div class="p-2.5 rounded-xl bg-pastel-grayBg border border-pastel-grayBorder text-pastel-grayDark">
-                <div class="font-bold">📱 이 기기</div>
-                <div>${escapeHtml(localSummary)}</div>
-              </div>
-            </div>
-            <div class="grid grid-cols-1 gap-2 pt-1">
-              <button type="button" onclick="finalizeDriveConflict('pull')" class="w-full py-2.5 px-3 rounded-xl border border-pastel-pink bg-pastel-pinkSoft hover:bg-pastel-pink text-pastel-pinkText font-bold text-left">
-                ☁️ 클라우드 시간표 불러오기 (이 기기 내용은 자동 백업)
-              </button>
-              <button type="button" onclick="finalizeDriveConflict('push')" class="w-full py-2.5 px-3 rounded-xl border border-pastel-grayBorder bg-white hover:bg-pastel-grayBg text-pastel-grayDark font-bold text-left">
-                📤 내 현재 시간표로 덮어쓰기
-              </button>
-            </div>
-          </div>`,
-          `<button type="button" onclick="cancelDriveConflict()" class="px-4 py-2 rounded-xl bg-pastel-grayBg text-xs font-semibold">나중에</button>`
-        );
+
+        // 여기부터는 양쪽 모두 사용자 내용이 있는 경우
+        // 타임스탬프가 같아도 내용이 같으면 동기화가 필요 없다
+        const sameContent = stateContentFingerprint(state) === stateContentFingerprint(remoteState);
+        if (localUpdated === remoteUpdated) return sameContent ? 'same' : 'pull';
+        if (sameContent) return 'same';
+
+        // 타임스탬프가 다르면 더 최신 쪽을 자동 선택 (충돌 선택 모달 없음)
+        const localTime = Date.parse(localUpdated);
+        const remoteTime = Date.parse(remoteUpdated);
+        const localValid = !isNaN(localTime);
+        const remoteValid = !isNaN(remoteTime);
+        if (localValid && remoteValid) {
+          if (remoteTime > localTime) return 'pull';
+          if (localTime > remoteTime) return 'push';
+        } else if (localValid && !remoteValid) {
+          // 로컬 타임스탬프만 유효하면 로컬이 더 최신으로 판단
+          return 'push';
+        } else if (!localValid && remoteValid) {
+          return 'pull';
+        }
+        // 타임스탬프가 같거나 둘 다 파싱 불가한데 내용만 다르면 Drive 내용을 안전하게 불러온다
+        return 'pull';
       },
       async initialSync() {
         this.status = 'syncing';
@@ -2164,19 +2195,11 @@ create policy "room_update_policy"
         const decision = this.resolveSyncDecision(remote);
         if (decision === 'pull') {
           this.applyRemoteState(remote, file.id, true);
-          showToast('Google Drive에 있던 최신 시간표를 불러왔습니다.');
+          showToast('☁️ 최신 시간표를 자동으로 불러왔어요');
         } else if (decision === 'push') {
           await this.uploadState(file.id);
           this.markConnected();
           showToast('내 시간표를 Google Drive에 저장했습니다.');
-        } else if (decision === 'choose') {
-          this.saveCfg(Object.assign({}, this.cfg || {}, {
-            clientId: this.clientId,
-            autoConnect: true,
-            fileId: file.id
-          }));
-          this.markConnected();
-          this.promptDriveConflict(remote, file.id);
         } else {
           this.saveCfg(Object.assign({}, this.cfg || {}, {
             clientId: this.clientId,
@@ -2279,19 +2302,13 @@ create policy "room_update_policy"
           const remoteUpdated = (remote && remote.updatedAt) || UNTOUCHED_TIMESTAMP;
           const decision = remote ? this.resolveSyncDecision(remote) : 'same';
           if (decision === 'pull') {
-            this.applyRemoteState(remote, fileId, !manual);
-            if (manual) showToast('Google Drive의 시간표를 불러왔습니다.');
+            this.applyRemoteState(remote, fileId, true);
+            showToast(manual ? 'Google Drive의 시간표를 불러왔습니다.' : '☁️ 최신 시간표를 자동으로 불러왔어요');
           } else if (decision === 'push') {
             await this.uploadState(fileId);
             this.hasPendingUpload = false;
             this.markConnected();
             if (manual) showToast('내 시간표를 Google Drive에 저장했습니다.');
-          } else if (decision === 'choose') {
-            this.saveCfg(Object.assign({}, this.cfg || {}, { clientId: this.clientId, autoConnect: true, fileId }));
-            this.status = 'connected';
-            this.statusSub = '';
-            this.updateUI();
-            this.promptDriveConflict(remote, fileId);
           } else {
             this.saveCfg(Object.assign({}, this.cfg || {}, { clientId: this.clientId, autoConnect: true, fileId }));
             this.status = 'connected';
@@ -3695,6 +3712,68 @@ create policy "room_update_policy"
       return list.map(t => `<option value="${escapeHtml(t)}" ${t === cur ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('');
     }
 
+    function normalizeGrade(g) {
+      const v = String(g == null ? '' : g).trim().toUpperCase();
+      return GRADE_OPTIONS.includes(v) ? v : DEFAULT_GRADE;
+    }
+
+    function gradeOptionsHtml(selected) {
+      const cur = normalizeGrade(selected);
+      return GRADE_OPTIONS.map(g => `<option value="${escapeHtml(g)}" ${g === cur ? 'selected' : ''}>${escapeHtml(g)}</option>`).join('');
+    }
+
+    function gradeBadgeClass(grade) {
+      const g = normalizeGrade(grade);
+      if (g === DEFAULT_GRADE) return 'bg-pastel-grayBg text-pastel-grayMuted border-dashed border-pastel-grayBorder';
+      if (g === 'P' || g === 'NP') return 'bg-sky-50 text-sky-700 border-sky-200';
+      if (g === 'F') return 'bg-rose-50 text-rose-600 border-rose-200';
+      const p = GRADE_POINTS[g];
+      if (p >= 4.0) return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      if (p >= 3.0) return 'bg-pastel-pinkSoft text-pastel-pinkText border-pastel-pink';
+      return 'bg-amber-50 text-amber-700 border-amber-200';
+    }
+
+    // 4.5 만점 평점 계산: 미공개·P·NP는 분모(산출 학점)에서 제외, F는 0점으로 포함
+    function getCompletedGpaSummary(courses) {
+      const list = Array.isArray(courses) ? courses : (Array.isArray(state.completedCourses) ? state.completedCourses : []);
+      let gradedCredits = 0, weighted = 0, gradedCount = 0;
+      const bySemester = {};
+      list.forEach(c => {
+        const semKey = String((c && c.semester) || '').trim();
+        if (!bySemester[semKey]) bySemester[semKey] = { gradedCredits: 0, weighted: 0, gradedCount: 0, totalCount: 0 };
+        bySemester[semKey].totalCount += 1;
+        const grade = normalizeGrade(c && c.grade);
+        if (!Object.prototype.hasOwnProperty.call(GRADE_POINTS, grade)) return;
+        const cr = Number(c && c.credits) || 0;
+        if (cr <= 0) return;
+        const pts = GRADE_POINTS[grade] * cr;
+        weighted += pts;
+        gradedCredits += cr;
+        gradedCount += 1;
+        bySemester[semKey].weighted += pts;
+        bySemester[semKey].gradedCredits += cr;
+        bySemester[semKey].gradedCount += 1;
+      });
+      Object.keys(bySemester).forEach(k => {
+        const sem = bySemester[k];
+        sem.gradedCredits = Math.round(sem.gradedCredits * 10) / 10;
+        sem.gpa = sem.gradedCredits > 0 ? Math.round((sem.weighted / sem.gradedCredits) * 100) / 100 : null;
+        delete sem.weighted;
+      });
+      gradedCredits = Math.round(gradedCredits * 10) / 10;
+      return {
+        hasGraded: gradedCredits > 0,
+        gradedCount,
+        gradedCredits,
+        gpa: gradedCredits > 0 ? Math.round((weighted / gradedCredits) * 100) / 100 : null,
+        bySemester
+      };
+    }
+
+    function formatGpa(gpa) {
+      return (typeof gpa === 'number' && isFinite(gpa)) ? `${gpa.toFixed(2)} / ${GPA_MAX.toFixed(2)}` : DEFAULT_GRADE;
+    }
+
     // 기이수 목록 기준 학점 합산: 총학점 / 전공(전공필수·전공선택) / 교양(교양필수·교양선택) / 기타(학문의기초·일반선택)
     function getCompletedCreditsSummary() {
       const list = Array.isArray(state.completedCourses) ? state.completedCourses : [];
@@ -3730,11 +3809,13 @@ create policy "room_update_policy"
       refreshSemesterDatalist();
 
       const s = getCompletedCreditsSummary();
+      const gpa = getCompletedGpaSummary(list);
       const g = state.graduation || {};
       const sumEl = document.getElementById('completedSummary');
       if (sumEl) {
         sumEl.innerHTML = `
           <span class="px-2 py-0.5 rounded-full bg-pastel-pinkSoft text-pastel-pinkText border border-pastel-pink font-bold">${s.count}과목 · ${formatCredits(s.total)}학점</span>
+          <span class="px-2 py-0.5 rounded-full bg-white text-pastel-grayDark border border-pastel-pink font-bold">전체 평점 <strong class="text-pastel-pinkText">${formatGpa(gpa.gpa)}</strong>${gpa.hasGraded ? ` <span class="text-pastel-grayMuted font-normal">(산출 ${formatCredits(gpa.gradedCredits)}학점)</span>` : ''}</span>
           <span class="px-2 py-0.5 rounded-full bg-white text-pastel-grayDark border border-pastel-grayBorder">전공 <strong>${formatCredits(s.major)}</strong></span>
           <span class="px-2 py-0.5 rounded-full bg-white text-pastel-grayDark border border-pastel-grayBorder">교양 <strong>${formatCredits(s.gen)}</strong></span>
           <span class="px-2 py-0.5 rounded-full bg-white text-pastel-grayMuted border border-pastel-grayBorder">기타(학문의기초·일반선택) <strong>${formatCredits(s.other)}</strong></span>
@@ -3761,12 +3842,14 @@ create policy "room_update_policy"
       listEl.innerHTML = keys.map(key => {
         const items = groups.get(key);
         const semTotal = Math.round(items.reduce((a, c) => a + (Number(c.credits) || 0), 0) * 10) / 10;
+        const semGpa = (gpa.bySemester && gpa.bySemester[key]) || { gpa: null, gradedCredits: 0 };
         return `
           <div class="space-y-1.5">
             <div class="flex items-center justify-between gap-2 px-1 flex-wrap">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="px-2 py-0.5 rounded-lg bg-pastel-pinkSoft text-pastel-pinkText border border-pastel-pink text-[11px] font-bold">${escapeHtml(formatTermLabel(key))}</span>
                 <span class="text-[11px] text-pastel-grayMuted">${items.length}과목 · ${formatCredits(semTotal)}학점</span>
+                <span class="px-2 py-0.5 rounded-full border text-[11px] font-semibold ${semGpa.gradedCredits ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-pastel-grayBg text-pastel-grayMuted border-dashed border-pastel-grayBorder'}" title="${escapeHtml(formatTermLabel(key))} 평점">평점 ${formatGpa(semGpa.gpa)}${semGpa.gradedCredits ? ` <span class="font-normal">(산출 ${formatCredits(semGpa.gradedCredits)}학점)</span>` : ''}</span>
               </div>
             </div>
             <div class="space-y-1.5">${items.map(renderCompletedCourseRow).join('')}</div>
@@ -3782,8 +3865,9 @@ create policy "room_update_policy"
             <input data-field="semester" type="text" required list="semesterOptions" value="${escapeHtml(c.semester)}" aria-label="이수 학기" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
             <select data-field="courseType" aria-label="이수 구분" class="col-span-1 sm:col-span-2 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder">${courseTypeOptionsHtml(c.courseType)}</select>
             <input data-field="credits" type="number" min="0" max="12" step="0.5" value="${Number(c.credits) || 0}" aria-label="학점" class="col-span-1 sm:col-span-1 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
-            <input data-field="note" type="text" value="${escapeHtml(c.note || '')}" placeholder="메모" aria-label="메모" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
-            <div class="col-span-2 sm:col-span-2 flex items-center gap-1.5">
+            <select data-field="grade" aria-label="성적" class="col-span-1 sm:col-span-2 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder">${gradeOptionsHtml(c.grade)}</select>
+            <input data-field="note" type="text" value="${escapeHtml(c.note || '')}" placeholder="메모" aria-label="메모" class="col-span-2 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+            <div class="col-span-2 sm:col-span-2 sm:col-start-11 flex items-center gap-1.5">
               <button type="submit" class="flex-1 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pink-500 text-white font-bold">저장</button>
               <button type="button" onclick="cancelCompletedCourseEdit()" class="px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder font-semibold text-pastel-grayDark">취소</button>
             </div>
@@ -3798,6 +3882,7 @@ create policy "room_update_policy"
             ${c.note ? `<span class="text-[10px] text-pastel-grayMuted">${escapeHtml(c.note)}</span>` : ''}
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
+            <select data-action="set-completed-grade" data-id="${escapeHtml(c.id)}" aria-label="${escapeHtml(c.title)} 성적" title="성적 바로 선택" class="px-2 py-1 rounded-xl border text-[11px] font-bold cursor-pointer ${gradeBadgeClass(c.grade)}">${gradeOptionsHtml(c.grade)}</select>
             <button type="button" data-action="edit-completed" data-id="${escapeHtml(c.id)}" class="px-2.5 py-1 rounded-xl bg-white border border-pastel-grayBorder hover:bg-pastel-pinkSoft text-[11px] font-semibold text-pastel-grayDark">수정</button>
             <button type="button" data-action="del-completed" data-id="${escapeHtml(c.id)}" class="px-2.5 py-1 rounded-xl bg-white border border-pastel-grayBorder hover:text-red-500 text-[11px]">삭제</button>
           </div>
@@ -3812,16 +3897,19 @@ create policy "room_update_policy"
       if (!semester) return showToast('이수 학기를 입력해 주세요. (예: 2026-1)');
       if (!Array.isArray(state.completedCourses)) state.completedCourses = [];
       const rawCredits = Number(document.getElementById('compCredits').value);
+      const gradeEl = document.getElementById('compGrade');
       state.completedCourses.push({
         id: uid('cc'),
         semester,
         title,
         courseType: document.getElementById('compType').value,
         credits: Number.isFinite(rawCredits) && rawCredits >= 0 ? rawCredits : 0,
+        grade: normalizeGrade(gradeEl ? gradeEl.value : DEFAULT_GRADE),
         note: document.getElementById('compNote').value.trim()
       });
       document.getElementById('compTitle').value = '';
       document.getElementById('compCredits').value = '3';
+      if (gradeEl) gradeEl.value = DEFAULT_GRADE;
       document.getElementById('compNote').value = '';
       saveState();
       renderSimulator();
@@ -3853,11 +3941,23 @@ create policy "room_update_policy"
       item.semester = val('semester').trim();
       item.courseType = val('courseType') || '교양선택';
       item.credits = Number.isFinite(credits) && credits >= 0 ? credits : 0;
+      item.grade = normalizeGrade(val('grade'));
       item.note = val('note').trim();
       editingCompletedId = null;
       saveState();
       renderSimulator();
       showToast(`'${item.title}' 과목을 수정했습니다.`);
+    }
+
+    function changeCompletedGrade(id, grade) {
+      const item = (state.completedCourses || []).find(c => c.id === id);
+      if (!item) return;
+      const g = normalizeGrade(grade);
+      if (normalizeGrade(item.grade) === g) return;
+      item.grade = g;
+      saveState();
+      renderSimulator();
+      showToast(`'${item.title}' 성적을 '${g}'(으)로 설정했습니다.`);
     }
 
     function deleteCompletedCourse(id) {
@@ -4089,6 +4189,7 @@ create policy "room_update_policy"
         title: r.title,
         courseType: r.courseType,
         credits: Number(r.credits) || 0,
+        grade: DEFAULT_GRADE,
         note: r.note || ''
       });
       state.remainingRequired = (state.remainingRequired || []).filter(x => x.id !== id);
@@ -6034,6 +6135,12 @@ create policy "room_update_policy"
         if (edit) return editCompletedCourse(edit.dataset.id);
         const del = e.target.closest('[data-action="del-completed"]');
         if (del) return deleteCompletedCourse(del.dataset.id);
+      });
+
+      document.getElementById('completedList').addEventListener('change', (e) => {
+        const gradeSel = e.target.closest('[data-action="set-completed-grade"]');
+        if (!gradeSel) return;
+        changeCompletedGrade(gradeSel.dataset.id, gradeSel.value);
       });
 
       document.getElementById('remainingList').addEventListener('click', (e) => {
