@@ -139,6 +139,35 @@
         padding: 20px 16px calc(20px + env(safe-area-inset-bottom)) !important;
       }
     }
+    /* ===== 플랜 탭 드래그 순서 변경 ===== */
+    .plan-tab-item {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-user-drag: none;
+      transition: transform .16s cubic-bezier(.2,.8,.2,1), background-color .15s;
+      will-change: transform;
+    }
+    .plan-tab-item button {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    #planTabsContainer { scrollbar-width: none; }
+    #planTabsContainer::-webkit-scrollbar { display: none; }
+    #planTabsContainer.plan-tab-dragging { overflow: visible !important; }
+    .plan-tab-dragging-el {
+      position: relative;
+      z-index: 70;
+      transition: none !important;
+      box-shadow: 0 8px 20px rgba(236, 112, 155, .38), 0 2px 6px rgba(0, 0, 0, .08);
+      opacity: .96;
+    }
+    body.plan-tab-drag-lock, body.plan-tab-drag-lock * {
+      cursor: grabbing !important;
+      -webkit-user-select: none !important;
+      user-select: none !important;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1107,7 +1136,7 @@
             <span id="driveStatusDot" class="w-2.5 h-2.5 rounded-full bg-gray-400 shrink-0"></span>
             <div class="min-w-0">
               <div id="driveStatusLabel" class="font-bold text-pastel-grayDark">Google Drive 미연결 (로컬 저장 중)</div>
-              <div id="driveStatusSub" class="text-[11px] text-pastel-grayMuted truncate">Client ID를 넣고 'Google로 로그인 및 동기화'를 누르면 바로 시작됩니다.</div>
+              <div id="driveStatusSub" class="text-[11px] text-pastel-grayMuted truncate">'Google로 로그인' 버튼을 누르면 바로 시작됩니다.</div>
             </div>
           </div>
           <button id="btnDriveSyncNow" type="button" onclick="driveManualSync()" class="hidden px-3 py-1.5 rounded-xl bg-white border border-pastel-grayBorder hover:bg-pastel-pinkSoft text-pastel-grayDark font-semibold shrink-0">
@@ -1115,24 +1144,17 @@
           </button>
         </div>
 
-        <div class="space-y-2 text-xs">
-          <label for="googleClientIdInput" class="block font-semibold text-pastel-grayDark">Google OAuth 클라이언트 ID *</label>
-          <div class="flex gap-2">
-            <input id="googleClientIdInput" type="text" autocomplete="off" spellcheck="false" placeholder="1234567890-xxxxxxxxxxxxxxxx.apps.googleusercontent.com" oninput="onGoogleClientIdInput()" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-pastel-grayBorder focus:outline-none focus:border-pastel-pinkDeep font-mono text-[11px]" />
-            <button type="button" onclick="saveGoogleClientId(true)" class="px-3 py-2 rounded-xl bg-pastel-pinkSoft hover:bg-pastel-pink border border-pastel-pink text-pastel-pinkText font-bold shrink-0">저장</button>
-          </div>
-          <p class="text-[11px] text-pastel-grayMuted leading-relaxed">한 번 입력하면 이 브라우저에 저장돼요. 비밀 키가 아니라 브라우저에 공개돼도 안전한 ID입니다.</p>
-        </div>
-
         <div class="grid grid-cols-1 gap-2">
           <button id="btnGoogleLogin" type="button" onclick="connectGoogleDrive()" class="py-2.5 px-3 rounded-xl bg-[#1a73e8] hover:bg-[#1765cc] text-white font-bold shadow-sm flex items-center justify-center gap-2 transition-colors">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303C33.65 32.657 29.22 36 24 36c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>
-            <span id="btnGoogleLoginLabel">Google로 로그인 및 동기화</span>
+            <span id="btnGoogleLoginLabel">Google로 로그인</span>
           </button>
           <button id="btnDriveDisconnect" type="button" onclick="disconnectGoogleDrive()" class="hidden py-2.5 px-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-semibold border border-red-100">
             연결 해제
           </button>
         </div>
+
+        <p id="driveAutoHint" class="text-[11px] text-pastel-grayMuted leading-relaxed text-center">한 번만 로그인하면 다음부터는 버튼 없이 자동으로 로그인 상태를 이어가며 Drive와 동기화돼요.</p>
 
         <div class="p-3 rounded-2xl bg-pastel-grayBg/70 border border-pastel-grayBorder text-[11px] text-pastel-grayMuted leading-relaxed space-y-1">
           <div>📁 저장 위치: 내 드라이브의 앱 전용 숨김 폴더 · <code class="font-mono text-pastel-grayDark">pastel_timetable_v1.json</code> (일반 파일 목록엔 안 보여요)</div>
@@ -1140,6 +1162,19 @@
           <div>⏱ 자동 저장: 일정을 바꾸면 1.5초 뒤 Drive에 자동 저장 · 화면으로 돌아오면 최신 상태 확인</div>
           <div id="driveLastSyncLine" class="hidden text-pastel-pinkText font-semibold"></div>
         </div>
+
+        <details id="driveAdvancedDetails" class="rounded-2xl bg-pastel-grayBg/70 border border-pastel-grayBorder p-3 text-xs">
+          <summary class="font-bold text-pastel-grayDark cursor-pointer select-none">⚙️ 고급 설정 · Google OAuth 클라이언트 ID 변경</summary>
+          <div class="mt-2.5 space-y-2 text-xs">
+            <label for="googleClientIdInput" class="block font-semibold text-pastel-grayDark">Google OAuth 클라이언트 ID</label>
+            <div class="flex gap-2">
+              <input id="googleClientIdInput" type="text" autocomplete="off" spellcheck="false" placeholder="1234567890-xxxxxxxxxxxxxxxx.apps.googleusercontent.com" oninput="onGoogleClientIdInput()" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-pastel-grayBorder focus:outline-none focus:border-pastel-pinkDeep font-mono text-[11px]" />
+              <button type="button" onclick="saveGoogleClientId(true)" class="px-3 py-2 rounded-xl bg-pastel-pinkSoft hover:bg-pastel-pink border border-pastel-pink text-pastel-pinkText font-bold shrink-0">저장</button>
+            </div>
+            <p class="text-[11px] text-pastel-grayMuted leading-relaxed">기본 Client ID가 앱에 내장돼 있어 보통은 바꿀 필요가 없어요. 비밀 키가 아니라 브라우저에 공개돼도 안전한 ID입니다.</p>
+            <button type="button" onclick="resetGoogleClientIdToDefault()" class="w-full py-2 rounded-xl bg-white hover:bg-pastel-pinkSoft border border-pastel-grayBorder font-semibold text-pastel-grayDark">기본 Client ID로 되돌리기</button>
+          </div>
+        </details>
 
         <details id="driveGuideDetails" class="rounded-2xl bg-pastel-pinkSoft/50 border border-pastel-pink p-3 text-xs">
           <summary class="font-bold text-pastel-pinkText cursor-pointer select-none">🛠️ 최초 1회 · Google OAuth Client ID 1분 발급 안내</summary>
@@ -1254,6 +1289,8 @@
     const DRIVE_FILE_NAME = 'pastel_timetable_v1.json';
     const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
     const DRIVE_GIS_SRC = 'https://accounts.google.com/gsi/client';
+    // 앱에 내장되는 기본 Google OAuth 클라이언트 ID (비밀 키 아님 — 브라우저에 공개돼도 안전한 공개 식별자)
+    const DEFAULT_GOOGLE_CLIENT_ID = '';
 
     const CATEGORY_STYLES = {
       '학교 수업': { bg: '#FFF0F5', border: '#F48FB1', text: '#AD1457' },
@@ -1614,10 +1651,15 @@ create policy "room_update_policy"
       uploadTimer: null,
       _busy: false,
       _initialized: false,
+      _silentPromise: null,
+      _lastSilentAttempt: 0,
 
       // ---- config / storage ----
       loadClientId() {
         try { return (localStorage.getItem(GOOGLE_CLIENT_ID_KEY) || '').trim(); } catch (e) { return ''; }
+      },
+      resolveClientId() {
+        return String(this.clientId || this.loadClientId() || DEFAULT_GOOGLE_CLIENT_ID || '').trim();
       },
       saveClientId(id) {
         this.clientId = String(id || '').trim();
@@ -1667,7 +1709,12 @@ create policy "room_update_policy"
         return Boolean(this.token && Date.now() < this.tokenExpiresAt - 15000);
       },
       isConfigured() {
-        return Boolean(this.clientId || this.loadClientId());
+        return Boolean(this.resolveClientId());
+      },
+      // 로컬스토리지에 '로그인 후 자동 연결' 상태가 저장돼 있는지 (다음 접속 시 무음 토큰 갱신 시도 조건)
+      shouldAutoReconnect() {
+        const c = this.cfg;
+        return Boolean(c && c.autoConnect !== false && (c.autoConnect === true || c.fileId || c.lastSyncedAt));
       },
       isDriveActive() {
         return Boolean(this.isConfigured() || this.hasValidToken() || (this.cfg && this.cfg.fileId));
@@ -1686,13 +1733,15 @@ create policy "room_update_policy"
 
       // ---- Google Identity Services token ----
       async requestToken(interactive = false) {
-        if (!this.clientId) throw new Error('Google OAuth 클라이언트 ID를 먼저 입력해 주세요.');
+        const cid = this.resolveClientId();
+        if (!cid) throw new Error('Google OAuth 클라이언트 ID를 먼저 입력해 주세요.');
+        this.clientId = cid;
         await loadGisScript();
         return new Promise((resolve, reject) => {
           let settled = false;
           try {
             this.tokenClient = window.google.accounts.oauth2.initTokenClient({
-              client_id: this.clientId,
+              client_id: cid,
               scope: DRIVE_SCOPE,
               callback: (resp) => {
                 if (settled) return;
@@ -1726,6 +1775,38 @@ create policy "room_update_policy"
       async ensureToken(interactive = false) {
         if (this.hasValidToken()) return this.token;
         return this.requestToken(interactive);
+      },
+      // 무음(silent) 토큰 갱신: prompt:'' 로 사용자가 버튼을 누르지 않아도 토큰을 다시 받아온다.
+      async trySilentRefresh() {
+        if (this.hasValidToken()) return true;
+        if (!this.isConfigured()) return false;
+        if (this._silentPromise) return this._silentPromise;
+        if (Date.now() - this._lastSilentAttempt < 4000) return false;
+        this._lastSilentAttempt = Date.now();
+        const p = (async () => {
+          try {
+            await this.requestToken(false);
+            return this.hasValidToken();
+          } catch (err) {
+            return false;
+          } finally {
+            this._silentPromise = null;
+          }
+        })();
+        this._silentPromise = p;
+        return p;
+      },
+      // 화면 복귀·재접속·온라인 복구 시: 토큰이 없으면 먼저 무음 갱신을 시도하고 Drive와 동기화
+      async resumeSync() {
+        if (!this.isConfigured() || !navigator.onLine) return;
+        if (!this.hasValidToken()) {
+          if (!this.shouldAutoReconnect()) return;
+          const ok = await this.trySilentRefresh();
+          if (!ok) return;
+        }
+        if (this.uploadTimer) { clearTimeout(this.uploadTimer); this.uploadTimer = null; }
+        if (this.hasPendingUpload) await this.uploadNow();
+        else if (!this._busy) await this.pullLatest(false);
       },
 
       // ---- Drive REST API ----
@@ -1839,7 +1920,7 @@ create policy "room_update_policy"
       },
       async connect(interactive = true) {
         const input = document.getElementById('googleClientIdInput');
-        const rawId = (input ? input.value : '') || this.clientId || this.loadClientId();
+        const rawId = (input ? input.value : '') || this.clientId || this.loadClientId() || DEFAULT_GOOGLE_CLIENT_ID;
         const id = String(rawId || '').trim();
         if (!id) {
           showToast('Google OAuth 클라이언트 ID를 먼저 입력해 주세요.');
@@ -1861,6 +1942,8 @@ create policy "room_update_policy"
         try {
           this.clearToken();
           await this.requestToken(interactive);
+          // 최초 1회 로그인 완료 시 연결 상태를 로컬스토리지에 저장 (다음부터 무음 자동 갱신)
+          this.saveCfg(Object.assign({}, this.cfg || {}, { clientId: this.clientId, autoConnect: true }));
           await this.initialSync();
         } catch (err) {
           console.error('Google Drive connect failed:', err);
@@ -1916,7 +1999,7 @@ create policy "room_update_policy"
         }
       },
       scheduleUpload() {
-        if (!this.isConfigured() || !this.hasValidToken()) return;
+        if (!this.isConfigured() || !this.shouldAutoReconnect()) return;
         this.hasPendingUpload = true;
         if (this.uploadTimer) clearTimeout(this.uploadTimer);
         // 일정 변경 후 1.5초 디바운스 뒤 Drive에 자동 저장
@@ -1926,7 +2009,18 @@ create policy "room_update_policy"
         }, 1500);
       },
       async uploadNow() {
-        if (!this.hasValidToken()) { this.hasPendingUpload = false; return; }
+        if (!this.isConfigured()) { this.hasPendingUpload = false; return; }
+        if (!this.hasValidToken()) {
+          if (!this.shouldAutoReconnect()) { this.hasPendingUpload = false; return; }
+          const ok = await this.trySilentRefresh();
+          if (!ok) {
+            this.hasPendingUpload = false;
+            this.status = 'idle';
+            this.statusSub = 'Google로 다시 로그인하면 자동 동기화가 이어집니다.';
+            this.updateUI();
+            return;
+          }
+        }
         if (this._busy) { this.scheduleUpload(); return; }
         if (!navigator.onLine) {
           this.status = 'error';
@@ -1960,8 +2054,10 @@ create policy "room_update_policy"
       async pullLatest(manual = false) {
         if (!this.isConfigured()) return;
         if (!this.hasValidToken()) {
-          if (manual) this.connect(true);
-          return;
+          if (manual) { this.connect(true); return; }
+          if (!this.shouldAutoReconnect()) return;
+          const ok = await this.trySilentRefresh();
+          if (!ok) return;
         }
         if (this._busy) return;
         if (!manual && (this.uploadTimer || this.hasPendingUpload)) return;
@@ -2027,9 +2123,9 @@ create policy "room_update_policy"
         this._initialized = true;
         const savedId = this.loadClientId();
         this.loadCfg();
-        this.clientId = savedId || (this.cfg && this.cfg.clientId) || '';
+        this.clientId = savedId || (this.cfg && this.cfg.clientId) || DEFAULT_GOOGLE_CLIENT_ID || '';
         this.restoreToken();
-        if (!this.clientId) {
+        if (!this.isConfigured()) {
           this.status = 'local';
           this.updateUI();
           return;
@@ -2039,7 +2135,8 @@ create policy "room_update_policy"
           this.lastSyncedAt = (this.cfg && this.cfg.lastSyncedAt) || '';
           this.updateUI();
           setTimeout(() => { if (this.hasValidToken()) this.pullLatest(false); }, 900);
-        } else if (this.cfg && this.cfg.autoConnect !== false) {
+        } else if (this.shouldAutoReconnect()) {
+          // 최초 로그인 이력이 로컬스토리지에 있으면 버튼 없이 무음(silent) 토큰 갱신을 시도
           this.status = 'idle';
           this.statusSub = 'Google 로그인 상태를 확인하는 중...';
           this.updateUI();
@@ -2051,15 +2148,22 @@ create policy "room_update_policy"
         }
       },
       async silentReconnect() {
-        try {
-          await this.requestToken(false);
-          this.status = 'connected';
-          this.statusSub = '';
-          this.updateUI();
-          await this.initialSync();
-        } catch (err) {
+        const ok = await this.trySilentRefresh();
+        if (!ok) {
           this.status = 'idle';
           this.statusSub = 'Google로 다시 로그인하면 자동 동기화가 이어집니다.';
+          this.updateUI();
+          return;
+        }
+        this.status = 'connected';
+        this.statusSub = '';
+        this.updateUI();
+        try {
+          await this.initialSync();
+        } catch (err) {
+          console.error('Google Drive silent sync failed:', err);
+          this.status = 'error';
+          this.statusSub = err.message || 'Google Drive 동기화에 실패했습니다.';
           this.updateUI();
         }
       },
@@ -2114,17 +2218,19 @@ create policy "room_update_policy"
             syncing: '잠시만 기다려 주세요...',
             connecting: 'Google 로그인 창을 완료해 주세요...',
             error: this.statusSub || '다시 로그인하거나 [지금 동기화]를 눌러 주세요.',
-            idle: this.statusSub || "위 Client ID를 넣고 'Google로 로그인 및 동기화'를 누르면 시작됩니다.",
-            local: "Client ID를 넣고 'Google로 로그인 및 동기화'를 누르면 바로 시작됩니다."
+            idle: this.statusSub || "'Google로 로그인' 버튼을 누르면 시작됩니다.",
+            local: "고급 설정에서 Client ID를 입력하고 'Google로 로그인'을 누르면 바로 시작됩니다."
           };
           if (label) label.textContent = labels[this.status] || labels.local;
           if (sub) sub.textContent = subs[this.status] || subs.local;
+          const hint = document.getElementById('driveAutoHint');
+          if (hint) hint.classList.toggle('hidden', !this.isConfigured());
           const btnNow = document.getElementById('btnDriveSyncNow');
           if (btnNow) btnNow.classList.toggle('hidden', !(this.isConfigured() && this.status !== 'connecting' && this.status !== 'syncing'));
           const btnDisc = document.getElementById('btnDriveDisconnect');
           if (btnDisc) btnDisc.classList.toggle('hidden', !(this.hasValidToken() || this.status === 'connected' || this.status === 'syncing'));
           const loginLabel = document.getElementById('btnGoogleLoginLabel');
-          if (loginLabel) loginLabel.textContent = (this.status === 'connected' || this.status === 'syncing') ? 'Google 계정 다시 연결 / 동기화' : 'Google로 로그인 및 동기화';
+          if (loginLabel) loginLabel.textContent = (this.status === 'connected' || this.status === 'syncing') ? 'Google 계정 다시 연결 · 동기화' : 'Google로 로그인';
           const lastLine = document.getElementById('driveLastSyncLine');
           if (lastLine) {
             if (this.cfg && this.cfg.lastSyncedAt) {
@@ -2554,14 +2660,13 @@ create policy "room_update_policy"
       const wrap = document.getElementById('planTabsContainer');
       wrap.innerHTML = state.plans.map((p, i) => {
         const active = p.id === state.activePlanId;
-        const canLeft = active && i > 0;
-        const canRight = active && i < state.plans.length - 1;
         return `
-          <div class="inline-flex items-center rounded-lg shrink-0 ${active ? 'bg-pastel-pinkSoft text-pastel-pinkText font-bold' : 'text-pastel-grayMuted hover:text-pastel-grayDark'}">
-            ${active ? `<button type="button" data-action="move-plan" data-dir="-1" ${canLeft ? '' : 'disabled'} aria-label="플랜 순서 왼쪽으로 이동" title="플랜 순서 왼쪽으로" class="w-7 h-7 flex items-center justify-center rounded-md ${canLeft ? 'text-pastel-pinkText hover:bg-pastel-pink' : 'text-pastel-pink/40 cursor-not-allowed'}"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>` : ''}
-            <button type="button" data-action="switch-plan" data-plan-id="${escapeHtml(p.id)}" class="px-2 py-1.5 text-[11px] whitespace-nowrap">${escapeHtml(p.name)}</button>
-            ${active ? `<button type="button" data-action="rename-plan" data-plan-id="${escapeHtml(p.id)}" aria-label="플랜 이름·순서 변경" title="플랜 이름·순서 변경" class="w-7 h-7 flex items-center justify-center rounded-md text-pastel-pinkText hover:bg-pastel-pink"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>` : ''}
-            ${active ? `<button type="button" data-action="move-plan" data-dir="1" ${canRight ? '' : 'disabled'} aria-label="플랜 순서 오른쪽으로 이동" title="플랜 순서 오른쪽으로" class="w-7 h-7 flex items-center justify-center rounded-md ${canRight ? 'text-pastel-pinkText hover:bg-pastel-pink' : 'text-pastel-pink/40 cursor-not-allowed'}"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>` : ''}
+          <div data-plan-tab-id="${escapeHtml(p.id)}" data-plan-index="${i}" title="길게 누르거나 좌우로 끌어서 순서 변경" class="plan-tab-item inline-flex items-center rounded-lg shrink-0 ${active ? 'bg-pastel-pinkSoft text-pastel-pinkText font-bold' : 'text-pastel-grayMuted hover:text-pastel-grayDark hover:bg-pastel-grayBg/70'}">
+            <button type="button" data-action="switch-plan" data-plan-id="${escapeHtml(p.id)}" class="px-2 py-1.5 text-[11px] whitespace-nowrap inline-flex items-center gap-1 cursor-grab active:cursor-grabbing">
+              ${active ? `<i data-lucide="grip-vertical" class="w-3 h-3 opacity-55 pointer-events-none" aria-hidden="true"></i>` : ''}
+              <span class="pointer-events-none">${escapeHtml(p.name)}</span>
+            </button>
+            ${active ? `<button type="button" data-action="rename-plan" data-plan-id="${escapeHtml(p.id)}" aria-label="플랜 이름 변경" title="플랜 이름 변경" class="w-7 h-7 flex items-center justify-center rounded-md text-pastel-pinkText hover:bg-pastel-pink"><i data-lucide="pencil" class="w-3.5 h-3.5 pointer-events-none"></i></button>` : ''}
           </div>
         `;
       }).join('');
@@ -3945,6 +4050,199 @@ create policy "room_update_policy"
       movePlanById(planId, dir);
     }
 
+    // ==================== PLAN TAB DRAG REORDER (마우스 드래그 + 모바일 터치 롱프레스 드래그) ====================
+    const planTabDrag = {
+      active: false,
+      pending: null,
+      drag: null,
+      suppressClickUntil: 0
+    };
+
+    function reorderPlanByIdToIndex(planId, targetIdx) {
+      const idx = state.plans.findIndex(p => p.id === planId);
+      if (idx < 0) return false;
+      const clamped = Math.max(0, Math.min(state.plans.length - 1, targetIdx));
+      if (clamped === idx) return false;
+      const [item] = state.plans.splice(idx, 1);
+      state.plans.splice(clamped, 0, item);
+      saveState();
+      renderPlanTabs();
+      if (window.lucide) lucide.createIcons();
+      showToast(`'${item.name}' 플랜을 ${clamped + 1}번째로 옮겼습니다. (순서 자동 저장)`);
+      return true;
+    }
+
+    function startPlanTabDrag(planId, startX, startY) {
+      const container = document.getElementById('planTabsContainer');
+      if (!container) return false;
+      const tabs = Array.from(container.querySelectorAll('[data-plan-tab-id]'));
+      const el = tabs.find(t => t.dataset.planTabId === planId);
+      const origIndex = state.plans.findIndex(p => p.id === planId);
+      if (!el || origIndex < 0) return false;
+      planTabDrag.drag = {
+        planId, el, tabs, origIndex, targetIndex: origIndex, startX, startY,
+        rects: tabs.map(t => ({ id: t.dataset.planTabId, rect: t.getBoundingClientRect() }))
+      };
+      planTabDrag.active = true;
+      container.classList.add('plan-tab-dragging');
+      el.classList.add('plan-tab-dragging-el');
+      document.body.classList.add('plan-tab-drag-lock');
+      try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+      updatePlanTabDrag(startX, startY);
+      return true;
+    }
+
+    function updatePlanTabDrag(clientX, clientY) {
+      const d = planTabDrag.drag;
+      if (!d || !planTabDrag.active) return;
+      const dx = clientX - d.startX;
+      const dy = Math.max(-14, Math.min(14, (clientY - d.startY) * 0.35));
+      const selfRect = d.rects.find(r => r.id === d.planId).rect;
+      const draggedCenter = selfRect.left + selfRect.width / 2 + dx;
+      let newIndex = 0;
+      d.rects.forEach(r => {
+        if (r.id === d.planId) return;
+        if (r.rect.left + r.rect.width / 2 < draggedCenter) newIndex++;
+      });
+      d.targetIndex = Math.max(0, Math.min(d.rects.length - 1, newIndex));
+      const slotW = selfRect.width + 4; // 컨테이너 gap-1(4px) 포함
+      d.rects.forEach((r, i) => {
+        const tabEl = d.tabs[i];
+        if (!tabEl) return;
+        if (r.id === d.planId) {
+          tabEl.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(1.06)`;
+        } else {
+          let shift = 0;
+          if (d.origIndex < d.targetIndex && i > d.origIndex && i <= d.targetIndex) shift = -slotW;
+          else if (d.origIndex > d.targetIndex && i >= d.targetIndex && i < d.origIndex) shift = slotW;
+          tabEl.style.transform = shift ? `translate3d(${shift}px, 0, 0)` : '';
+        }
+      });
+    }
+
+    function finishPlanTabDrag(cancel = false) {
+      const d = planTabDrag.drag;
+      if (!d) { planTabDrag.active = false; return; }
+      const container = document.getElementById('planTabsContainer');
+      if (container) container.classList.remove('plan-tab-dragging');
+      document.body.classList.remove('plan-tab-drag-lock');
+      d.tabs.forEach(t => {
+        t.style.transform = '';
+        t.classList.remove('plan-tab-dragging-el');
+      });
+      const planId = d.planId;
+      const target = d.targetIndex;
+      const changed = !cancel && target !== d.origIndex;
+      planTabDrag.active = false;
+      planTabDrag.drag = null;
+      planTabDrag.pending = null;
+      planTabDrag.suppressClickUntil = Date.now() + 400;
+      if (changed) reorderPlanByIdToIndex(planId, target);
+    }
+
+    function cancelPlanTabPending() {
+      const p = planTabDrag.pending;
+      if (p && p.timer) clearTimeout(p.timer);
+      planTabDrag.pending = null;
+    }
+
+    function setupPlanTabDrag() {
+      const container = document.getElementById('planTabsContainer');
+      if (!container) return;
+      const isControl = (target) => Boolean(target.closest('[data-action="rename-plan"], [data-action="move-plan"]'));
+
+      // ── 마우스 / 펜: Pointer Events (5px 이상 움직이면 즉시 드래그 시작) ──
+      container.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch') return; // 터치는 아래 Touch Events로 처리
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (planTabDrag.active) return;
+        const tab = e.target.closest('[data-plan-tab-id]');
+        if (!tab || isControl(e.target)) return;
+        planTabDrag.pending = { kind: 'pointer', pointerId: e.pointerId, planId: tab.dataset.planTabId, startX: e.clientX, startY: e.clientY };
+      });
+      window.addEventListener('pointermove', (e) => {
+        const p = planTabDrag.pending;
+        if (!p || p.kind !== 'pointer' || p.pointerId !== e.pointerId) return;
+        if (!planTabDrag.active) {
+          const dx = e.clientX - p.startX;
+          const dy = e.clientY - p.startY;
+          if (Math.abs(dx) < 5 && Math.abs(dy) < 5) return;
+          if (Math.abs(dy) > Math.abs(dx)) { planTabDrag.pending = null; return; } // 세로 이동은 취소
+          if (!startPlanTabDrag(p.planId, p.startX, p.startY)) { planTabDrag.pending = null; return; }
+        }
+        e.preventDefault();
+        updatePlanTabDrag(e.clientX, e.clientY);
+      });
+      const endPointer = (e) => {
+        const p = planTabDrag.pending;
+        if (!p || p.kind !== 'pointer' || p.pointerId !== e.pointerId) return;
+        if (planTabDrag.active) finishPlanTabDrag(e.type === 'pointercancel');
+        planTabDrag.pending = null;
+      };
+      window.addEventListener('pointerup', endPointer);
+      window.addEventListener('pointercancel', endPointer);
+
+      // ── 모바일 터치(iPhone Safari): 길게 눌러(320ms) 잡은 뒤 좌우로 드래그 ──
+      const LONG_PRESS_MS = 320;
+      container.addEventListener('touchstart', (e) => {
+        if (planTabDrag.active) return;
+        if (e.touches.length !== 1) { cancelPlanTabPending(); return; }
+        const tab = e.target.closest('[data-plan-tab-id]');
+        if (!tab || isControl(e.target)) return;
+        const t = e.touches[0];
+        const p = { kind: 'touch', planId: tab.dataset.planTabId, startX: t.clientX, startY: t.clientY, timer: null };
+        p.timer = setTimeout(() => {
+          if (planTabDrag.pending !== p) return;
+          if (!startPlanTabDrag(p.planId, p.startX, p.startY)) { planTabDrag.pending = null; return; }
+          showToast('좌우로 끌어서 플랜 순서를 바꿔 보세요.');
+        }, LONG_PRESS_MS);
+        planTabDrag.pending = p;
+      }, { passive: true });
+
+      container.addEventListener('touchmove', (e) => {
+        const p = planTabDrag.pending;
+        if (!p || p.kind !== 'touch') return;
+        const t = e.touches[0];
+        if (!t) return;
+        if (!planTabDrag.active) {
+          const dx = t.clientX - p.startX;
+          const dy = t.clientY - p.startY;
+          if (Math.hypot(dx, dy) > 8) {
+            clearTimeout(p.timer);
+            planTabDrag.pending = null; // 스크롤/탭으로 간주 → 네이티브 스크롤에 맡김
+          }
+          return;
+        }
+        if (e.cancelable) e.preventDefault(); // 드래그 중에는 페이지/탭바 스크롤 방지
+        updatePlanTabDrag(t.clientX, t.clientY);
+      }, { passive: false });
+
+      container.addEventListener('touchend', (e) => {
+        const p = planTabDrag.pending;
+        if (!p || p.kind !== 'touch') return;
+        if (p.timer) clearTimeout(p.timer);
+        if (planTabDrag.active) {
+          if (e.cancelable) e.preventDefault();
+          finishPlanTabDrag(false);
+        } else {
+          planTabDrag.pending = null;
+        }
+      }, { passive: false });
+
+      container.addEventListener('touchcancel', () => {
+        const p = planTabDrag.pending;
+        if (!p || p.kind !== 'touch') return;
+        if (p.timer) clearTimeout(p.timer);
+        if (planTabDrag.active) finishPlanTabDrag(true);
+        else planTabDrag.pending = null;
+      });
+
+      container.addEventListener('contextmenu', (e) => {
+        if (planTabDrag.active || planTabDrag.pending) e.preventDefault();
+      });
+      container.addEventListener('dragstart', (e) => e.preventDefault());
+    }
+
     function openPlanOrderModal() {
       const rows = state.plans.map((p, i) => {
         const first = i === 0;
@@ -3968,7 +4266,7 @@ create policy "room_update_policy"
       openUtilityModal(
         '플랜 순서 변경',
         `<div class="space-y-2.5 text-xs">
-          <p class="text-[11px] text-pastel-grayMuted leading-relaxed">◀ ▶ 버튼으로 플랜 위치를 바꾸세요. 바꾼 순서는 바로 저장되고, 맨 처음 플랜이 탭 왼쪽에 옵니다.</p>
+          <p class="text-[11px] text-pastel-grayMuted leading-relaxed">플랜 탭을 길게 누르거나 좌우로 끌어다 놓으면 순서가 바뀝니다(맨 위 탭바에서도 드래그 가능). 아래 버튼으로도 옮길 수 있어요. 바뀐 순서는 바로 저장됩니다.</p>
           <div class="space-y-2">${rows}</div>
         </div>`,
         `<button type="button" onclick="closeModalById('utilityModal')" class="px-4 py-2 rounded-xl bg-pastel-pinkDeep text-white text-xs font-bold">완료</button>`
@@ -4613,7 +4911,9 @@ create policy "room_update_policy"
 
     function openCloudSyncModal() {
       const input = document.getElementById('googleClientIdInput');
-      if (input) input.value = DriveSync.clientId || DriveSync.loadClientId() || '';
+      if (input) input.value = DriveSync.clientId || DriveSync.loadClientId() || DEFAULT_GOOGLE_CLIENT_ID || '';
+      const guide = document.getElementById('driveGuideDetails');
+      if (guide) guide.classList.toggle('hidden', Boolean(DEFAULT_GOOGLE_CLIENT_ID));
       const cfg = SyncManager.config || SyncManager.loadConfig();
       document.getElementById('sbUrlInput').value = cfg?.url || '';
       document.getElementById('sbKeyInput').value = cfg?.anonKey || '';
@@ -4624,6 +4924,11 @@ create policy "room_update_policy"
       DriveSync.updateUI();
       SyncManager.updateUI();
       openModalById('cloudSyncModal');
+      // 이전에 로그인한 적이 있으면 모달을 열었을 때도 무음 갱신을 시도
+      if (DriveSync.isConfigured() && !DriveSync.hasValidToken() && DriveSync.shouldAutoReconnect()
+          && DriveSync.status !== 'connecting' && DriveSync.status !== 'syncing') {
+        DriveSync.resumeSync();
+      }
     }
 
     function onGoogleClientIdInput() {
@@ -4636,15 +4941,31 @@ create policy "room_update_policy"
     function saveGoogleClientId(showMsg = false) {
       const input = document.getElementById('googleClientIdInput');
       const val = (input ? input.value : '').trim();
-      if (!val) return showToast('Google OAuth 클라이언트 ID를 입력해 주세요.');
+      if (!val) {
+        if (DEFAULT_GOOGLE_CLIENT_ID) return resetGoogleClientIdToDefault();
+        return showToast('Google OAuth 클라이언트 ID를 입력해 주세요.');
+      }
       if (!val.endsWith('.apps.googleusercontent.com')) return showToast('클라이언트 ID는 .apps.googleusercontent.com 으로 끝나야 해요.');
       DriveSync.saveClientId(val);
       if (DriveSync.status === 'local') {
         DriveSync.status = 'idle';
-        DriveSync.statusSub = "아래 'Google로 로그인 및 동기화'를 눌러 시작하세요.";
+        DriveSync.statusSub = "'Google로 로그인' 버튼을 눌러 시작하세요.";
       }
       DriveSync.updateUI();
       if (showMsg) showToast('Google OAuth 클라이언트 ID가 저장되었습니다. 이제 Google로 로그인해 주세요!');
+    }
+
+    function resetGoogleClientIdToDefault() {
+      DriveSync.saveClientId('');
+      DriveSync.clientId = DEFAULT_GOOGLE_CLIENT_ID || '';
+      const input = document.getElementById('googleClientIdInput');
+      if (input) input.value = DriveSync.clientId;
+      if (DriveSync.status === 'local' && DriveSync.isConfigured()) {
+        DriveSync.status = 'idle';
+        DriveSync.statusSub = 'Google로 로그인하면 자동 동기화가 시작됩니다.';
+      }
+      DriveSync.updateUI();
+      showToast(DEFAULT_GOOGLE_CLIENT_ID ? '기본 Client ID로 되돌렸습니다.' : '저장된 Client ID를 지웠습니다.');
     }
 
     function connectGoogleDrive() {
@@ -4915,6 +5236,7 @@ create policy "room_update_policy"
       });
 
       document.getElementById('planTabsContainer').addEventListener('click', (e) => {
+        if (Date.now() < planTabDrag.suppressClickUntil) { e.preventDefault(); e.stopPropagation(); return; }
         const sw = e.target.closest('[data-action="switch-plan"]');
         if (sw) return switchPlan(sw.dataset.planId);
         const rn = e.target.closest('[data-action="rename-plan"]');
@@ -4922,6 +5244,7 @@ create policy "room_update_policy"
         const mv = e.target.closest('[data-action="move-plan"]');
         if (mv && !mv.disabled) return movePlan(mv.dataset.dir);
       });
+      setupPlanTabDrag();
 
       document.getElementById('timetableGridBody').addEventListener('click', (e) => {
         const evEl = e.target.closest('[data-action="open-event"]');
@@ -5040,22 +5363,19 @@ create policy "room_update_policy"
       if (narrowMQ.addEventListener) narrowMQ.addEventListener('change', onBreakpointChange);
       else if (narrowMQ.addListener) narrowMQ.addListener(onBreakpointChange);
 
-      // 네트워크 복구 / 앱 복귀 시 동기화
+      // 네트워크 복구 / 앱 복귀 시 동기화 (토큰 만료 시 무음 갱신까지 자동 시도)
       window.addEventListener('online', () => {
         if (SyncManager.config) resyncQuietly();
-        if (DriveSync.isConfigured()) {
-          if (DriveSync.hasPendingUpload) DriveSync.uploadNow();
-          else if (DriveSync.hasValidToken()) DriveSync.pullLatest(false);
-        }
+        if (DriveSync.isConfigured()) DriveSync.resumeSync();
       });
       window.addEventListener('offline', () => { if (SyncManager.config) SyncManager.setStatus('offline'); });
       window.addEventListener('focus', () => {
-        if (DriveSync.isConfigured() && DriveSync.hasValidToken()) DriveSync.pullLatest(false);
+        if (DriveSync.isConfigured()) DriveSync.resumeSync();
       });
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState !== 'visible') return;
         if (SyncManager.config) resyncQuietly();
-        if (DriveSync.isConfigured() && DriveSync.hasValidToken()) DriveSync.pullLatest(false);
+        if (DriveSync.isConfigured()) DriveSync.resumeSync();
       });
     }
 
