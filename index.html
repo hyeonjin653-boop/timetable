@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#F48FB1" />
+  <meta name="theme-color" content="#6B5B4D" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="파스텔 시간표" />
@@ -24,15 +24,18 @@
         extend: {
           colors: {
             pastel: {
-              pinkSoft: '#FFF0F5',
-              pink: '#FDE2EC',
-              pinkMid: '#F8BBD0',
-              pinkDeep: '#EC709B',
-              pinkText: '#B83B68',
-              grayBg: '#F6F7F9',
-              grayBorder: '#E5E7EB',
-              grayMuted: '#6B7280',
-              grayDark: '#374151'
+              // 모든 색상은 :root / [data-theme] CSS 변수에 연결되어 테마 전환이 즉시 반영됨
+              pinkSoft: 'rgb(var(--c-soft) / <alpha-value>)',
+              pink: 'rgb(var(--c-tint) / <alpha-value>)',
+              pinkMid: 'rgb(var(--c-mid) / <alpha-value>)',
+              pinkDeep: 'rgb(var(--c-deep) / <alpha-value>)',
+              pinkDeepHover: 'rgb(var(--c-deep-hover) / <alpha-value>)',
+              pinkText: 'rgb(var(--c-text) / <alpha-value>)',
+              grayBg: 'rgb(var(--c-graybg) / <alpha-value>)',
+              grayBorder: 'rgb(var(--c-border) / <alpha-value>)',
+              grayMuted: 'rgb(var(--c-muted) / <alpha-value>)',
+              grayDark: 'rgb(var(--c-dark) / <alpha-value>)',
+              pageBg: 'rgb(var(--c-bg) / <alpha-value>)'
             }
           }
         }
@@ -54,10 +57,74 @@
     :root {
       --app-font: 'DX마스터', 'DXMaster', 'Pretendard', 'NanumSquareRound', 'Noto Sans KR', sans-serif;
     }
+    :root, [data-theme="cream-mocha"] {
+      /* 🤍 크림·모카 (기본): 웜 아이보리 배경 + 차분한 모카 포인트 */
+      --c-bg: 250 248 245;
+      --c-soft: 242 236 228;
+      --c-tint: 234 226 216;
+      --c-mid: 176 158 140;
+      --c-deep: 107 91 77;
+      --c-deep-hover: 88 74 61;
+      --c-text: 74 63 53;
+      --c-graybg: 245 241 235;
+      --c-border: 234 228 220;
+      --c-muted: 140 130 120;
+      --c-dark: 45 41 38;
+      --c-gauge: #8C7A6B;
+      --c-gauge2: #5E5044;
+    }
+    [data-theme="sage"] {
+      /* 🌿 세이지: 차분한 세이지 올리브 */
+      --c-bg: 248 249 246;
+      --c-soft: 232 238 231;
+      --c-tint: 221 231 220;
+      --c-mid: 155 176 154;
+      --c-deep: 92 111 98;
+      --c-deep-hover: 76 94 82;
+      --c-text: 63 79 67;
+      --c-graybg: 240 243 239;
+      --c-border: 228 233 226;
+      --c-muted: 127 137 128;
+      --c-dark: 40 48 41;
+      --c-gauge: #9BB09A;
+      --c-gauge2: #5C6F62;
+    }
+    [data-theme="pale-blue"] {
+      /* 🩵 페일 블루: 은은한 더스티 블루 */
+      --c-bg: 247 249 250;
+      --c-soft: 232 238 242;
+      --c-tint: 220 230 237;
+      --c-mid: 154 174 188;
+      --c-deep: 91 114 131;
+      --c-deep-hover: 76 98 114;
+      --c-text: 62 82 98;
+      --c-graybg: 240 243 245;
+      --c-border: 226 232 236;
+      --c-muted: 125 136 145;
+      --c-dark: 39 47 54;
+      --c-gauge: #9AAEBC;
+      --c-gauge2: #5B7283;
+    }
+    [data-theme="dusty-rose"] {
+      /* 🌸 더스티 로즈: 채도 낮은 로즈 */
+      --c-bg: 252 249 248;
+      --c-soft: 245 233 236;
+      --c-tint: 240 221 226;
+      --c-mid: 217 167 180;
+      --c-deep: 194 130 147;
+      --c-deep-hover: 174 110 127;
+      --c-text: 143 87 103;
+      --c-graybg: 248 244 243;
+      --c-border: 237 228 230;
+      --c-muted: 138 127 131;
+      --c-dark: 63 54 57;
+      --c-gauge: #D9A7B4;
+      --c-gauge2: #C28293;
+    }
     body {
       font-family: var(--app-font);
-      background-color: #FAFAFC;
-      color: #374151;
+      background-color: rgb(var(--c-bg));
+      color: rgb(var(--c-dark));
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
     }
@@ -80,8 +147,17 @@
       );
     }
     .exam-card {
-      background: linear-gradient(135deg, #FFF1F5 0%, #FFE0EC 100%) !important;
-      border-color: #EC709B !important;
+      background: linear-gradient(135deg, rgb(var(--c-soft)) 0%, rgb(var(--c-tint)) 100%) !important;
+      border-color: rgb(var(--c-deep)) !important;
+    }
+    .tentative-block {
+      border-style: dashed !important;
+      opacity: .93;
+    }
+    /* 연속 일정(1박 2일 등) 블록: 점선 테두리로 이어짐을 표현 */
+    .multi-day-block {
+      border-style: dashed !important;
+      box-shadow: 0 2px 10px rgba(236, 112, 155, .18);
     }
     .fade-in {
       animation: fadeIn 0.16s ease-out;
@@ -99,7 +175,7 @@
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #F8BBD0;
+      background: rgb(var(--c-mid));
     }
 
     /* ===== 세로(Portrait) 화면 가독성 ===== */
@@ -211,7 +287,7 @@
           type="button"
           onclick="openEventModal()"
           aria-label="일정 추가"
-          class="px-2.5 sm:px-3 py-2 rounded-xl bg-pastel-pinkDeep hover:bg-pink-500 text-white text-xs font-bold shadow-sm flex items-center gap-1 transition-colors"
+          class="px-2.5 sm:px-3 py-2 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white text-xs font-bold shadow-sm flex items-center gap-1 transition-colors"
         >
           <i data-lucide="plus" class="w-3.5 h-3.5"></i>
           <span>추가</span>
@@ -247,6 +323,14 @@
           <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
           <span class="hidden md:inline">공유</span>
         </button>
+
+        <!-- 테마 선택기 (기기별 저장) -->
+        <select id="themeSelect" onchange="setAppTheme(this.value)" aria-label="앱 테마 선택" class="px-1.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder text-[11px] font-semibold text-pastel-grayDark" title="앱 테마">
+          <option value="cream-mocha">🤍 크림·모카</option>
+          <option value="sage">🌿 세이지</option>
+          <option value="pale-blue">🩵 페일 블루</option>
+          <option value="dusty-rose">🌸 더스티 로즈</option>
+        </select>
 
         <!-- More Dropdown -->
         <div class="relative">
@@ -292,7 +376,7 @@
   </header>
 
   <!-- Non-sticky Sub-bar -->
-  <nav aria-label="보기 및 플랜 전환" class="border-b border-pastel-grayBorder/80 bg-pastel-grayBg/70">
+  <nav aria-label="보기 및 뷰 전환" class="border-b border-pastel-grayBorder/80 bg-pastel-grayBg/70">
     <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
       <!-- Main View Tabs -->
       <div class="flex items-center gap-1 bg-white p-1 rounded-xl border border-pastel-grayBorder w-full sm:w-auto justify-between sm:justify-start">
@@ -307,18 +391,16 @@
         </button>
       </div>
 
-      <!-- Plan A/B/C Switcher -->
+      <!-- 주간 / 월간 / 연간 시간표 뷰 전환 -->
       <div class="flex items-center gap-1.5 w-full sm:w-auto max-w-full">
-        <div id="planTabsContainer" class="flex items-center gap-1 bg-white p-1 rounded-xl border border-pastel-grayBorder overflow-x-auto max-w-full min-w-0 flex-1 sm:flex-none"></div>
-        <button type="button" onclick="openPlanOrderModal()" aria-label="플랜 순서 변경" class="px-2.5 py-1.5 rounded-xl bg-pastel-pinkSoft hover:bg-pastel-pink border border-pastel-pink text-[11px] font-bold text-pastel-pinkText flex items-center gap-1 shrink-0">
-          <i data-lucide="arrow-left-right" class="w-3 h-3"></i>
-          <span>순서 변경</span>
-        </button>
-        <button type="button" onclick="openClonePlanModal()" aria-label="현재 플랜 복제" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-pastel-pinkSoft border border-pastel-grayBorder text-[11px] font-semibold text-pastel-grayDark flex items-center gap-1 shrink-0">
-          <i data-lucide="copy" class="w-3 h-3 text-pastel-pinkText"></i>
-          <span>복제</span>
-        </button>
+        <div id="calendarViewTabs" class="flex items-center gap-1 bg-white p-1 rounded-xl border border-pastel-grayBorder overflow-x-auto max-w-full min-w-0 flex-1 sm:flex-none">
+          <button id="calViewBtn-week" type="button" onclick="setCalendarView('week')" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-pastel-pinkSoft text-pastel-pinkText whitespace-nowrap transition-colors">📅 주간 시간표</button>
+          <button id="calViewBtn-month" type="button" onclick="setCalendarView('month')" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-pastel-grayMuted hover:text-pastel-grayDark whitespace-nowrap transition-colors">🗓️ 월간 시간표</button>
+          <button id="calViewBtn-year" type="button" onclick="setCalendarView('year')" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-pastel-grayMuted hover:text-pastel-grayDark whitespace-nowrap transition-colors">📆 연간 시간표</button>
+        </div>
       </div>
+      <!-- 구버전 플랜 탭 호환용 숨김 컨테이너 (단일 시간표 plans[0] 사용) -->
+      <div id="planTabsContainer" class="hidden"></div>
 
       <!-- Font Selector -->
       <div id="fontRow" class="hidden sm:flex items-center gap-1.5 text-[11px] w-full lg:w-auto">
@@ -345,7 +427,7 @@
   <!-- ==================== MAIN CONTENT ==================== -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-4 space-y-4">
     <!-- Credit Summary & Week Navigation Bar -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+    <section id="weekNavSection" class="grid grid-cols-1 lg:grid-cols-12 gap-3">
       <!-- Week Navigator & Multi-View Filter -->
       <div class="lg:col-span-6 bg-white rounded-2xl border border-pastel-grayBorder p-3 shadow-sm flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-1.5 w-full sm:w-auto justify-between sm:justify-start">
@@ -444,6 +526,9 @@
           </div>
         </div>
 
+        <!-- Multi-day / All-day Banner (연속 일정 · 밤샘 일정 요약) -->
+        <div id="multiDayBanner" class="hidden px-3 sm:px-4 py-2 border-b border-pastel-pink bg-gradient-to-r from-pastel-pinkSoft/90 to-white flex flex-wrap items-center gap-1.5 text-[11px]"></div>
+
         <!-- Weekly Grid (Zero Horizontal Scroll on Mobile Portrait) -->
         <div id="timetableGridWrap" class="w-full">
           <div id="gridDayHeader" class="grid timetable-cols border-b border-pastel-grayBorder bg-pastel-grayBg/60 text-[11px] sm:text-xs font-bold text-pastel-grayDark"></div>
@@ -455,7 +540,7 @@
       </div>
 
       <!-- Right Sidebar: 1-Line Checklist -->
-      <aside class="xl:col-span-3 bg-white rounded-3xl border border-pastel-grayBorder shadow-sm p-4 space-y-3">
+      <aside id="checklistAside" class="xl:col-span-3 bg-white rounded-3xl border border-pastel-grayBorder shadow-sm p-4 space-y-3">
         <div class="flex items-center justify-between">
           <div>
             <h2 class="font-bold text-sm text-pastel-grayDark flex items-center gap-1.5">
@@ -478,6 +563,12 @@
 
         <div id="checklistContainer" class="space-y-1.5 max-h-[360px] sm:max-h-[640px] overflow-y-auto pr-0.5"></div>
       </aside>
+
+      <!-- 월간 시간표 (간소화 달력) -->
+      <div id="monthViewSection" class="hidden xl:col-span-12 space-y-3"></div>
+
+      <!-- 연간 시간표 (1~12월 월별 주요 일정 카드) -->
+      <div id="yearViewSection" class="hidden xl:col-span-12 space-y-3"></div>
     </section>
 
     <!-- ==================== VIEW 2: WEEKLY REVIEW ==================== -->
@@ -489,7 +580,7 @@
           <div class="relative w-32 h-32 flex items-center justify-center">
             <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
               <circle cx="60" cy="60" r="50" stroke="#F3F4F6" stroke-width="12" fill="none"></circle>
-              <circle id="reviewGaugeCircle" cx="60" cy="60" r="50" stroke="#EC709B" stroke-width="12" stroke-linecap="round" fill="none" stroke-dasharray="314" stroke-dashoffset="314"></circle>
+              <circle id="reviewGaugeCircle" cx="60" cy="60" r="50" stroke="var(--c-gauge)" stroke-width="12" stroke-linecap="round" fill="none" stroke-dasharray="314" stroke-dashoffset="314"></circle>
             </svg>
             <div class="absolute inset-0 flex flex-col items-center justify-center">
               <span id="reviewCompletionPct" class="text-2xl font-extrabold text-pastel-pinkText">0%</span>
@@ -592,7 +683,7 @@
               <span>~</span>
               <input id="candEnd" type="number" min="8.5" max="23" step="0.5" value="14.5" class="w-full px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
             </div>
-            <button type="submit" class="col-span-2 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pink-500 text-white font-bold">후보 추가</button>
+            <button type="submit" class="col-span-2 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white font-bold">후보 추가</button>
           </form>
 
           <div id="candidateList" class="space-y-2 max-h-[380px] overflow-y-auto"></div>
@@ -625,7 +716,7 @@
           <input id="reqCredits" type="number" min="0" max="12" step="0.5" value="3" placeholder="학점" aria-label="학점" class="col-span-1 sm:col-span-1 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
           <input id="reqTerm" type="text" list="recommendedTermOptions" placeholder="권장 시기 (예: 2-1)" aria-label="권장 수강 시기" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
           <input id="reqNote" type="text" placeholder="메모 (선택)" aria-label="메모" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
-          <button type="submit" class="col-span-2 sm:col-span-2 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pink-500 text-white font-bold">과목 추가</button>
+          <button type="submit" class="col-span-2 sm:col-span-2 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white font-bold">과목 추가</button>
         </form>
 
         <div id="remainingList" class="space-y-3"></div>
@@ -641,7 +732,7 @@
             </h3>
             <p class="text-[11px] text-pastel-grayMuted mt-0.5">학기별로 묶어서 보여줘요 · 성적을 고르면 평점(4.5 만점) 자동 계산(미공개·P·NP 제외) · 자동 계산: 총학점 / 전공 / 교양</p>
           </div>
-          <button type="button" onclick="applyCompletedCreditsToGraduation()" class="px-3 py-2 rounded-xl bg-pastel-pinkDeep hover:bg-pink-500 text-white text-[11px] font-bold shadow-sm shrink-0">
+          <button type="button" onclick="applyCompletedCreditsToGraduation()" class="px-3 py-2 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white text-[11px] font-bold shadow-sm shrink-0">
             목록에서 기이수 학점 자동 계산
           </button>
         </div>
@@ -675,7 +766,7 @@
             <option value="NP">NP (평점 제외)</option>
           </select>
           <input id="compNote" type="text" placeholder="메모 (예: P/F, 일반교양)" aria-label="메모" class="col-span-2 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
-          <button type="submit" class="col-span-2 sm:col-span-2 sm:col-start-11 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pink-500 text-white font-bold">과목 추가</button>
+          <button type="submit" class="col-span-2 sm:col-span-2 sm:col-start-11 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white font-bold">과목 추가</button>
         </form>
 
         <div id="completedList" class="space-y-3"></div>
@@ -730,8 +821,8 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-2">
-          <div>
+        <div id="dayTimeRow" class="grid grid-cols-3 gap-2">
+          <div id="evDayWrap">
             <label class="block font-semibold text-pastel-grayDark mb-1">요일</label>
             <select id="evDay" class="w-full px-2.5 py-2 rounded-xl border border-pastel-grayBorder bg-white">
               <option value="0">월요일</option><option value="1">화요일</option><option value="2">수요일</option>
@@ -739,13 +830,52 @@
             </select>
           </div>
           <div>
-            <label class="block font-semibold text-pastel-grayDark mb-1">시작 시각</label>
+            <label id="evStartLabel" class="block font-semibold text-pastel-grayDark mb-1">시작 시각</label>
             <select id="evStart" class="w-full px-2.5 py-2 rounded-xl border border-pastel-grayBorder bg-white"></select>
           </div>
           <div>
-            <label class="block font-semibold text-pastel-grayDark mb-1">종료 시각</label>
+            <label id="evEndLabel" class="block font-semibold text-pastel-grayDark mb-1">종료 시각</label>
             <select id="evEnd" class="w-full px-2.5 py-2 rounded-xl border border-pastel-grayBorder bg-white"></select>
           </div>
+        </div>
+
+        <!-- Multi-day (연속 일정: 1박 2일 등) -->
+        <div class="p-3 rounded-2xl bg-pastel-pinkSoft/40 border border-pastel-pink space-y-2.5">
+          <label class="flex items-center gap-2 font-bold text-pastel-pinkText cursor-pointer">
+            <input id="evIsMultiDay" type="checkbox" onchange="toggleMultiDayFields()" class="rounded text-pastel-pinkDeep" />
+            <span>🌙 연속 일정 (1박 2일 등)</span>
+          </label>
+          <div id="multiDayFieldsWrap" class="hidden space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block font-semibold text-pastel-grayDark mb-1">시작 날짜</label>
+                <input id="evMultiStart" type="date" onchange="onMultiDayDateChange()" class="w-full px-2 py-1.5 rounded-xl border border-pastel-grayBorder bg-white" />
+              </div>
+              <div>
+                <label class="block font-semibold text-pastel-grayDark mb-1">종료 날짜</label>
+                <input id="evMultiEnd" type="date" onchange="onMultiDayDateChange()" class="w-full px-2 py-1.5 rounded-xl border border-pastel-grayBorder bg-white" />
+              </div>
+            </div>
+            <p id="multiDayHint" class="text-[10px] font-semibold text-pastel-pinkText/90 leading-relaxed">시작 날짜의 시작 시각부터 종료 날짜의 종료 시각까지 이어져요. 중간 날은 종일로 연결됩니다.</p>
+          </div>
+        </div>
+
+        <!-- 미확정 일정 + 파스텔 컬러 -->
+        <div class="p-3 rounded-2xl bg-pastel-grayBg/60 border border-pastel-grayBorder space-y-2.5">
+          <label class="flex items-center gap-2 font-bold text-pastel-grayDark cursor-pointer">
+            <input id="evIsTentative" type="checkbox" class="rounded" />
+            <span>⏳ 미확정 / 예정 (취소될 수 있는 일정 → 회색·점선 표시)</span>
+          </label>
+          <div>
+            <label class="block font-semibold text-pastel-grayDark mb-1">파스텔 컬러 <span class="font-normal text-pastel-grayMuted">(기본: 카테고리 색)</span></label>
+            <div id="evColorPalette" class="grid grid-cols-4 sm:grid-cols-8 gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Location (모든 일정에서 항상 입력 가능) -->
+        <div>
+          <label class="block font-semibold text-pastel-grayDark mb-1">장소 / 강의실</label>
+          <input id="evLocation" type="text" placeholder="예: 강릉 경포해변, 강남역, 공학관 302" class="w-full px-3 py-2 rounded-xl border border-pastel-grayBorder" />
         </div>
 
         <!-- Travel Buffer -->
@@ -769,7 +899,7 @@
         </div>
 
         <!-- Recurrence -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-3 rounded-2xl bg-pastel-grayBg/60 border border-pastel-grayBorder">
+        <div id="recurrenceBlock" class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-3 rounded-2xl bg-pastel-grayBg/60 border border-pastel-grayBorder">
           <div>
             <label class="block font-semibold text-pastel-grayDark mb-1">반복 주기</label>
             <select id="evRecurrence" onchange="onRecurrenceChange()" class="w-full px-2 py-1.5 rounded-xl border border-pastel-grayBorder bg-white">
@@ -792,9 +922,9 @@
         <div class="p-3 rounded-2xl bg-pastel-pinkSoft/40 border border-pastel-pink space-y-2.5">
           <label class="flex items-center gap-2 font-bold text-pastel-pinkText cursor-pointer">
             <input id="evIsSchool" type="checkbox" onchange="toggleSchoolFields()" class="rounded text-pastel-pinkDeep" />
-            <span>학교 수업 (학점·강의실·시험모드·과목 대시보드 연동)</span>
+            <span>학교 수업 (학점·시험모드·과목 대시보드 연동)</span>
           </label>
-          <div id="schoolFieldsWrap" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <div id="schoolFieldsWrap" class="grid grid-cols-2 gap-2">
             <div>
               <label class="block text-[10px] text-pastel-grayMuted mb-1">이수 구분</label>
               <select id="evCourseType" class="w-full px-2 py-1.5 rounded-xl border border-pastel-grayBorder bg-white">
@@ -806,10 +936,6 @@
             <div>
               <label class="block text-[10px] text-pastel-grayMuted mb-1">학점</label>
               <input id="evCredits" type="number" min="0" max="6" value="3" class="w-full px-2 py-1.5 rounded-xl border border-pastel-grayBorder bg-white" />
-            </div>
-            <div class="col-span-2 sm:col-span-1">
-              <label class="block text-[10px] text-pastel-grayMuted mb-1">건물/강의실</label>
-              <input id="evLocation" type="text" placeholder="예: 공학관 302" class="w-full px-2 py-1.5 rounded-xl border border-pastel-grayBorder bg-white" />
             </div>
           </div>
         </div>
@@ -829,7 +955,7 @@
           <button id="btnDeleteEv" type="button" onclick="deleteEditingEvent()" class="hidden px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-bold">삭제</button>
           <div class="flex items-center gap-2 ml-auto">
             <button type="button" onclick="closeModalById('eventModal')" class="px-4 py-2 rounded-xl bg-pastel-grayBg text-pastel-grayDark font-semibold">취소</button>
-            <button type="submit" class="px-5 py-2 rounded-xl bg-pastel-pinkDeep hover:bg-pink-500 text-white font-bold shadow-sm">저장</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white font-bold shadow-sm">저장</button>
           </div>
         </div>
       </form>
@@ -864,7 +990,7 @@
       </div>
 
       <div class="flex items-center justify-between gap-2 pt-1 border-t border-pastel-grayBorder text-xs">
-        <button id="qsDashboardBtn" type="button" onclick="openCourseDashboardFromQuick()" class="px-3.5 py-2 rounded-xl bg-pastel-pinkDeep hover:bg-pink-500 text-white font-bold">자세히 보기 (대시보드)</button>
+        <button id="qsDashboardBtn" type="button" onclick="openCourseDashboardFromQuick()" class="px-3.5 py-2 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white font-bold">자세히 보기 (대시보드)</button>
         <div class="flex items-center gap-1.5">
           <button type="button" onclick="editFromQuickSummary()" class="px-3 py-2 rounded-xl bg-pastel-grayBg hover:bg-pastel-pinkSoft text-pastel-grayDark font-semibold">수정</button>
           <button type="button" onclick="deleteFromQuickSummary()" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-semibold">삭제</button>
@@ -1010,7 +1136,7 @@
             </label>
           </div>
         </div>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-pastel-pinkDeep hover:bg-pink-500 text-white font-bold shadow-sm">
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white font-bold shadow-sm">
           16주 기준 빈자리 탐색 & 추천 생성
         </button>
       </form>
@@ -1083,10 +1209,10 @@
               <label class="font-semibold">잠금화면 시계 회피 상단 여백</label>
               <span id="wpMarginLabel" class="font-bold text-pastel-pinkText">18%</span>
             </div>
-            <input id="wpMarginSlider" type="range" min="0" max="35" value="18" oninput="setWallpaperOpt('marginPct', Number(this.value))" class="w-full accent-pink-400" />
+            <input id="wpMarginSlider" type="range" min="0" max="35" value="18" oninput="setWallpaperOpt('marginPct', Number(this.value))" class="w-full accent-pastel-pinkDeep" />
           </div>
 
-          <button type="button" onclick="downloadWallpaperPng()" class="w-full py-2.5 rounded-xl bg-pastel-pinkDeep hover:bg-pink-500 text-white font-bold shadow-sm">
+          <button type="button" onclick="downloadWallpaperPng()" class="w-full py-2.5 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white font-bold shadow-sm">
             고화질 PNG 배경화면 저장
           </button>
         </div>
@@ -1191,7 +1317,7 @@
           <span>일정 메모 및 주간 회고 제외</span>
         </label>
       </div>
-      <button type="button" onclick="copyShareLink()" class="w-full py-2.5 rounded-xl bg-pastel-pinkDeep hover:bg-pink-500 text-white font-bold text-xs shadow-sm">
+      <button type="button" onclick="copyShareLink()" class="w-full py-2.5 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white font-bold text-xs shadow-sm">
         스냅샷 공유 링크 복사
       </button>
     </div>
@@ -1309,7 +1435,7 @@
         <button id="btnDisconnectCloud" type="button" onclick="disconnectCloudSync()" class="hidden px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-semibold">
         연결 해제
         </button>
-        <button type="submit" class="ml-auto px-4 py-2 rounded-xl bg-pastel-pinkDeep hover:bg-pink-500 text-white font-bold shadow-sm">
+        <button type="submit" class="ml-auto px-4 py-2 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white font-bold shadow-sm">
         연결 및 실시간 동기화 시작
         </button>
         </div>
@@ -1333,7 +1459,7 @@
         <p class="text-[11px] text-pastel-grayMuted leading-relaxed">
         Supabase 대시보드 → <strong>SQL Editor</strong>에 아래 SQL을 붙여넣고 <strong>Run</strong>을 1회만 실행하세요.
         </p>
-        <pre id="supabaseSqlPreview" class="p-2.5 rounded-xl bg-pastel-grayDark text-pink-100 text-[10px] font-mono overflow-x-auto leading-relaxed"></pre>
+        <pre id="supabaseSqlPreview" class="p-2.5 rounded-xl bg-pastel-grayDark text-white/85 text-[10px] font-mono overflow-x-auto leading-relaxed"></pre>
         <button type="button" onclick="copySupabaseSql()" class="px-3 py-1.5 rounded-lg bg-white border border-pastel-grayBorder hover:bg-pastel-pinkSoft text-pastel-grayDark font-bold text-[11px]">
         SQL 복사하기
         </button>
@@ -1390,16 +1516,72 @@
     // 앱에 내장되는 기본 Google OAuth 클라이언트 ID (비밀 키 아님 — 브라우저에 공개돼도 안전한 공개 식별자)
     const DEFAULT_GOOGLE_CLIENT_ID = '174653286474-9qoocigdpv6m9295s0udc5m2hfecva9b.apps.googleusercontent.com';
 
+    // 카테고리 기본 색 — 채도 낮은 뮤트 파스텔 (크림·모카/세이지 무드에 맞춘 톤)
     const CATEGORY_STYLES = {
-      '학교 수업': { bg: '#FFF0F5', border: '#F48FB1', text: '#AD1457' },
-      '과외·알바·약속': { bg: '#FCE4EC', border: '#EC709B', text: '#880E4F' },
-      '과외': { bg: '#FCE4EC', border: '#EC709B', text: '#880E4F' },
-      '알바': { bg: '#F3F4F6', border: '#D1D5DB', text: '#374151' },
-      '공부': { bg: '#FDF2F8', border: '#F9A8D4', text: '#9D174D' },
-      '운동': { bg: '#F9FAFB', border: '#9CA3AF', text: '#1F2937' },
-      '약속': { bg: '#FFF5F7', border: '#FBB6CE', text: '#97266D' },
-      '기타': { bg: '#F8FAFC', border: '#CBD5E1', text: '#475569' }
+      '학교 수업': { bg: '#F3EEE7', border: '#C9B8A6', text: '#5E5044' },
+      '과외·알바·약속': { bg: '#EFF1EC', border: '#A9B8A5', text: '#4C5E4D' },
+      '과외': { bg: '#EDF0EE', border: '#9FB4A6', text: '#48604F' },
+      '알바': { bg: '#F1EFEC', border: '#C5BDB4', text: '#5C544D' },
+      '공부': { bg: '#F4EFE9', border: '#CDBBA9', text: '#6A5646' },
+      '운동': { bg: '#EEF0F2', border: '#B2BBC2', text: '#4E5A64' },
+      '약속': { bg: '#F5EFF0', border: '#CFB5BC', text: '#6E4A55' },
+      '기타': { bg: '#F3F2F0', border: '#CFCAC4', text: '#5F5A55' }
     };
+
+    // 일정별 은은한 파스텔 컬러 피커 (7종)
+    const EVENT_PASTEL_COLORS = {
+      dustyRose: { name: '더스티 로즈', bg: '#F5E9EC', border: '#D9A7B4', text: '#8F5767' },
+      milkPeach: { name: '밀크 피치', bg: '#FAEFE5', border: '#E3BE9E', text: '#93603F' },
+      butterCream: { name: '버터 크림', bg: '#F9F3DF', border: '#DCCB8E', text: '#7E6A33' },
+      sageMint: { name: '세이지 민트', bg: '#EAF1EC', border: '#A9C2AE', text: '#4F6E59' },
+      paleSky: { name: '페일 스카이', bg: '#EAF1F5', border: '#A8C0D1', text: '#48667E' },
+      softLavender: { name: '소프트 라벤더', bg: '#F0EDF6', border: '#BCB0D4', text: '#63558A' },
+      warmGray: { name: '웜 그레이', bg: '#F1EFEC', border: '#C7C0B8', text: '#655C54' }
+    };
+
+    // 미확정 / 예정(취소 가능) 일정: 차분한 웜 그레이 + 점선
+    const TENTATIVE_STYLE = { bg: '#F0EEEA', border: '#B8B0A6', text: '#6A645C' };
+
+    // 일정 스타일 결정: 미확정 → 웜 그레이, 지정 컬러 → 파스텔, 그 외 → 카테고리 색
+    function getEventVisualStyle(ev) {
+      if (ev && ev.isTentative) return TENTATIVE_STYLE;
+      if (ev && ev.pastelColor && EVENT_PASTEL_COLORS[ev.pastelColor]) return EVENT_PASTEL_COLORS[ev.pastelColor];
+      return CATEGORY_STYLES[ev && ev.category] || CATEGORY_STYLES['기타'];
+    }
+
+    // 한국 공휴일 (2025~2027년 월력요항 기준 · 임시공휴일 제외)
+    const KR_HOLIDAYS = {
+      '2025-01-01': '신정',
+      '2025-01-28': '설날 연휴', '2025-01-29': '설날', '2025-01-30': '설날 연휴',
+      '2025-03-01': '삼일절', '2025-03-03': '대체공휴일(삼일절)',
+      '2025-05-05': '어린이날·부처님오신날', '2025-05-06': '대체공휴일',
+      '2025-06-03': '대통령선거', '2025-06-06': '현충일',
+      '2025-08-15': '광복절',
+      '2025-10-03': '개천절', '2025-10-05': '추석 연휴', '2025-10-06': '추석', '2025-10-07': '추석 연휴', '2025-10-08': '대체공휴일(추석)', '2025-10-09': '한글날',
+      '2025-12-25': '성탄절',
+      '2026-01-01': '신정',
+      '2026-02-16': '설날 연휴', '2026-02-17': '설날', '2026-02-18': '설날 연휴',
+      '2026-03-01': '삼일절', '2026-03-02': '대체공휴일(삼일절)',
+      '2026-05-01': '노동절', '2026-05-05': '어린이날', '2026-05-24': '부처님오신날', '2026-05-25': '대체공휴일(부처님오신날)',
+      '2026-06-03': '전국동시지방선거', '2026-06-06': '현충일',
+      '2026-07-17': '제헌절', '2026-08-15': '광복절', '2026-08-17': '대체공휴일(광복절)',
+      '2026-09-24': '추석 연휴', '2026-09-25': '추석', '2026-09-26': '추석 연휴',
+      '2026-10-03': '개천절', '2026-10-05': '대체공휴일(개천절)', '2026-10-09': '한글날',
+      '2026-12-25': '성탄절',
+      '2027-01-01': '신정',
+      '2027-02-06': '설날 연휴', '2027-02-07': '설날', '2027-02-08': '설날 연휴', '2027-02-09': '대체공휴일(설날)',
+      '2027-03-01': '삼일절',
+      '2027-05-01': '노동절', '2027-05-03': '대체공휴일(노동절)', '2027-05-05': '어린이날', '2027-05-13': '부처님오신날',
+      '2027-06-06': '현충일',
+      '2027-07-17': '제헌절', '2027-07-19': '대체공휴일(제헌절)',
+      '2027-08-15': '광복절', '2027-08-16': '대체공휴일(광복절)',
+      '2027-09-14': '추석 연휴', '2027-09-15': '추석', '2027-09-16': '추석 연휴',
+      '2027-10-03': '개천절', '2027-10-04': '대체공휴일(개천절)', '2027-10-09': '한글날', '2027-10-11': '대체공휴일(한글날)',
+      '2027-12-25': '성탄절', '2027-12-27': '대체공휴일(성탄절)'
+    };
+
+    const APP_THEMES = ['cream-mocha', 'sage', 'pale-blue', 'dusty-rose'];
+    let currentTheme = 'cream-mocha';
 
     const BUILDING_COORDS = {
       '공학관': [0, 0], '과학관': [2, 1], '인문관': [5, 2], '경영관': [6, 0],
@@ -1466,6 +1648,12 @@ create policy "room_update_policy"
       const m = ymd.match(/^(\d{4})-(\d{2})-(\d{2})$/);
       if (!m) return null;
       return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    }
+
+    function isValidDateStr(s) {
+      if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+      const d = parseYMD(s);
+      return Boolean(d) && toYMD(d) === s;
     }
 
     function addDays(date, n) {
@@ -1693,43 +1881,63 @@ create policy "room_update_policy"
       merged.plans = raw.plans.map((p, idx) => ({
         id: String(p.id || `plan_${idx}`),
         name: String(p.name || `플랜 ${idx + 1}`),
-        events: Array.isArray(p.events) ? p.events.map(ev => ({
-          id: String(ev.id || uid('ev')),
-          title: String(ev.title || '제목 없음'),
-          category: String(ev.category || '기타'),
-          isFixed: Boolean(ev.isFixed),
-          day: Number(ev.day) || 0,
-          start: Number(ev.start) || 9,
-          end: Number(ev.end) || 10,
-          bufferBefore: Number(ev.bufferBefore) || 0,
-          bufferAfter: Number(ev.bufferAfter) || 0,
-          recurrence: ['weekly', 'biweekly', 'once'].includes(ev.recurrence) ? ev.recurrence : 'weekly',
-          recStart: String(ev.recStart || ''),
-          recEnd: String(ev.recEnd || ''),
-          isSchool: Boolean(ev.isSchool),
-          courseType: String(ev.courseType || '전공선택'),
-          credits: Number(ev.credits) || 0,
-          location: String(ev.location || ''),
-          memo: String(ev.memo || ''),
-          studentName: String(ev.studentName || ''),
-          absences: Number(ev.absences) || 0,
-          lates: Number(ev.lates) || 0,
-          maxAbsences: Number(ev.maxAbsences) || 4,
-          cancelNote: String(ev.cancelNote || ''),
-          examDate: String(ev.examDate || ''),
-          examRoom: String(ev.examRoom || ''),
-          examScope: String(ev.examScope || ''),
-          tasks: Array.isArray(ev.tasks) ? ev.tasks.map(t => ({
-            id: String(t.id || uid('t')),
-            title: String(t.title || ''),
-            due: String(t.due || ''),
-            done: Boolean(t.done)
-          })) : []
-        })) : []
+        events: Array.isArray(p.events) ? p.events.map(ev => {
+          // 연속 일정(1박 2일 등) 여부 — 날짜가 유효할 때만 multi-day로 인정 (기존 일정은 그대로 isMultiDay:false)
+          const multiOk = Boolean(ev.isMultiDay) && isValidDateStr(ev.multiStartDate) && isValidDateStr(ev.multiEndDate);
+          let multiStartDate = multiOk ? String(ev.multiStartDate) : '';
+          let multiEndDate = multiOk ? String(ev.multiEndDate) : '';
+          if (multiOk && multiEndDate < multiStartDate) {
+            const tmp = multiStartDate; multiStartDate = multiEndDate; multiEndDate = tmp;
+          }
+          const rawStart = Number(ev.start);
+          const rawEnd = Number(ev.end);
+          const startVal = Number.isFinite(rawStart) ? rawStart : 9;
+          const endVal = Number.isFinite(rawEnd) ? rawEnd : 10;
+          return {
+            id: String(ev.id || uid('ev')),
+            title: String(ev.title || '제목 없음'),
+            category: String(ev.category || '기타'),
+            isFixed: Boolean(ev.isFixed),
+            day: Number(ev.day) || 0,
+            start: multiOk ? Math.min(23.5, Math.max(0, startVal)) : startVal,
+            end: multiOk ? Math.min(24, Math.max(0.5, endVal)) : endVal,
+            bufferBefore: Number(ev.bufferBefore) || 0,
+            bufferAfter: Number(ev.bufferAfter) || 0,
+            recurrence: ['weekly', 'biweekly', 'once'].includes(ev.recurrence) ? ev.recurrence : 'weekly',
+            recStart: String(ev.recStart || ''),
+            recEnd: String(ev.recEnd || ''),
+            isMultiDay: multiOk,
+            multiStartDate,
+            multiEndDate,
+            isTentative: Boolean(ev.isTentative),
+            pastelColor: (ev.pastelColor && EVENT_PASTEL_COLORS[ev.pastelColor]) ? String(ev.pastelColor) : '',
+            isSchool: Boolean(ev.isSchool),
+            courseType: String(ev.courseType || '전공선택'),
+            credits: Number(ev.credits) || 0,
+            location: String(ev.location || ''),
+            memo: String(ev.memo || ''),
+            studentName: String(ev.studentName || ''),
+            absences: Number(ev.absences) || 0,
+            lates: Number(ev.lates) || 0,
+            maxAbsences: Number(ev.maxAbsences) || 4,
+            cancelNote: String(ev.cancelNote || ''),
+            examDate: String(ev.examDate || ''),
+            examRoom: String(ev.examRoom || ''),
+            examScope: String(ev.examScope || ''),
+            tasks: Array.isArray(ev.tasks) ? ev.tasks.map(t => ({
+              id: String(t.id || uid('t')),
+              title: String(t.title || ''),
+              due: String(t.due || ''),
+              done: Boolean(t.done)
+            })) : []
+          };
+        }) : []
       }));
       if (!merged.plans.some(p => p.id === merged.activePlanId)) {
         merged.activePlanId = merged.plans[0].id;
       }
+      // 주간/월간/연간 단일 시간표 구조: 항상 plans[0]을 메인 시간표로 사용 (구버전 plans[1], plans[2]는 데이터로만 보존)
+      merged.activePlanId = merged.plans[0].id;
       return merged;
     }
 
@@ -1789,7 +1997,8 @@ create policy "room_update_policy"
     }
 
     function getActivePlan() {
-      return state.plans.find(p => p.id === state.activePlanId) || state.plans[0];
+      // 항상 plans[0]을 메인 단일 시간표로 사용 (기존 Drive 데이터의 plans[0]과 100% 호환)
+      return (state.plans && state.plans[0]) || { id: 'planA', name: '메인 시간표', events: [] };
     }
 
     function saveState(options = {}) {
@@ -2733,8 +2942,109 @@ create policy "room_update_policy"
       }
     };
 
+    // ==================== MULTI-DAY (연속 일정: 1박 2일 등) HELPERS ====================
+    function isMultiDayEvent(ev) {
+      return Boolean(ev && ev.isMultiDay && isValidDateStr(ev.multiStartDate) && isValidDateStr(ev.multiEndDate));
+    }
+
+    function clampHourValue(v, min, max) {
+      const n = Number(v);
+      if (!Number.isFinite(n)) return min;
+      return Math.min(max, Math.max(min, n));
+    }
+
+    function getMultiDayTotalDays(ev) {
+      if (!isMultiDayEvent(ev)) return 0;
+      const s = parseYMD(ev.multiStartDate), e = parseYMD(ev.multiEndDate);
+      if (!s || !e || e < s) return 0;
+      return Math.round((e - s) / 86400000) + 1;
+    }
+
+    // 연속 일정을 해당 주의 날짜별 세그먼트로 분할 (첫 날 start~24:00, 중간 날 00:00~24:00, 마지막 날 00:00~end)
+    function getMultiDaySegmentsInWeek(ev, weekMonday) {
+      if (!isMultiDayEvent(ev)) return [];
+      const s = parseYMD(ev.multiStartDate), e = parseYMD(ev.multiEndDate);
+      if (!s || !e || e < s) return [];
+      const weekStart = new Date(weekMonday.getFullYear(), weekMonday.getMonth(), weekMonday.getDate());
+      const weekEnd = addDays(weekStart, 6);
+      if (e < weekStart || s > weekEnd) return [];
+      const totalDays = Math.round((e - s) / 86400000) + 1;
+      const nights = totalDays - 1;
+      const firstStart = clampHourValue(ev.start, 0, 23.5);
+      const lastEnd = clampHourValue(ev.end, 0.5, 24);
+      const segs = [];
+      for (let i = 0; i < totalDays; i++) {
+        const d = addDays(s, i);
+        if (d < weekStart || d > weekEnd) continue;
+        const isFirst = i === 0;
+        const isLast = i === totalDays - 1;
+        const segStart = isFirst ? firstStart : 0;
+        let segEnd = isLast ? lastEnd : 24;
+        if (isFirst && isLast && segEnd <= segStart) segEnd = Math.min(24, segStart + 1);
+        segs.push({
+          day: (d.getDay() + 6) % 7,
+          date: toYMD(d),
+          dayStart: segStart,
+          dayEnd: segEnd,
+          dayIndex: i + 1,
+          totalDays,
+          nights,
+          isFirst,
+          isLast,
+          continuesBefore: !isFirst,
+          continuesAfter: !isLast
+        });
+      }
+      return segs;
+    }
+
+    function getMultiDayRangeLabel(ev) {
+      if (!isMultiDayEvent(ev)) return '';
+      const s = parseYMD(ev.multiStartDate), e = parseYMD(ev.multiEndDate);
+      if (!s || !e) return '';
+      const fmt = (d) => `${d.getMonth() + 1}/${d.getDate()}(${DAYS[(d.getDay() + 6) % 7]})`;
+      // 세그먼트에서는 start/end가 그날의 구간으로 덮어쓰므로 원본 시각은 _multiStartHour/_multiEndHour 사용
+      const st = clampHourValue(ev._multiSegment ? ev._multiStartHour : ev.start, 0, 24);
+      const et = clampHourValue(ev._multiSegment ? ev._multiEndHour : ev.end, 0, 24);
+      return `${fmt(s)} ${formatHour(st)} ~ ${fmt(e)} ${formatHour(et)}`;
+    }
+
+    function getMultiDayBadgeText(ev) {
+      if (!isMultiDayEvent(ev)) return '';
+      const total = getMultiDayTotalDays(ev);
+      const nights = total - 1;
+      return nights > 0 ? `${nights}박${total}일` : '연속';
+    }
+
+    // 연속 일정을 한 주 안에서 날짜별 블록(세그먼트)으로 펼친다 — 모두 같은 원본 id를 유지한다
+    function expandMultiDayEventForWeek(ev, weekMonday) {
+      return getMultiDaySegmentsInWeek(ev, weekMonday).map(seg => ({
+        ...ev,
+        day: seg.day,
+        start: seg.dayStart,
+        end: seg.dayEnd,
+        isOverridden: false,
+        _multiSegment: seg,
+        _multiDate: seg.date,
+        _multiDayIndex: seg.dayIndex,
+        _multiTotalDays: seg.totalDays,
+        _multiNights: seg.nights,
+        _multiIsFirst: seg.isFirst,
+        _multiIsLast: seg.isLast,
+        _multiContinuesBefore: seg.continuesBefore,
+        _multiContinuesAfter: seg.continuesAfter,
+        _multiStartHour: clampHourValue(ev.start, 0, 24),
+        _multiEndHour: clampHourValue(ev.end, 0, 24)
+      }));
+    }
+
     // ==================== RECURRENCE & 16-WEEK CONFLICT LOGIC ====================
     function isEventActiveInWeek(ev, weekMonday) {
+      if (isMultiDayEvent(ev)) {
+        const s = parseYMD(ev.multiStartDate), e = parseYMD(ev.multiEndDate);
+        const weekStart = new Date(weekMonday.getFullYear(), weekMonday.getMonth(), weekMonday.getDate());
+        return s <= addDays(weekStart, 6) && e >= weekStart;
+      }
       const weekKey = toYMD(weekMonday);
       const ov = state.overridesByWeek[weekKey]?.[ev.id];
       const day = ov ? Number(ov.day) : Number(ev.day);
@@ -2758,6 +3068,20 @@ create policy "room_update_policy"
     }
 
     function getEffectiveEventSlot(ev, weekMonday) {
+      if (isMultiDayEvent(ev)) {
+        const segs = getMultiDaySegmentsInWeek(ev, weekMonday);
+        if (segs.length) {
+          const seg = segs[0];
+          return { day: seg.day, start: seg.dayStart, end: seg.dayEnd, isOverridden: false };
+        }
+        const s = parseYMD(ev.multiStartDate);
+        return {
+          day: s ? (s.getDay() + 6) % 7 : 0,
+          start: clampHourValue(ev.start, 0, 23.5),
+          end: clampHourValue(ev.end, 0.5, 24),
+          isOverridden: false
+        };
+      }
       const weekKey = toYMD(weekMonday);
       const ov = state.overridesByWeek[weekKey]?.[ev.id];
       return {
@@ -2769,36 +3093,86 @@ create policy "room_update_policy"
     }
 
     function getActiveEventsForWeek(plan, weekMonday) {
-      return plan.events
-        .filter(ev => isEventActiveInWeek(ev, weekMonday))
-        .map(ev => ({ ...ev, ...getEffectiveEventSlot(ev, weekMonday) }));
+      const out = [];
+      (plan.events || []).forEach(ev => {
+        if (isMultiDayEvent(ev)) {
+          expandMultiDayEventForWeek(ev, weekMonday).forEach(segEv => out.push(segEv));
+        } else if (isEventActiveInWeek(ev, weekMonday)) {
+          out.push({ ...ev, ...getEffectiveEventSlot(ev, weekMonday) });
+        }
+      });
+      return out;
     }
 
     function intervalsOverlap(s1, e1, s2, e2) {
       return s1 < e2 - 0.001 && s2 < e1 - 0.001;
     }
 
+    // 날짜 범위 [fromDate, toDate] 안에서 일정이 실제로 차지하는 날짜별 구간 목록 (반복·연속 일정 공용)
+    function getEventOccurrenceSegments(ev, fromDate, toDate) {
+      const out = [];
+      const from0 = new Date(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate());
+      const to0 = new Date(toDate.getFullYear(), toDate.getMonth(), toDate.getDate());
+      if (to0 < from0) return out;
+      if (isMultiDayEvent(ev)) {
+        const totalDays = getMultiDayTotalDays(ev);
+        for (let i = 0; i < totalDays; i++) {
+          const d = addDays(parseYMD(ev.multiStartDate), i);
+          if (d < from0 || d > to0) continue;
+          const isFirst = i === 0;
+          const isLast = i === totalDays - 1;
+          const s = isFirst ? clampHourValue(ev.start, 0, 23.5) : 0;
+          let e = isLast ? clampHourValue(ev.end, 0.5, 24) : 24;
+          if (isFirst && isLast && e <= s) e = Math.min(24, s + 1);
+          out.push({ date: d, ymd: toYMD(d), day: (d.getDay() + 6) % 7, start: s, end: e });
+        }
+        return out;
+      }
+      let mon = getMondayOfDate(from0);
+      while (mon <= to0) {
+        if (isEventActiveInWeek(ev, mon)) {
+          const slot = getEffectiveEventSlot(ev, mon);
+          const occDate = addDays(mon, slot.day);
+          if (occDate >= from0 && occDate <= to0) {
+            out.push({ date: occDate, ymd: toYMD(occDate), day: slot.day, start: slot.start, end: slot.end });
+          }
+        }
+        mon = addDays(mon, 7);
+      }
+      return out;
+    }
+
     function findConflictingAcrossWeeks(candidate, excludeEventId = null, weeksToCheck = 16) {
       const plan = getActivePlan();
-      const baseStart = parseYMD(candidate.recStart) ? getMondayOfDate(parseYMD(candidate.recStart)) : currentWeekMonday;
-      const startMonday = baseStart < currentWeekMonday ? currentWeekMonday : baseStart;
+      const candIsMulti = isMultiDayEvent(candidate);
+      let from, to;
+      if (candIsMulti) {
+        from = parseYMD(candidate.multiStartDate);
+        to = parseYMD(candidate.multiEndDate);
+      } else {
+        const baseStart = parseYMD(candidate.recStart) ? getMondayOfDate(parseYMD(candidate.recStart)) : currentWeekMonday;
+        const startMonday = baseStart < currentWeekMonday ? currentWeekMonday : baseStart;
+        from = startMonday;
+        to = addDays(startMonday, weeksToCheck * 7 - 1);
+      }
+      if (!from || !to) return null;
+      const candOccs = getEventOccurrenceSegments(candidate, from, to);
+      if (!candOccs.length) return null;
+      const cBufB = Number(candidate.bufferBefore) || 0;
+      const cBufA = Number(candidate.bufferAfter) || 0;
 
-      for (let w = 0; w < weeksToCheck; w++) {
-        const mon = addDays(startMonday, w * 7);
-        if (!isEventActiveInWeek(candidate, mon)) continue;
-        const cSlot = getEffectiveEventSlot(candidate, mon);
-        const cStart = cSlot.start - (Number(candidate.bufferBefore) || 0);
-        const cEnd = cSlot.end + (Number(candidate.bufferAfter) || 0);
-
-        for (const ev of plan.events) {
-          if (excludeEventId && ev.id === excludeEventId) continue;
-          if (!isEventActiveInWeek(ev, mon)) continue;
-          const eSlot = getEffectiveEventSlot(ev, mon);
-          if (eSlot.day !== cSlot.day) continue;
-          const eStart = eSlot.start - (Number(ev.bufferBefore) || 0);
-          const eEnd = eSlot.end + (Number(ev.bufferAfter) || 0);
-          if (intervalsOverlap(cStart, cEnd, eStart, eEnd)) {
-            return { event: ev, weekLabel: getISOWeekLabel(mon), day: cSlot.day };
+      for (const ev of plan.events) {
+        if (excludeEventId && ev.id === excludeEventId) continue;
+        const evOccs = getEventOccurrenceSegments(ev, from, to);
+        if (!evOccs.length) continue;
+        const eBufB = Number(ev.bufferBefore) || 0;
+        const eBufA = Number(ev.bufferAfter) || 0;
+        for (const co of candOccs) {
+          for (const eo of evOccs) {
+            if (eo.ymd !== co.ymd) continue;
+            if (intervalsOverlap(co.start - cBufB, co.end + cBufA, eo.start - eBufB, eo.end + eBufA)) {
+              return { event: ev, weekLabel: getISOWeekLabel(getMondayOfDate(co.date)), day: co.day, date: co.ymd };
+            }
           }
         }
       }
@@ -2818,8 +3192,9 @@ create policy "room_update_policy"
 
     function findTightTravelWarning(candidate, excludeEventId = null) {
       if (!candidate.location) return null;
+      if (isMultiDayEvent(candidate)) return null;
       const active = getActiveEventsForWeek(getActivePlan(), currentWeekMonday)
-        .filter(ev => ev.id !== excludeEventId && ev.day === Number(candidate.day) && ev.location);
+        .filter(ev => ev.id !== excludeEventId && ev.day === Number(candidate.day) && ev.location && !isMultiDayEvent(ev));
       for (const ev of active) {
         const gapAfter = (candidate.start - ev.end) * 60;
         const gapBefore = (ev.start - candidate.end) * 60;
@@ -2836,6 +3211,11 @@ create policy "room_update_policy"
     }
 
     function calcRecurrenceSummary(ev) {
+      if (isMultiDayEvent(ev)) {
+        const total = getMultiDayTotalDays(ev);
+        const nights = total - 1;
+        return `연속 일정 (${nights > 0 ? `${nights}박 ${total}일` : '당일'} · ${getMultiDayRangeLabel(ev)})`;
+      }
       if (ev.recurrence === 'once') return `1회성 (${ev.recStart || '날짜 미지정'})`;
       const label = ev.recurrence === 'biweekly' ? '격주 반복' : '매주 반복';
       const endD = parseYMD(ev.recEnd);
@@ -2852,20 +3232,29 @@ create policy "room_update_policy"
     }
 
     // ==================== FORM TIME SELECTS ====================
-    function populateTimeSelects() {
+    function populateTimeSelects(multiDay = false) {
       const startSel = document.getElementById('evStart');
       const endSel = document.getElementById('evEnd');
       if (!startSel || !endSel) return;
+      const prevStart = startSel.value;
+      const prevEnd = endSel.value;
+      const lo = multiDay ? 0 : START_HOUR;
+      const hi = multiDay ? 24 : END_HOUR;
       let startOpts = '';
       let endOpts = '';
-      for (let h = START_HOUR; h < END_HOUR; h += 0.5) {
+      for (let h = lo; h < hi; h += 0.5) {
         startOpts += `<option value="${h}">${formatHour(h)}</option>`;
       }
-      for (let h = START_HOUR + 0.5; h <= END_HOUR; h += 0.5) {
+      for (let h = lo + 0.5; h <= hi; h += 0.5) {
         endOpts += `<option value="${h}">${formatHour(h)}</option>`;
       }
       startSel.innerHTML = startOpts;
       endSel.innerHTML = endOpts;
+      const hasOpt = (sel, v) => Array.from(sel.options).some(o => o.value === String(v));
+      if (prevStart && hasOpt(startSel, prevStart)) startSel.value = prevStart;
+      else startSel.value = String(multiDay ? 10 : START_HOUR);
+      if (prevEnd && hasOpt(endSel, prevEnd)) endSel.value = prevEnd;
+      else endSel.value = String(multiDay ? 18 : START_HOUR + 1.5);
     }
 
     // ==================== RENDERING: MAIN & TIMETABLE GRID ====================
@@ -2873,32 +3262,39 @@ create policy "room_update_policy"
       document.getElementById('boardTitleInput').value = state.title;
       document.getElementById('targetCreditsInput').value = state.targetCredits;
       updateExamModeUI();
+      renderCalendarViewVisibility();
       renderPlanTabs();
-      renderWeekHeader();
-      renderCreditSummary();
-      renderTimetableGrid();
-      renderChecklist();
+      if (calendarView === 'month') {
+        renderMonthView();
+      } else if (calendarView === 'year') {
+        renderYearView();
+      } else {
+        renderWeekHeader();
+        renderCreditSummary();
+        renderTimetableGrid();
+        renderChecklist();
+      }
       renderWeeklyReview();
       renderSimulator();
       if (window.lucide) lucide.createIcons();
     }
 
+    // 상단 시간표 뷰 탭(주간/월간/연간) 상태를 그리고 그리드 헤더 뱃지를 현재 뷰로 표시
     function renderPlanTabs() {
       const wrap = document.getElementById('planTabsContainer');
-      wrap.innerHTML = state.plans.map((p, i) => {
-        const active = p.id === state.activePlanId;
-        return `
-          <div data-plan-tab-id="${escapeHtml(p.id)}" data-plan-index="${i}" title="길게 누르거나 좌우로 끌어서 순서 변경" class="plan-tab-item inline-flex items-center rounded-lg shrink-0 ${active ? 'bg-pastel-pinkSoft text-pastel-pinkText font-bold' : 'text-pastel-grayMuted hover:text-pastel-grayDark hover:bg-pastel-grayBg/70'}">
-            <button type="button" data-action="switch-plan" data-plan-id="${escapeHtml(p.id)}" class="px-2 py-1.5 text-[11px] whitespace-nowrap inline-flex items-center gap-1 cursor-grab active:cursor-grabbing">
-              ${active ? `<i data-lucide="grip-vertical" class="w-3 h-3 opacity-55 pointer-events-none" aria-hidden="true"></i>` : ''}
-              <span class="pointer-events-none">${escapeHtml(p.name)}</span>
-            </button>
-            ${active ? `<button type="button" data-action="rename-plan" data-plan-id="${escapeHtml(p.id)}" aria-label="플랜 이름 변경" title="플랜 이름 변경" class="w-7 h-7 flex items-center justify-center rounded-md text-pastel-pinkText hover:bg-pastel-pink"><i data-lucide="pencil" class="w-3.5 h-3.5 pointer-events-none"></i></button>` : ''}
-          </div>
-        `;
-      }).join('');
-      const ap = getActivePlan();
-      document.getElementById('activePlanBadge').textContent = ap.name;
+      if (wrap) wrap.innerHTML = '';
+      const labels = { week: '📅 주간 시간표', month: '🗓️ 월간 시간표', year: '📆 연간 시간표' };
+      ['week', 'month', 'year'].forEach(v => {
+        const btn = document.getElementById(`calViewBtn-${v}`);
+        if (!btn) return;
+        btn.className = calendarView === v
+          ? 'px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-pastel-pinkSoft text-pastel-pinkText whitespace-nowrap transition-colors'
+          : 'px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-pastel-grayMuted hover:text-pastel-grayDark whitespace-nowrap transition-colors';
+      });
+      const badge = document.getElementById('activePlanBadge');
+      if (badge) badge.textContent = labels[calendarView] || labels.week;
+      const themeSel = document.getElementById('themeSelect');
+      if (themeSel) themeSel.value = currentTheme;
     }
 
     function renderWeekHeader() {
@@ -2946,6 +3342,38 @@ create policy "room_update_policy"
           <span>학점 <strong class="text-pastel-pinkText">${total}</strong> / ${Number(state.targetCredits)} (${pct}%) · 전공 ${major} · 교양 ${gen}</span>
           <span>공강 <strong class="text-pastel-pinkText">${escapeHtml(freeWeekdays.length ? freeWeekdays.join('·') : '없음')}</strong></span>`;
       }
+    }
+
+    // 연속 일정(1박 2일 등) · 종일 · 밤샘 일정 배너 (그리드/일간 보기 공통)
+    function renderMultiDayBanner() {
+      const el = document.getElementById('multiDayBanner');
+      if (!el) return;
+      let segments = getActiveEventsForWeek(getActivePlan(), currentWeekMonday).filter(ev => ev._multiSegment);
+      if (state.viewFilter === 'school') segments = segments.filter(ev => ev.isSchool);
+      else if (state.viewFilter === 'life') segments = segments.filter(ev => !ev.isSchool);
+      if (!segments.length) { el.innerHTML = ''; el.classList.add('hidden'); return; }
+      const seen = new Set();
+      const items = [];
+      segments.forEach(seg => {
+        if (seen.has(seg.id)) return;
+        seen.add(seg.id);
+        const badge = getMultiDayBadgeText(seg);
+        const range = getMultiDayRangeLabel(seg);
+        const locHtml = seg.location
+          ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-white/90 border border-pastel-pink text-[10px] font-bold text-pastel-pinkText truncate max-w-[150px] sm:max-w-[220px]">📍 ${escapeHtml(seg.location)}</span>`
+          : '';
+        items.push(`
+          <button type="button" data-action="open-event" data-event-id="${escapeHtml(seg.id)}" class="inline-flex items-center gap-1 flex-wrap max-w-full px-2 py-1 rounded-xl bg-white/90 hover:bg-white border border-pastel-pink shadow-sm text-left transition-colors">
+            <span class="font-extrabold text-pastel-pinkText whitespace-nowrap">🌙 ${escapeHtml(badge)}</span>
+            <span class="font-semibold text-pastel-grayDark truncate max-w-[42vw] sm:max-w-[220px]">${escapeHtml(seg.title)}</span>
+            <span class="text-[10px] text-pastel-grayMuted font-semibold whitespace-nowrap">${escapeHtml(range)}</span>
+            ${locHtml}
+          </button>`);
+      });
+      el.innerHTML = `
+        <span class="shrink-0 font-extrabold text-pastel-pinkText text-[10px] sm:text-[11px] whitespace-nowrap">🌙 종일 · 연속 일정</span>
+        ${items.join('')}`;
+      el.classList.remove('hidden');
     }
 
     function renderTimetableGrid() {
@@ -3005,6 +3433,7 @@ create policy "room_update_policy"
 
       gridWrap.classList.toggle('hidden', timetableLayout !== 'grid');
       agendaWrap.classList.toggle('hidden', timetableLayout !== 'agenda');
+      renderMultiDayBanner();
 
       if (timetableLayout === 'agenda') {
         renderAgendaView();
@@ -3076,18 +3505,25 @@ create policy "room_update_policy"
         }
 
         dayEvents.forEach(ev => {
-          const style = CATEGORY_STYLES[ev.category] || CATEGORY_STYLES['기타'];
+          const style = getEventVisualStyle(ev);
+          const isTentative = Boolean(ev.isTentative);
+          const isMultiSeg = Boolean(ev._multiSegment);
           const top = Math.max(0, (ev.start - VS) * HH);
-          const height = Math.max(24, (ev.end - ev.start) * HH - 2);
+          const bottomPx = Math.min(colHeight, (ev.end - VS) * HH);
+          const height = Math.max(24, bottomPx - top - 2);
           const chk = weekChecks[ev.id] || {};
           const isDone = Boolean(chk.finishedAt);
+          const clippedTop = ev.start < VS - 0.001;
+          const clippedBottom = ev.end > VE + 0.001;
+          const continuesTop = isMultiSeg && (ev._multiContinuesBefore || clippedTop);
+          const continuesBottom = isMultiSeg && (ev._multiContinuesAfter || clippedBottom);
 
-          if (ev.bufferBefore > 0) {
+          if (!isMultiSeg && ev.bufferBefore > 0) {
             const bTop = Math.max(0, (ev.start - ev.bufferBefore - VS) * HH);
             const bH = Math.max(10, (ev.start - VS) * HH - bTop);
             bodyHtml += `<div class="absolute left-0.5 right-0.5 sm:left-1 sm:right-1 rounded-t-md sm:rounded-t-lg buffer-hatch border border-dashed border-pastel-pinkMid/70 pointer-events-none text-[8px] sm:text-[9px] text-pastel-pinkText/80 px-0.5 sm:px-1 truncate" style="top:${bTop}px; height:${bH}px">이동</div>`;
           }
-          if (ev.bufferAfter > 0) {
+          if (!isMultiSeg && ev.bufferAfter > 0) {
             const aTop = (ev.end - VS) * HH;
             const aH = Math.min(colHeight - aTop, ev.bufferAfter * HH);
             if (aH > 6) {
@@ -3096,7 +3532,7 @@ create policy "room_update_policy"
           }
 
           const examActive = state.examMode && ev.isSchool;
-          let subLine = ev.location ? escapeHtml(ev.location) : `${formatHour(ev.start)}~${formatHour(ev.end)}`;
+          let subLine = ev.location ? `📍 ${escapeHtml(ev.location)}` : `${formatHour(ev.start)}~${formatHour(ev.end)}`;
           if (examActive) {
             const dday = calcDDay(ev.examDate);
             const parts = [dday, ev.examRoom || ev.location, ev.examScope].filter(Boolean);
@@ -3113,19 +3549,53 @@ create policy "room_update_policy"
             }
           }
 
+          // 연속 일정 시각적 연결 표시 (🌙 배지 · 전날 밤에서 이어서 · 계속 →)
+          let multiBadgeHtml = '';
+          if (isMultiSeg) {
+            const badge = getMultiDayBadgeText(ev);
+            multiBadgeHtml = `<div class="text-[8px] sm:text-[9px] font-extrabold leading-tight truncate opacity-90">🌙 ${escapeHtml(badge)}${ev._multiDayIndex > 1 ? ` · ${ev._multiDayIndex}일차` : ''}</div>`;
+          }
+          const continueTopText = ev._multiIsFirst ? '🌙 자정(00:00)부터' : `↳ 🌙 ${ev._multiDayIndex}일차 · 전날 밤에서 이어서`;
+          const continueTopHtml = continuesTop
+            ? `<div class="text-[8px] sm:text-[9px] font-extrabold leading-tight truncate text-pastel-pinkText">${continueTopText}</div>`
+            : '';
+          const continueBottomText = ev._multiIsLast
+            ? `🌙 ${formatHour(ev.end)}까지`
+            : `🌙 계속 → ${DAYS[(ev.day + 1) % 7]}`;
+          const continueBottomHtml = continuesBottom
+            ? `<div class="absolute left-0 right-0 bottom-0 px-1 py-[1px] text-[8px] sm:text-[9px] font-extrabold leading-tight text-center bg-white/70 truncate">${continueBottomText}</div>`
+            : '';
+          const locPillHtml = (ev.location && !examActive)
+            ? `<div class="mt-0.5 px-1 py-[1px] rounded-md bg-white/75 text-[8px] sm:text-[9px] font-bold leading-tight truncate">📍 ${escapeHtml(ev.location)}</div>`
+            : '';
+          const timeSubHtml = (!ev.location && !isMultiSeg && height >= 44)
+            ? `<div class="text-[10px] opacity-85 truncate leading-tight mt-0.5">${subLine}</div>`
+            : '';
+          const examSubHtml = (examActive && height >= 44)
+            ? `<div class="text-[10px] opacity-85 truncate leading-tight mt-0.5">${subLine}</div>`
+            : '';
+
           bodyHtml += `
             <div
               data-action="open-event"
               data-event-id="${escapeHtml(ev.id)}"
-              class="absolute left-[2px] right-[2px] sm:left-1 sm:right-1 rounded-lg sm:rounded-xl border px-1 sm:px-2 py-0.5 sm:py-1 cursor-pointer shadow-sm hover:shadow transition-all overflow-hidden z-20 ${examActive ? 'exam-card' : ''} ${isDone ? 'opacity-65' : ''}"
+              class="absolute left-[2px] right-[2px] sm:left-1 sm:right-1 rounded-lg sm:rounded-xl border px-1 sm:px-2 py-0.5 sm:py-1 cursor-pointer shadow-sm hover:shadow transition-all overflow-hidden z-20 ${isMultiSeg ? 'multi-day-block' : ''} ${isTentative ? 'tentative-block' : ''} ${examActive ? 'exam-card' : ''} ${isDone ? 'opacity-65' : ''} ${continuesBottom ? 'pb-3 sm:pb-3.5' : ''}"
               style="top:${top}px; height:${height}px; background-color:${style.bg}; border-color:${style.border}; color:${style.text};"
             >
+              ${continueTopHtml}
+              ${multiBadgeHtml}
               <div class="flex items-start justify-between gap-0.5">
-                <span class="ev-title font-bold text-[11px] leading-[1.25] ${height >= 70 ? 'line-clamp-3' : 'line-clamp-2'} ${isDone ? 'line-through' : ''}">${escapeHtml(ev.title)}</span>
-                <span class="hidden sm:inline text-[9px] shrink-0">${ev.isFixed ? '🔒' : '🔄'}${ev.isOverridden ? '⏱' : ''}</span>
+                <div class="min-w-0 flex items-start gap-1 flex-wrap">
+                  ${isTentative ? `<span class="shrink-0 px-1 py-[1px] rounded-md bg-white/85 border border-dashed text-[8px] font-extrabold leading-tight">예정</span>` : ''}
+                  <span class="ev-title font-bold text-[11px] leading-[1.25] ${height >= 70 ? 'line-clamp-3' : 'line-clamp-2'} ${isDone ? 'line-through' : ''}">${escapeHtml(ev.title)}</span>
+                </div>
+                <span class="hidden sm:inline text-[9px] shrink-0">${isTentative ? '⏳' : isMultiSeg ? '🌙' : (ev.isFixed ? '🔒' : '🔄')}${ev.isOverridden ? '⏱' : ''}</span>
               </div>
-              ${height >= 44 ? `<div class="text-[10px] opacity-85 truncate leading-tight mt-0.5">${subLine}</div>` : ''}
+              ${locPillHtml}
+              ${timeSubHtml}
+              ${examSubHtml}
               ${quizBadgeHtml}
+              ${continueBottomHtml}
             </div>`;
         });
 
@@ -3166,7 +3636,7 @@ create policy "room_update_policy"
                 : 'bg-pastel-grayBg/60 text-pastel-grayDark border-pastel-grayBorder'
           }">
             <div class="text-xs font-bold">${DAYS[d]}</div>
-            <div class="text-[10px] ${isSel ? 'text-pink-100' : 'text-pastel-grayMuted'}">${dt.getMonth() + 1}/${dt.getDate()}</div>
+            <div class="text-[10px] ${isSel ? 'text-white/85' : 'text-pastel-grayMuted'}">${dt.getMonth() + 1}/${dt.getDate()}</div>
             <div class="mt-1 flex justify-center">
               <span class="w-1.5 h-1.5 rounded-full ${cnt > 0 ? (isSel ? 'bg-white' : 'bg-pastel-pinkDeep') : 'bg-transparent'}"></span>
             </div>
@@ -3187,10 +3657,18 @@ create policy "room_update_policy"
           </div>`;
       } else {
         dayEvents.forEach((ev, idx) => {
-          const st = CATEGORY_STYLES[ev.category] || CATEGORY_STYLES['기타'];
+          const st = getEventVisualStyle(ev);
           const chk = weekChecks[ev.id] || {};
           const isDone = Boolean(chk.finishedAt);
           const examActive = state.examMode && ev.isSchool;
+          const isTentative = Boolean(ev.isTentative);
+          const isMultiSeg = Boolean(ev._multiSegment);
+          const timeBadgeText = isMultiSeg
+            ? `🌙 ${getMultiDayBadgeText(ev)} · ${ev._multiDayIndex}일차 ${formatHour(ev.start)}~${formatHour(ev.end)}`
+            : `${formatHour(ev.start)} ~ ${formatHour(ev.end)}`;
+          const multiInfo = isMultiSeg
+            ? `<div class="text-[11px] font-bold text-pastel-pinkText mt-1">📅 ${escapeHtml(getMultiDayRangeLabel(ev))}${ev._multiContinuesBefore ? ' · ↳ 전날 밤에서 이어서' : ''}${ev._multiContinuesAfter ? ' · 다음 날로 계속 →' : ''}</div>`
+            : '';
 
           let extraInfo = '';
           if (examActive) {
@@ -3211,15 +3689,16 @@ create policy "room_update_policy"
           }
 
           cardsHtml += `
-            <div class="p-3.5 rounded-2xl border shadow-sm transition-all ${examActive ? 'exam-card' : ''} ${isDone ? 'opacity-65' : ''}" style="background-color:${st.bg}; border-color:${st.border}; color:${st.text};">
+            <div class="p-3.5 rounded-2xl border shadow-sm transition-all ${isMultiSeg ? 'multi-day-block' : ''} ${isTentative ? 'tentative-block' : ''} ${examActive ? 'exam-card' : ''} ${isDone ? 'opacity-65' : ''}" style="background-color:${st.bg}; border-color:${st.border}; color:${st.text};">
               <div class="flex items-start justify-between gap-2">
                 <div data-action="open-event" data-event-id="${escapeHtml(ev.id)}" class="flex-1 min-w-0 cursor-pointer">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="px-2 py-0.5 rounded-lg bg-white/85 text-[10px] font-bold">${formatHour(ev.start)} ~ ${formatHour(ev.end)}</span>
-                    <span class="text-[10px] font-semibold opacity-80">${escapeHtml(ev.category)} ${ev.isFixed ? '🔒' : '🔄'}</span>
+                    <span class="px-2 py-0.5 rounded-lg bg-white/85 text-[10px] font-bold">${escapeHtml(timeBadgeText)}</span>
+                    <span class="text-[10px] font-semibold opacity-80">${escapeHtml(ev.category)} ${isTentative ? '⏳ 예정' : isMultiSeg ? '🌙 연속' : (ev.isFixed ? '🔒' : '🔄')}</span>
                     ${ev.isOverridden ? '<span class="text-[10px] font-bold text-amber-700">⏱임시이동</span>' : ''}
                   </div>
                   <div class="font-bold text-sm mt-1 ${isDone ? 'line-through' : ''}">${escapeHtml(ev.title)}</div>
+                  ${multiInfo}
                   ${extraInfo}
                   ${ev.memo ? `<div class="text-[11px] opacity-80 mt-0.5 truncate">📝 ${escapeHtml(ev.memo)}</div>` : ''}
                   ${quizHtml}
@@ -3256,18 +3735,422 @@ create policy "room_update_policy"
       `;
     }
 
+    // ==================== CALENDAR VIEWS: 주간 / 월간(간소화) / 연간(월별 일정 카드) ====================
+    let calendarView = uiPrefs.calendarView || 'week';
+    let calendarMonthCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+    let calendarYearCursor = new Date().getFullYear();
+    let monthShowRecurring = Boolean(uiPrefs.monthShowRecurring);
+    let selectedMonthDayYmd = '';
+    let editingColorKey = '';
+
+    function getHolidayName(ymd) {
+      return KR_HOLIDAYS[String(ymd || '')] || '';
+    }
+
+    function isRecurringEvent(ev) {
+      return !isMultiDayEvent(ev) && ev.recurrence !== 'once';
+    }
+
+    // 특정 날짜(ymd)에 실제로 열리는 모든 일정 (주간 반복 발생분 + 1회성 + 연속 일정 세그먼트)
+    function getEventsForDate(ymd, plan = null) {
+      const d = parseYMD(ymd);
+      if (!d) return [];
+      const thePlan = plan || getActivePlan();
+      const mon = getMondayOfDate(d);
+      return getActiveEventsForWeek(thePlan, mon)
+        .filter(ev => toYMD(addDays(mon, ev.day)) === ymd)
+        .sort((a, b) => Number(a.start) - Number(b.start));
+    }
+
+    // 연간 일정표용: 해당 월의 비반복(1회성) 일정 + 연속 일정 + 시험일 수집
+    function getNonRecurringEventsInMonth(year, month, plan = null) {
+      const thePlan = plan || getActivePlan();
+      const mStart = new Date(year, month, 1);
+      const mEnd = new Date(year, month + 1, 0);
+      const mStartYmd = toYMD(mStart), mEndYmd = toYMD(mEnd);
+      const entries = [];
+      const seenExam = new Set();
+      (thePlan.events || []).forEach(ev => {
+        if (isMultiDayEvent(ev)) {
+          if (ev.multiStartDate <= mEndYmd && ev.multiEndDate >= mStartYmd) {
+            entries.push({ type: 'event', sortYmd: ev.multiStartDate < mStartYmd ? mStartYmd : ev.multiStartDate, ev });
+          }
+          return;
+        }
+        if (ev.recurrence === 'once' && isValidDateStr(ev.recStart) && ev.recStart >= mStartYmd && ev.recStart <= mEndYmd) {
+          entries.push({ type: 'event', sortYmd: ev.recStart, ev });
+        }
+        if (ev.examDate && isValidDateStr(ev.examDate) && ev.examDate >= mStartYmd && ev.examDate <= mEndYmd && !seenExam.has(ev.id)) {
+          seenExam.add(ev.id);
+          entries.push({ type: 'exam', sortYmd: ev.examDate, ev });
+        }
+      });
+      entries.sort((a, b) => a.sortYmd.localeCompare(b.sortYmd));
+      return entries;
+    }
+
+    function renderCalendarViewVisibility() {
+      const isWeek = calendarView === 'week';
+      const weekNav = document.getElementById('weekNavSection');
+      const exportArea = document.getElementById('timetableExportArea');
+      const aside = document.getElementById('checklistAside');
+      const monthSec = document.getElementById('monthViewSection');
+      const yearSec = document.getElementById('yearViewSection');
+      if (weekNav) weekNav.classList.toggle('hidden', !isWeek);
+      if (exportArea) exportArea.classList.toggle('hidden', !isWeek);
+      if (aside) aside.classList.toggle('hidden', !isWeek);
+      if (monthSec) monthSec.classList.toggle('hidden', calendarView !== 'month');
+      if (yearSec) yearSec.classList.toggle('hidden', calendarView !== 'year');
+    }
+
+    function setCalendarView(view) {
+      calendarView = ['week', 'month', 'year'].includes(view) ? view : 'week';
+      uiPrefs.calendarView = calendarView;
+      saveUiPrefs();
+      renderAll();
+    }
+
+    function shiftMonth(delta) {
+      calendarMonthCursor = new Date(calendarMonthCursor.getFullYear(), calendarMonthCursor.getMonth() + delta, 1);
+      selectedMonthDayYmd = '';
+      renderMonthView();
+    }
+
+    function goToThisMonth() {
+      const now = new Date();
+      calendarMonthCursor = new Date(now.getFullYear(), now.getMonth(), 1);
+      selectedMonthDayYmd = toYMD(now);
+      renderMonthView();
+    }
+
+    function toggleMonthRecurring(checked) {
+      monthShowRecurring = Boolean(checked);
+      uiPrefs.monthShowRecurring = monthShowRecurring;
+      saveUiPrefs();
+      renderMonthView();
+    }
+
+    function selectMonthDay(ymd) {
+      selectedMonthDayYmd = ymd;
+      renderMonthView();
+    }
+
+    function shiftYear(delta) {
+      calendarYearCursor += delta;
+      renderYearView();
+    }
+
+    function goToThisYear() {
+      calendarYearCursor = new Date().getFullYear();
+      renderYearView();
+    }
+
+    function openMonthFromYear(year, monthIdx) {
+      calendarMonthCursor = new Date(year, monthIdx, 1);
+      selectedMonthDayYmd = '';
+      setCalendarView('month');
+    }
+
+    function openMonthDayAddModal(ymd) {
+      const d = parseYMD(ymd);
+      if (!d) return;
+      openEventModal({ day: (d.getDay() + 6) % 7, start: 10, recStart: ymd, recurrence: 'once' });
+    }
+
+    function openWeekFromMonth(ymd) {
+      const d = parseYMD(ymd);
+      if (!d) return;
+      currentWeekMonday = getMondayOfDate(d);
+      setCalendarView('week');
+    }
+
+    function openYearEventAddModal() {
+      const now = new Date();
+      openEventModal({ day: (now.getDay() + 6) % 7, start: 10, recStart: toYMD(now), recurrence: 'once' });
+    }
+
+    function openMultiDayAddModal() {
+      const now = new Date();
+      const tomorrow = addDays(now, 1);
+      openEventModal({ day: (now.getDay() + 6) % 7, start: 14, recStart: toYMD(now), recurrence: 'once', multiDayPreset: { start: toYMD(now), end: toYMD(tomorrow), startH: 14, endH: 18 } });
+    }
+
+    function renderMonthView() {
+      const sec = document.getElementById('monthViewSection');
+      if (!sec) return;
+      const y = calendarMonthCursor.getFullYear();
+      const m = calendarMonthCursor.getMonth();
+      const todayYmd = toYMD(new Date());
+      const first = new Date(y, m, 1);
+      const last = new Date(y, m + 1, 0);
+      const gridStart = getMondayOfDate(first);
+      const gridEnd = addDays(getMondayOfDate(last), 6);
+      const totalCells = Math.round((gridEnd - gridStart) / 86400000) + 1;
+
+      // 선택 날짜 보정: 이번 달이 아니면 오늘(이번 달이면) 또는 1일로
+      const selParsed = parseYMD(selectedMonthDayYmd);
+      if (!selParsed || selParsed.getFullYear() !== y || selParsed.getMonth() !== m) {
+        selectedMonthDayYmd = (y === new Date().getFullYear() && m === new Date().getMonth()) ? todayYmd : toYMD(first);
+      }
+
+      let monthEventCount = 0;
+      let monthHolidayCount = 0;
+      let cellsHtml = '';
+      for (let i = 0; i < totalCells; i++) {
+        const dt = addDays(gridStart, i);
+        const ymd = toYMD(dt);
+        const inMonth = dt.getMonth() === m;
+        const isToday = ymd === todayYmd;
+        const holiday = getHolidayName(ymd);
+        const dow = (dt.getDay() + 6) % 7;
+        const isWeekend = dow >= 5;
+        const allEvs = inMonth ? getEventsForDate(ymd) : [];
+        const recurring = allEvs.filter(ev => isRecurringEvent(ev));
+        const single = allEvs.filter(ev => !isRecurringEvent(ev));
+        const shown = monthShowRecurring ? [...single, ...recurring] : single;
+        if (inMonth) {
+          monthEventCount += single.length;
+          if (holiday) monthHolidayCount++;
+        }
+        const maxChips = 3;
+        const chips = shown.slice(0, maxChips).map(ev => {
+          const st = getEventVisualStyle(ev);
+          const isTent = Boolean(ev.isTentative);
+          const isRec = isRecurringEvent(ev);
+          const examMark = ev.isSchool && ev.examDate === ymd ? '🔥 ' : '';
+          const multiMark = isMultiDayEvent(ev) ? '🌙 ' : '';
+          const label = `${examMark}${multiMark}${isTent ? '예정 · ' : ''}${ev.title}`;
+          return `<button type="button" data-action="open-event" data-event-id="${escapeHtml(ev.id)}" class="w-full text-left truncate rounded-md px-1 py-[1px] text-[9px] sm:text-[10px] font-bold leading-tight hover:brightness-95 ${isTent ? 'tentative-block' : ''} ${isRec ? 'opacity-85' : ''}" style="background-color:${st.bg}; border:1px solid ${st.border}; color:${st.text};${isTent ? ' border-style:dashed;' : ''}" title="${escapeHtml(ev.title)}">${escapeHtml(label)}</button>`;
+        }).join('');
+        const moreCount = shown.length - maxChips;
+        const moreHtml = moreCount > 0 ? `<div class="text-[9px] font-bold text-pastel-grayMuted pl-1">+${moreCount}개</div>` : '';
+        const selected = selectedMonthDayYmd === ymd;
+        cellsHtml += `
+          <div data-action="select-month-day" data-date="${ymd}" class="min-h-[82px] sm:min-h-[104px] p-1 sm:p-1.5 border-r border-b border-pastel-grayBorder cursor-pointer transition-colors ${inMonth ? 'bg-white hover:bg-pastel-pinkSoft/30' : 'bg-pastel-grayBg/40 text-pastel-grayMuted'} ${selected ? 'ring-2 ring-inset ring-pastel-pinkDeep bg-pastel-pinkSoft/30' : ''}">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="text-[11px] sm:text-xs font-extrabold shrink-0 ${isToday ? 'inline-flex items-center justify-center w-5 h-5 rounded-full bg-pastel-pinkDeep text-white' : holiday ? 'text-[#A85B5B]' : isWeekend ? 'text-pastel-grayMuted' : 'text-pastel-grayDark'}">${dt.getDate()}</span>
+              ${holiday ? `<span class="text-[8px] sm:text-[9px] font-bold text-[#A85B5B] truncate">${escapeHtml(holiday)}</span>` : ''}
+            </div>
+            <div class="space-y-[2px]">${chips}${moreHtml}</div>
+          </div>`;
+      }
+
+      // 선택한 날짜의 전체 일정 (반복 + 비반복 모두)
+      const selD = parseYMD(selectedMonthDayYmd) || first;
+      const selDow = (selD.getDay() + 6) % 7;
+      const selEvents = getEventsForDate(selectedMonthDayYmd);
+      const selHoliday = getHolidayName(selectedMonthDayYmd);
+      const selTitle = `${selD.getMonth() + 1}월 ${selD.getDate()}일 (${DAYS[selDow]})${selHoliday ? ` · ${selHoliday}` : ''}`;
+      const detailHtml = selEvents.length ? selEvents.map(ev => {
+        const st = getEventVisualStyle(ev);
+        const isTent = Boolean(ev.isTentative);
+        const isRec = isRecurringEvent(ev);
+        const isMulti = isMultiDayEvent(ev);
+        const isExam = ev.isSchool && ev.examDate === selectedMonthDayYmd;
+        const timeLbl = isMulti
+          ? (ev.multiStartDate === selectedMonthDayYmd ? `${formatHour(ev.start)}~` : ev.multiEndDate === selectedMonthDayYmd ? `~${formatHour(ev.end)}` : '종일')
+          : `${formatHour(ev.start)}~${formatHour(ev.end)}`;
+        const tags = [];
+        if (isTent) tags.push('⏳ 예정');
+        if (isMulti) tags.push(`🌙 ${getMultiDayBadgeText(ev)}`);
+        if (isRec) tags.push(ev.recurrence === 'biweekly' ? '격주 반복' : '매주 반복');
+        if (isExam) tags.push('🔥 시험');
+        return `
+          <button type="button" data-action="open-event" data-event-id="${escapeHtml(ev.id)}" class="w-full text-left p-2.5 rounded-xl border ${isTent ? 'tentative-block' : ''} hover:shadow-sm transition-all flex items-start gap-2" style="background-color:${st.bg}; border-color:${st.border}; color:${st.text};">
+            <span class="text-[10px] font-extrabold whitespace-nowrap pt-[1px]">${escapeHtml(timeLbl)}</span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-xs font-bold ${isTent ? 'italic' : ''}">${escapeHtml(ev.title)}</span>
+              <span class="mt-0.5 flex items-center gap-1 flex-wrap text-[10px] font-semibold opacity-90">
+                ${tags.map(t => `<span class="px-1.5 py-[1px] rounded-md bg-white/70 border border-dashed">${escapeHtml(t)}</span>`).join('')}
+                ${ev.location ? `<span class="truncate">📍 ${escapeHtml(ev.location)}</span>` : ''}
+                ${isMulti ? `<span class="truncate">📅 ${escapeHtml(getMultiDayRangeLabel(ev))}</span>` : ''}
+              </span>
+            </span>
+          </button>`;
+      }).join('') : `<div class="py-6 text-center text-xs text-pastel-grayMuted bg-pastel-grayBg/40 rounded-2xl border border-dashed border-pastel-grayBorder">이 날은 등록된 일정이 없어요.</div>`;
+
+      sec.innerHTML = `
+        <div class="bg-white rounded-3xl border border-pastel-grayBorder shadow-sm p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="shiftMonth(-1)" aria-label="이전 달" class="p-1.5 rounded-xl bg-pastel-grayBg hover:bg-pastel-pinkSoft text-pastel-grayDark"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+            <div class="text-center px-1">
+              <div class="text-sm font-bold text-pastel-grayDark">${y}년 ${m + 1}월</div>
+              <div class="text-[10px] text-pastel-grayMuted">이 달 비반복 일정 ${monthEventCount}개 · 공휴일 ${monthHolidayCount}일</div>
+            </div>
+            <button type="button" onclick="shiftMonth(1)" aria-label="다음 달" class="p-1.5 rounded-xl bg-pastel-grayBg hover:bg-pastel-pinkSoft text-pastel-grayDark"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+            <button type="button" onclick="goToThisMonth()" class="ml-1 px-2.5 py-1 rounded-lg bg-pastel-pinkSoft hover:bg-pastel-pink text-pastel-pinkText text-[11px] font-bold">이번 달</button>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-pastel-grayBg border border-pastel-grayBorder text-[11px] font-bold text-pastel-grayDark cursor-pointer" title="수능선배 알바·주간 과외처럼 매주 반복되는 고정일정을 달력 칸에 표시">
+              <input type="checkbox" ${monthShowRecurring ? 'checked' : ''} onchange="toggleMonthRecurring(this.checked)" class="rounded" />
+              <span>반복 고정일정 표시</span>
+            </label>
+            <button type="button" onclick="openMonthDayAddModal('${selectedMonthDayYmd}')" class="px-2.5 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white text-[11px] font-bold">＋ 이 날 일정 추가</button>
+          </div>
+        </div>
+        <div class="bg-white rounded-3xl border border-pastel-grayBorder shadow-sm overflow-hidden">
+          <div class="grid grid-cols-7 bg-pastel-grayBg/70 text-[10px] sm:text-[11px] font-bold text-pastel-grayDark border-b border-pastel-grayBorder">
+            ${DAYS.map((d, i) => `<div class="py-1.5 text-center border-r last:border-r-0 border-pastel-grayBorder ${i >= 5 ? 'text-pastel-grayMuted' : ''}">${d}</div>`).join('')}
+          </div>
+          <div class="grid grid-cols-7">${cellsHtml}</div>
+        </div>
+        <p class="text-[10px] text-pastel-grayMuted px-1">💡 날짜 칸을 누르면 그날의 반복+비반복 전체 일정이 아래에 보여요. 칩을 누르면 바로 상세/수정할 수 있어요. 공휴일은 2025~2027년 기준이에요.</p>
+        <div class="bg-white rounded-3xl border border-pastel-grayBorder shadow-sm p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h3 class="text-sm font-bold text-pastel-grayDark">📅 ${escapeHtml(selTitle)} 일정 전체 (${selEvents.length}개)</h3>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openMonthDayAddModal('${selectedMonthDayYmd}')" class="px-2.5 py-1 rounded-lg bg-pastel-pinkSoft hover:bg-pastel-pink text-pastel-pinkText text-[11px] font-bold">＋ 일정 추가</button>
+              <button type="button" onclick="openWeekFromMonth('${selectedMonthDayYmd}')" class="px-2.5 py-1 rounded-lg bg-pastel-grayBg hover:bg-pastel-pinkSoft text-pastel-grayDark text-[11px] font-semibold">이 주간 시간표로 →</button>
+            </div>
+          </div>
+          <div class="space-y-1.5">${detailHtml}</div>
+        </div>
+      `;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderYearView() {
+      const sec = document.getElementById('yearViewSection');
+      if (!sec) return;
+      const y = calendarYearCursor;
+      const now = new Date();
+      let cards = '';
+      let totalEvents = 0;
+      for (let m = 0; m < 12; m++) {
+        const entries = getNonRecurringEventsInMonth(y, m);
+        const eventCount = entries.filter(e => e.type === 'event').length;
+        totalEvents += eventCount;
+        const holidayKeys = Object.keys(KR_HOLIDAYS).filter(ymd => ymd.startsWith(`${y}-${pad2(m + 1)}-`)).sort();
+        const eventItems = entries.map(e => {
+          const d = parseYMD(e.sortYmd);
+          const dateLabel = `${d.getMonth() + 1}/${d.getDate()}(${DAYS[(d.getDay() + 6) % 7]})`;
+          const ev = e.ev;
+          const st = getEventVisualStyle(ev);
+          const isTent = Boolean(ev.isTentative);
+          const isMulti = isMultiDayEvent(ev);
+          const badges = [];
+          if (isTent) badges.push('⏳ 예정');
+          if (isMulti) badges.push(`🌙 ${getMultiDayBadgeText(ev)}`);
+          if (e.type === 'exam') badges.push('🔥 시험');
+          const title = e.type === 'exam' ? `${ev.title} 시험` : ev.title;
+          return {
+            sortYmd: e.sortYmd,
+            html: `<button type="button" data-action="open-event" data-event-id="${escapeHtml(ev.id)}" class="w-full text-left flex items-start gap-2 p-2 rounded-xl border ${isTent ? 'tentative-block' : ''} hover:shadow-sm transition-all" style="background-color:${st.bg}; border-color:${st.border}; color:${st.text};">
+              <span class="text-[10px] font-extrabold whitespace-nowrap pt-[1px]">${dateLabel}</span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-[11px] font-bold truncate">${escapeHtml(title)}</span>
+                <span class="mt-0.5 flex items-center gap-1 flex-wrap text-[9px] font-semibold opacity-90">
+                  ${badges.map(b => `<span class="px-1 py-[1px] rounded bg-white/70 border border-dashed">${escapeHtml(b)}</span>`).join('')}
+                  ${isMulti ? `<span class="truncate">📅 ${escapeHtml(getMultiDayRangeLabel(ev))}</span>` : ''}
+                  ${ev.location ? `<span class="truncate">📍 ${escapeHtml(ev.location)}</span>` : ''}
+                </span>
+              </span>
+            </button>`
+          };
+        });
+        const holidayItems = holidayKeys.map(ymd => {
+          const d = parseYMD(ymd);
+          return {
+            sortYmd: ymd,
+            html: `<div class="flex items-center gap-2 px-2 py-1 text-[10px] font-bold text-[#A85B5B]"><span class="whitespace-nowrap">${d.getMonth() + 1}/${d.getDate()}(${DAYS[(d.getDay() + 6) % 7]})</span><span class="truncate">공휴일 · ${escapeHtml(KR_HOLIDAYS[ymd])}</span></div>`
+          };
+        });
+        const allItems = [...eventItems, ...holidayItems].sort((a, b) => a.sortYmd.localeCompare(b.sortYmd));
+        const isCurMonth = y === now.getFullYear() && m === now.getMonth();
+        cards += `
+          <div class="bg-white rounded-2xl border ${isCurMonth ? 'border-pastel-pinkDeep ring-1 ring-pastel-pink' : 'border-pastel-grayBorder'} shadow-sm overflow-hidden flex flex-col">
+            <div class="px-3 py-2.5 border-b border-pastel-grayBorder bg-pastel-pinkSoft/40 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-sm font-extrabold text-pastel-grayDark">${m + 1}월${isCurMonth ? ' <span class="text-[9px] font-bold text-pastel-pinkText">이번 달</span>' : ''}</div>
+                <div class="text-[10px] text-pastel-grayMuted">일정 ${entries.length}개 · 공휴일 ${holidayKeys.length}일</div>
+              </div>
+              <button type="button" onclick="openMonthFromYear(${y}, ${m})" class="px-2.5 py-1 rounded-lg bg-white hover:bg-pastel-pinkSoft border border-pastel-pink text-[10px] font-bold text-pastel-pinkText whitespace-nowrap shrink-0">월간 보기 →</button>
+            </div>
+            <div class="p-2.5 space-y-1.5 flex-1">
+              ${allItems.length ? allItems.map(it => it.html).join('') : `<div class="text-[10px] text-pastel-grayMuted text-center py-4">등록된 일정이 없어요</div>`}
+            </div>
+          </div>`;
+      }
+      sec.innerHTML = `
+        <div class="bg-white rounded-3xl border border-pastel-grayBorder shadow-sm p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" onclick="shiftYear(-1)" aria-label="이전 해" class="p-1.5 rounded-xl bg-pastel-grayBg hover:bg-pastel-pinkSoft text-pastel-grayDark"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+            <div class="text-center px-1">
+              <div class="text-sm font-bold text-pastel-grayDark">${y}년 연간 일정표</div>
+              <div class="text-[10px] text-pastel-grayMuted">월별 특정 일정 · 연속 일정 · 주요 공휴일 · 연간 일정 ${totalEvents}개</div>
+            </div>
+            <button type="button" onclick="shiftYear(1)" aria-label="다음 해" class="p-1.5 rounded-xl bg-pastel-grayBg hover:bg-pastel-pinkSoft text-pastel-grayDark"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+            <button type="button" onclick="goToThisYear()" class="ml-1 px-2.5 py-1 rounded-lg bg-pastel-pinkSoft hover:bg-pastel-pink text-pastel-pinkText text-[11px] font-bold">올해</button>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" onclick="openYearEventAddModal()" class="px-3 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white text-[11px] font-bold shadow-sm">＋ 연간/특정 일정 추가</button>
+            <button type="button" onclick="openMultiDayAddModal()" class="px-3 py-1.5 rounded-xl bg-pastel-pinkSoft hover:bg-pastel-pink border border-pastel-pink text-pastel-pinkText text-[11px] font-bold">🌙 1박 2일 연속 일정 추가</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">${cards}</div>
+        <p class="text-[10px] text-pastel-grayMuted px-1">💡 매주 반복되는 고정일정(과외·알바 등)은 연간 일정표에서 제외했어요. 월 카드의 [월간 보기 →]를 누르면 그 달의 월간 시간표로 이동해 반복 일정까지 볼 수 있어요.</p>
+      `;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==================== EVENT PASTEL COLOR PICKER ====================
+    function renderEventColorPalette() {
+      const wrap = document.getElementById('evColorPalette');
+      if (!wrap) return;
+      const baseBtn = `<button type="button" onclick="selectEventColor('')" class="px-1.5 py-1.5 rounded-xl border text-[10px] font-bold ${editingColorKey === '' ? 'border-pastel-pinkDeep ring-2 ring-pastel-pink' : 'border-pastel-grayBorder'} bg-white text-pastel-grayDark">기본</button>`;
+      const swatches = Object.keys(EVENT_PASTEL_COLORS).map(key => {
+        const c = EVENT_PASTEL_COLORS[key];
+        const active = editingColorKey === key;
+        return `<button type="button" onclick="selectEventColor('${key}')" title="${escapeHtml(c.name)}" class="px-1 py-1 rounded-xl border text-[9px] font-bold truncate ${active ? 'ring-2 ring-pastel-pinkDeep' : ''}" style="background-color:${c.bg}; border-color:${active ? c.border : '#E5E1DB'}; color:${c.text};">${escapeHtml(c.name.split(' ')[1] || c.name)}</button>`;
+      }).join('');
+      wrap.innerHTML = baseBtn + swatches;
+    }
+
+    function selectEventColor(key) {
+      editingColorKey = (key && EVENT_PASTEL_COLORS[key]) ? key : '';
+      renderEventColorPalette();
+    }
+
     function loadUiPrefs() {
       try {
         const raw = localStorage.getItem('pastel_timetable_ui_v1');
         const p = raw ? JSON.parse(raw) : {};
-        return { layout: p.layout || null, hourRange: p.hourRange === 'full' ? 'full' : 'auto' };
+        return {
+          layout: p.layout || null,
+          hourRange: p.hourRange === 'full' ? 'full' : 'auto',
+          calendarView: ['week', 'month', 'year'].includes(p.calendarView) ? p.calendarView : 'week',
+          theme: APP_THEMES.includes(p.theme) ? p.theme : 'cream-mocha',
+          monthShowRecurring: Boolean(p.monthShowRecurring)
+        };
       } catch (e) {
-        return { layout: null, hourRange: 'auto' };
+        return { layout: null, hourRange: 'auto', calendarView: 'week', theme: 'cream-mocha', monthShowRecurring: false };
       }
     }
 
     function saveUiPrefs() {
       try { localStorage.setItem(UI_PREFS_KEY, JSON.stringify(uiPrefs)); } catch (e) {}
+    }
+
+    // ==================== THEME (기기별 저장: 크림·모카 / 세이지 / 페일 블루 / 더스티 로즈) ====================
+    function applyAppTheme(theme) {
+      const t = APP_THEMES.includes(theme) ? theme : 'cream-mocha';
+      currentTheme = t;
+      document.documentElement.setAttribute('data-theme', t);
+      const sel = document.getElementById('themeSelect');
+      if (sel) sel.value = t;
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        const colors = { 'cream-mocha': '#6B5B4D', 'sage': '#5C6F62', 'pale-blue': '#5B7283', 'dusty-rose': '#C28293' };
+        meta.setAttribute('content', colors[t] || '#6B5B4D');
+      }
+    }
+
+    function setAppTheme(theme) {
+      const t = APP_THEMES.includes(theme) ? theme : 'cream-mocha';
+      uiPrefs.theme = t;
+      saveUiPrefs();
+      applyAppTheme(t);
+      showToast(`테마를 변경했습니다: ${{ 'cream-mocha': '🤍 크림·모카', 'sage': '🌿 세이지', 'pale-blue': '🩵 페일 블루', 'dusty-rose': '🌸 더스티 로즈' }[t]}`);
     }
 
     // 실제 일정이 있는 시간대만 보여 주어 세로 화면에서 블록을 크게 표시 (최소 8시간 폭)
@@ -3330,11 +4213,23 @@ create policy "room_update_policy"
     }
 
     // ==================== 1-LINE CHECKLIST & THIS-WEEK SNOOZE ====================
+    // 같은 원본 일정(연속 일정의 여러 날 세그먼트 등)은 한 번만 남기고 대표 세그먼트를 반환
+    function dedupeEventsById(events) {
+      const seen = new Set();
+      const out = [];
+      events.forEach(ev => {
+        if (seen.has(ev.id)) return;
+        seen.add(ev.id);
+        out.push(ev);
+      });
+      return out;
+    }
+
     function renderChecklist() {
       const container = document.getElementById('checklistContainer');
       const weekKey = getCurrentWeekKey();
       const weekChecks = state.checksByWeek[weekKey] || {};
-      const activeEvents = getActiveEventsForWeek(getActivePlan(), currentWeekMonday)
+      const activeEvents = dedupeEventsById(getActiveEventsForWeek(getActivePlan(), currentWeekMonday))
         .sort((a, b) => a.day - b.day || a.start - b.start);
 
       const doneCount = activeEvents.filter(ev => Boolean(weekChecks[ev.id]?.finishedAt)).length;
@@ -3349,9 +4244,17 @@ create policy "room_update_policy"
       });
 
       const todayYmd = toYMD(new Date());
+      const todayD = parseYMD(todayYmd);
+      const isTodayEvent = (ev) => {
+        if (isMultiDayEvent(ev)) {
+          const s = parseYMD(ev.multiStartDate), e = parseYMD(ev.multiEndDate);
+          return Boolean(todayD && s && e && todayD >= s && todayD <= e);
+        }
+        return toYMD(addDays(currentWeekMonday, ev.day)) === todayYmd;
+      };
       let filtered = activeEvents;
       if (checklistFilter === 'today') {
-        filtered = activeEvents.filter(ev => toYMD(addDays(currentWeekMonday, ev.day)) === todayYmd);
+        filtered = activeEvents.filter(isTodayEvent);
       } else if (checklistFilter === 'todo') {
         filtered = activeEvents.filter(ev => !weekChecks[ev.id]?.finishedAt);
       }
@@ -3364,15 +4267,22 @@ create policy "room_update_policy"
       container.innerHTML = filtered.map(ev => {
         const chk = weekChecks[ev.id] || {};
         const isDone = Boolean(chk.finishedAt);
+        const isMulti = isMultiDayEvent(ev);
         const startHint = chk.startedAt && !isDone ? `<span class="text-[9px] text-pastel-pinkText font-semibold ml-1">▶${escapeHtml(chk.startedAt)}</span>` : '';
+        const isTentative = Boolean(ev.isTentative);
+        const timeHtml = isMulti
+          ? `<span class="text-[10px] font-bold text-pastel-pinkText mr-1">🌙 ${escapeHtml(getMultiDayRangeLabel(ev))}</span>`
+          : `<span class="text-[10px] font-bold text-pastel-pinkText mr-1">${DAYS[ev.day]} ${formatHour(ev.start)}</span>`;
+        const locHtml = ev.location ? `<span class="text-[10px] text-pastel-grayMuted font-semibold ml-1">📍 ${escapeHtml(ev.location)}</span>` : '';
         return `
-          <div class="flex items-center gap-2 px-2.5 py-2.5 sm:py-2 rounded-xl border ${isDone ? 'bg-pastel-grayBg/60 border-pastel-grayBorder opacity-70' : 'bg-white border-pastel-grayBorder hover:border-pastel-pink'} text-xs transition-colors">
+          <div class="flex items-center gap-2 px-2.5 py-2.5 sm:py-2 rounded-xl border ${isMulti ? 'multi-day-block ' : ''}${isTentative ? 'tentative-block ' : ''}${isDone ? 'bg-pastel-grayBg/60 border-pastel-grayBorder opacity-70' : 'bg-white border-pastel-grayBorder hover:border-pastel-pink'} text-xs transition-colors">
             <button type="button" data-action="toggle-check" data-event-id="${escapeHtml(ev.id)}" aria-label="${escapeHtml(ev.title)} 완료 체크" class="w-6 h-6 sm:w-4 sm:h-4 rounded-md border flex items-center justify-center shrink-0 ${isDone ? 'bg-pastel-pinkDeep border-pastel-pinkDeep text-white' : 'border-pastel-pinkMid bg-pastel-pinkSoft/40'}">
               ${isDone ? '✓' : ''}
             </button>
             <div data-action="open-event" data-event-id="${escapeHtml(ev.id)}" class="flex-1 min-w-0 cursor-pointer truncate">
-              <span class="text-[10px] font-bold text-pastel-pinkText mr-1">${DAYS[ev.day]} ${formatHour(ev.start)}</span>
+              ${isTentative ? '<span class="inline-block px-1 py-[1px] mr-1 rounded bg-pastel-grayBg border border-dashed border-pastel-grayMuted text-[9px] font-extrabold text-pastel-grayMuted">예정</span>' : ''}${timeHtml}
               <span class="font-semibold text-pastel-grayDark ${isDone ? 'line-through' : ''}">${escapeHtml(ev.title)}</span>
+              ${locHtml}
               ${startHint}
             </div>
             ${!isDone ? `<button type="button" data-action="snooze-event" data-event-id="${escapeHtml(ev.id)}" class="px-1.5 py-0.5 rounded-md bg-pastel-grayBg hover:bg-pastel-pinkSoft text-[10px] font-semibold text-pastel-grayDark shrink-0" title="이번 주 남은 빈자리로 임시 이동">미루기</button>` : `<span class="text-[9px] text-pastel-grayMuted shrink-0">${escapeHtml(chk.finishedAt)}</span>`}
@@ -3428,6 +4338,10 @@ create policy "room_update_policy"
       const plan = getActivePlan();
       const ev = plan.events.find(item => item.id === evId);
       if (!ev) return;
+      if (isMultiDayEvent(ev)) {
+        showToast('🌙 연속 일정은 이번 주 미루기를 지원하지 않아요. 일정을 수정해 날짜를 바꿔 주세요.');
+        return;
+      }
       const curSlot = getEffectiveEventSlot(ev, currentWeekMonday);
       const dur = curSlot.end - curSlot.start;
       const bufB = Number(ev.bufferBefore) || 0;
@@ -3465,12 +4379,13 @@ create policy "room_update_policy"
     function renderWeeklyReview() {
       const weekKey = getCurrentWeekKey();
       const weekChecks = state.checksByWeek[weekKey] || {};
-      const activeEvents = getActiveEventsForWeek(getActivePlan(), currentWeekMonday);
+      const segmentEvents = getActiveEventsForWeek(getActivePlan(), currentWeekMonday);
+      const activeEvents = dedupeEventsById(segmentEvents);
 
       const totalCount = activeEvents.length;
       const doneCount = activeEvents.filter(ev => Boolean(weekChecks[ev.id]?.finishedAt)).length;
       const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
-      const totalHours = +activeEvents.reduce((acc, ev) => acc + (ev.end - ev.start), 0).toFixed(1);
+      const totalHours = +segmentEvents.reduce((acc, ev) => acc + (ev.end - ev.start), 0).toFixed(1);
 
       document.getElementById('reviewWeekBadge').textContent = `${getISOWeekLabel(currentWeekMonday)} 달성률`;
       document.getElementById('reviewCompletionPct').textContent = `${pct}%`;
@@ -3482,9 +4397,9 @@ create policy "room_update_policy"
       const catGoalList = document.getElementById('categoryGoalList');
       const categories = Object.keys(CATEGORY_STYLES);
       catGoalList.innerHTML = categories.map(cat => {
-        const catEvents = activeEvents.filter(ev => ev.category === cat);
-        const plannedH = +catEvents.reduce((a, ev) => a + (ev.end - ev.start), 0).toFixed(1);
-        const doneH = +catEvents.filter(ev => Boolean(weekChecks[ev.id]?.finishedAt)).reduce((a, ev) => a + (ev.end - ev.start), 0).toFixed(1);
+        const catSegs = segmentEvents.filter(ev => ev.category === cat);
+        const plannedH = +catSegs.reduce((a, ev) => a + (ev.end - ev.start), 0).toFixed(1);
+        const doneH = +catSegs.filter(ev => Boolean(weekChecks[ev.id]?.finishedAt)).reduce((a, ev) => a + (ev.end - ev.start), 0).toFixed(1);
         const goalH = Number(state.categoryGoals[cat]) || 0;
         const barPct = goalH > 0 ? Math.min(100, Math.round((doneH / goalH) * 100)) : 0;
         const st = CATEGORY_STYLES[cat];
@@ -3585,7 +4500,7 @@ create policy "room_update_policy"
               <div class="text-[11px] text-pastel-grayMuted mt-0.5">${DAYS[Number(c.day)]} ${formatHour(Number(c.start))}~${formatHour(Number(c.end))} ${c.location ? `· ${escapeHtml(c.location)}` : ''}</div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" data-action="apply-cand" data-cand-id="${escapeHtml(c.id)}" ${alreadyAdded || conflict ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl text-[11px] font-bold ${alreadyAdded || conflict ? 'bg-gray-200 text-gray-400 cursor-not-allowed' : 'bg-pastel-pinkDeep hover:bg-pink-500 text-white'}">시간표 반영</button>
+              <button type="button" data-action="apply-cand" data-cand-id="${escapeHtml(c.id)}" ${alreadyAdded || conflict ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl text-[11px] font-bold ${alreadyAdded || conflict ? 'bg-gray-200 text-gray-400 cursor-not-allowed' : 'bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white'}">시간표 반영</button>
               <button type="button" data-action="del-cand" data-cand-id="${escapeHtml(c.id)}" class="px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder hover:text-red-500 text-[11px]">삭제</button>
             </div>
           </div>`;
@@ -3640,6 +4555,7 @@ create policy "room_update_policy"
         day: Number(c.day), start: Number(c.start), end: Number(c.end),
         bufferBefore: 0, bufferAfter: 0, recurrence: 'weekly',
         recStart: toYMD(addDays(currentWeekMonday, Number(c.day))), recEnd: '',
+        isMultiDay: false, multiStartDate: '', multiEndDate: '',
         isSchool: true, courseType: c.courseType, credits: Number(c.credits) || 3,
         location: c.location || '', memo: '수강 시뮬레이터에서 반영됨', studentName: '',
         absences: 0, lates: 0, maxAbsences: 4, cancelNote: '',
@@ -3698,7 +4614,7 @@ create policy "room_update_policy"
     function courseTypeBadgeClass(type) {
       const t = String(type || '');
       if (t.includes('전공필수')) return 'bg-pastel-pinkSoft text-pastel-pinkText border-pastel-pink';
-      if (t.includes('전공')) return 'bg-pink-50 text-pink-700 border-pink-200';
+      if (t.includes('전공')) return 'bg-pastel-pinkSoft text-pastel-pinkText border-pastel-pink';
       if (t.includes('교양필수')) return 'bg-amber-50 text-amber-700 border-amber-200';
       if (t.includes('교양')) return 'bg-emerald-50 text-emerald-700 border-emerald-200';
       if (t.includes('학문')) return 'bg-sky-50 text-sky-700 border-sky-200';
@@ -3868,7 +4784,7 @@ create policy "room_update_policy"
             <select data-field="grade" aria-label="성적" class="col-span-1 sm:col-span-2 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder">${gradeOptionsHtml(c.grade)}</select>
             <input data-field="note" type="text" value="${escapeHtml(c.note || '')}" placeholder="메모" aria-label="메모" class="col-span-2 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
             <div class="col-span-2 sm:col-span-2 sm:col-start-11 flex items-center gap-1.5">
-              <button type="submit" class="flex-1 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pink-500 text-white font-bold">저장</button>
+              <button type="submit" class="flex-1 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white font-bold">저장</button>
               <button type="button" onclick="cancelCompletedCourseEdit()" class="px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder font-semibold text-pastel-grayDark">취소</button>
             </div>
           </form>`;
@@ -4052,7 +4968,7 @@ create policy "room_update_policy"
             <input data-field="recommendedTerm" type="text" list="recommendedTermOptions" value="${escapeHtml(r.recommendedTerm || '')}" placeholder="권장 시기 (예: 2-1)" aria-label="권장 수강 시기" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
             <input data-field="note" type="text" value="${escapeHtml(r.note || '')}" placeholder="메모" aria-label="메모" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
             <div class="col-span-2 sm:col-span-2 flex items-center gap-1.5">
-              <button type="submit" class="flex-1 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pink-500 text-white font-bold">저장</button>
+              <button type="submit" class="flex-1 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white font-bold">저장</button>
               <button type="button" onclick="cancelRequiredCourseEdit()" class="px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder font-semibold text-pastel-grayDark">취소</button>
             </div>
           </form>`;
@@ -4226,27 +5142,40 @@ create policy "room_update_policy"
       document.getElementById('eventModalTitle').textContent = isEdit ? '일정 수정' : '일정 추가';
       document.getElementById('btnDeleteEv').classList.toggle('hidden', !isEdit);
 
+      const mdCheck = document.getElementById('evIsMultiDay');
+      const multiPreset = !isEdit && preset && preset.multiDayPreset ? preset.multiDayPreset : null;
+      const multiOn = isEdit ? isMultiDayEvent(preset) : Boolean(multiPreset);
+      mdCheck.checked = multiOn;
+      editingColorKey = (isEdit && preset.pastelColor && EVENT_PASTEL_COLORS[preset.pastelColor]) ? preset.pastelColor : '';
+      document.getElementById('evIsTentative').checked = isEdit ? Boolean(preset.isTentative) : false;
+
       if (isEdit) {
         document.getElementById('evId').value = preset.id;
         document.getElementById('evTitle').value = preset.title;
         document.getElementById('evCategory').value = preset.category;
         setEditingFixed(preset.isFixed);
-        document.getElementById('evDay').value = String(preset.day);
-        document.getElementById('evStart').value = String(preset.start);
-        document.getElementById('evEnd').value = String(preset.end);
+        const presetDay = multiOn ? (parseYMD(preset.multiStartDate).getDay() + 6) % 7 : Number(preset.day);
+        document.getElementById('evDay').value = String(presetDay);
         document.getElementById('evBufBefore').value = String(preset.bufferBefore || 0);
         document.getElementById('evBufAfter').value = String(preset.bufferAfter || 0);
-        document.getElementById('evRecurrence').value = preset.recurrence || 'weekly';
-        document.getElementById('evRecStart').value = preset.recStart || toYMD(addDays(currentWeekMonday, preset.day));
+        document.getElementById('evRecurrence').value = multiOn ? 'once' : (preset.recurrence || 'weekly');
+        document.getElementById('evRecStart').value = preset.recStart || toYMD(addDays(currentWeekMonday, presetDay));
         document.getElementById('evRecEnd').value = preset.recEnd || '';
+        document.getElementById('evMultiStart').value = multiOn ? preset.multiStartDate : '';
+        document.getElementById('evMultiEnd').value = multiOn ? preset.multiEndDate : '';
         document.getElementById('evIsSchool').checked = Boolean(preset.isSchool);
         document.getElementById('evCourseType').value = preset.courseType || '전공선택';
         document.getElementById('evCredits').value = preset.credits || 3;
         document.getElementById('evLocation').value = preset.location || '';
         document.getElementById('evStudentName').value = preset.studentName || '';
         document.getElementById('evMemo').value = preset.memo || '';
+        populateTimeSelects(multiOn);
+        document.getElementById('evStart').value = String(multiOn ? clampHourValue(preset.start, 0, 23.5) : preset.start);
+        document.getElementById('evEnd').value = String(multiOn ? clampHourValue(preset.end, 0.5, 24) : preset.end);
       } else {
-        const d = preset && preset.day !== undefined ? Number(preset.day) : 0;
+        const recStartPreset = (preset && isValidDateStr(preset.recStart)) ? preset.recStart : '';
+        const recStartD = parseYMD(recStartPreset);
+        const d = recStartD ? (recStartD.getDay() + 6) % 7 : (preset && preset.day !== undefined ? Number(preset.day) : 0);
         const s = preset && preset.start !== undefined ? Number(preset.start) : 10;
         const e = Math.min(END_HOUR, s + 1.5);
         document.getElementById('evId').value = '';
@@ -4254,25 +5183,81 @@ create policy "room_update_policy"
         document.getElementById('evCategory').value = '학교 수업';
         setEditingFixed(true);
         document.getElementById('evDay').value = String(d);
-        document.getElementById('evStart').value = String(s);
-        document.getElementById('evEnd').value = String(e);
         document.getElementById('evBufBefore').value = '0';
         document.getElementById('evBufAfter').value = '0';
-        document.getElementById('evRecurrence').value = 'weekly';
-        document.getElementById('evRecStart').value = toYMD(addDays(currentWeekMonday, d));
+        document.getElementById('evRecurrence').value = (preset && ['weekly', 'biweekly', 'once'].includes(preset.recurrence)) ? preset.recurrence : 'weekly';
+        document.getElementById('evRecStart').value = recStartPreset || toYMD(addDays(currentWeekMonday, d));
         document.getElementById('evRecEnd').value = '';
+        document.getElementById('evMultiStart').value = multiPreset ? multiPreset.start : '';
+        document.getElementById('evMultiEnd').value = multiPreset ? multiPreset.end : '';
         document.getElementById('evIsSchool').checked = true;
         document.getElementById('evCourseType').value = '전공선택';
         document.getElementById('evCredits').value = 3;
         document.getElementById('evLocation').value = '';
         document.getElementById('evStudentName').value = '';
         document.getElementById('evMemo').value = '';
+        populateTimeSelects(multiOn);
+        document.getElementById('evStart').value = String(multiPreset ? multiPreset.startH : s);
+        document.getElementById('evEnd').value = String(multiPreset ? multiPreset.endH : e);
       }
 
+      renderEventColorPalette();
+      toggleMultiDayFields();
       onRecurrenceChange();
       toggleSchoolFields();
       document.getElementById('tutorFieldWrap').classList.toggle('hidden', !['과외', '과외·알바·약속'].includes(document.getElementById('evCategory').value));
       openModalById('eventModal');
+    }
+
+    // 연속 일정(1박 2일 등) 체크박스 상태에 따라 날짜·시각 입력 UI 전환
+    function toggleMultiDayFields() {
+      const on = document.getElementById('evIsMultiDay').checked;
+      const dayWrap = document.getElementById('evDayWrap');
+      const row = document.getElementById('dayTimeRow');
+      const recurrenceBlock = document.getElementById('recurrenceBlock');
+      if (dayWrap) dayWrap.classList.toggle('hidden', on);
+      if (row) {
+        row.classList.toggle('grid-cols-3', !on);
+        row.classList.toggle('grid-cols-2', on);
+      }
+      if (recurrenceBlock) recurrenceBlock.classList.toggle('hidden', on);
+      const mdWrap = document.getElementById('multiDayFieldsWrap');
+      if (mdWrap) mdWrap.classList.toggle('hidden', !on);
+      const startLabel = document.getElementById('evStartLabel');
+      const endLabel = document.getElementById('evEndLabel');
+      if (startLabel) startLabel.textContent = on ? '시작일 시작 시각' : '시작 시각';
+      if (endLabel) endLabel.textContent = on ? '종료일 종료 시각' : '종료 시각';
+      populateTimeSelects(on);
+      if (on) {
+        const sEl = document.getElementById('evMultiStart');
+        const eEl = document.getElementById('evMultiEnd');
+        if (!sEl.value) {
+          sEl.value = document.getElementById('evRecStart').value || toYMD(addDays(currentWeekMonday, Number(document.getElementById('evDay').value) || 0));
+        }
+        if (!eEl.value || eEl.value < sEl.value) {
+          const sd = parseYMD(sEl.value) || new Date();
+          eEl.value = toYMD(addDays(sd, 1));
+        }
+        onMultiDayDateChange();
+      }
+    }
+
+    function onMultiDayDateChange() {
+      const sEl = document.getElementById('evMultiStart');
+      const eEl = document.getElementById('evMultiEnd');
+      if (!sEl || !eEl) return;
+      if (sEl.value && eEl.value && eEl.value < sEl.value) eEl.value = sEl.value;
+      const hint = document.getElementById('multiDayHint');
+      if (!hint) return;
+      const sd = parseYMD(sEl.value), ed = parseYMD(eEl.value || sEl.value);
+      if (!sd || !ed) { hint.textContent = '시작 날짜와 종료 날짜를 선택해 주세요.'; return; }
+      const days = Math.round((ed - sd) / 86400000) + 1;
+      const nights = days - 1;
+      if (nights >= 1) {
+        hint.textContent = `🌙 ${nights}박 ${days}일 연속 일정 · 시작일 시작 시각부터 종료일 종료 시각까지 이어지고, 중간 날은 종일로 표시돼요.`;
+      } else {
+        hint.textContent = '🌙 같은 날 안에서 이어지는 일정이에요. 1박 이상은 종료 날짜를 다음 날로 선택하세요.';
+      }
     }
 
     function setEditingFixed(flag) {
@@ -4320,21 +5305,36 @@ create policy "room_update_policy"
     function buildEventPayloadFromForm() {
       const existingId = document.getElementById('evId').value;
       const existing = existingId ? getActivePlan().events.find(e => e.id === existingId) : null;
-      const recurrence = document.getElementById('evRecurrence').value;
+      const isMultiDay = document.getElementById('evIsMultiDay').checked;
+      let recurrence = document.getElementById('evRecurrence').value;
       let day = Number(document.getElementById('evDay').value);
       let recStart = document.getElementById('evRecStart').value;
-
-      if (!recStart) {
-        recStart = toYMD(addDays(currentWeekMonday, day));
-      }
-      if (recurrence === 'once' && recStart) {
-        const dObj = parseYMD(recStart);
-        if (dObj) day = (dObj.getDay() + 6) % 7;
-      }
+      let multiStartDate = '';
+      let multiEndDate = '';
 
       const start = Number(document.getElementById('evStart').value);
       const end = Number(document.getElementById('evEnd').value);
       const isSchool = document.getElementById('evIsSchool').checked;
+
+      if (isMultiDay) {
+        multiStartDate = document.getElementById('evMultiStart').value || '';
+        multiEndDate = document.getElementById('evMultiEnd').value || multiStartDate;
+        if (multiStartDate && multiEndDate && multiEndDate < multiStartDate) {
+          const tmp = multiStartDate; multiStartDate = multiEndDate; multiEndDate = tmp;
+        }
+        const sd = parseYMD(multiStartDate);
+        if (sd) day = (sd.getDay() + 6) % 7;
+        recurrence = 'once';
+        recStart = multiStartDate;
+      } else {
+        if (!recStart) {
+          recStart = toYMD(addDays(currentWeekMonday, day));
+        }
+        if (recurrence === 'once' && recStart) {
+          const dObj = parseYMD(recStart);
+          if (dObj) day = (dObj.getDay() + 6) % 7;
+        }
+      }
 
       return {
         id: existingId || uid('ev'),
@@ -4346,7 +5346,12 @@ create policy "room_update_policy"
         bufferAfter: Number(document.getElementById('evBufAfter').value) || 0,
         recurrence,
         recStart,
-        recEnd: recurrence === 'once' ? '' : document.getElementById('evRecEnd').value,
+        recEnd: (isMultiDay || recurrence === 'once') ? '' : document.getElementById('evRecEnd').value,
+        isMultiDay,
+        multiStartDate: isMultiDay ? multiStartDate : '',
+        multiEndDate: isMultiDay ? multiEndDate : '',
+        isTentative: document.getElementById('evIsTentative').checked,
+        pastelColor: editingColorKey || '',
         isSchool,
         courseType: isSchool ? document.getElementById('evCourseType').value : '교양',
         credits: isSchool ? (Number(document.getElementById('evCredits').value) || 0) : 0,
@@ -4368,15 +5373,24 @@ create policy "room_update_policy"
       e.preventDefault();
       const payload = buildEventPayloadFromForm();
       if (!payload.title) return showToast('일정 제목을 입력해 주세요.');
-      if (payload.start >= payload.end) return showToast('종료 시각은 시작 시각보다 늦어야 합니다.');
+      if (payload.isMultiDay) {
+        if (!isValidDateStr(payload.multiStartDate) || !isValidDateStr(payload.multiEndDate)) return showToast('연속 일정의 시작 날짜와 종료 날짜를 선택해 주세요.');
+        if (payload.multiEndDate < payload.multiStartDate) return showToast('종료 날짜는 시작 날짜보다 빠를 수 없어요.');
+        if (payload.multiStartDate === payload.multiEndDate && payload.start >= payload.end) return showToast('종료 시각은 시작 시각보다 늦어야 합니다.');
+        const totalDays = getMultiDayTotalDays(payload);
+        if (totalDays > 366) return showToast('연속 일정은 1년(366일) 이내로만 등록할 수 있어요.');
+      } else {
+        if (payload.start >= payload.end) return showToast('종료 시각은 시작 시각보다 늦어야 합니다.');
+      }
 
       const excludeId = document.getElementById('evId').value || null;
       const conflict = findConflictingAcrossWeeks(payload, excludeId);
       if (conflict) {
         pendingEventSavePayload = payload;
+        const conflictDate = conflict.date ? ` (${conflict.date.slice(5).replace('-', '/')})` : '';
         openUtilityModal(
           '⚠️ 시간이 겹치는 일정이 있어요!',
-          `<p class="leading-relaxed"><strong>${escapeHtml(conflict.weekLabel)} ${DAYS[conflict.day]}요일</strong>에 등록된 <strong>'${escapeHtml(conflict.event.title)}'</strong> 일정(이동 버퍼 포함)과 시간이 겹칩니다. 그대로 등록할까요?</p>`,
+          `<p class="leading-relaxed"><strong>${escapeHtml(conflict.weekLabel)} ${DAYS[conflict.day]}요일${escapeHtml(conflictDate)}</strong>에 등록된 <strong>'${escapeHtml(conflict.event.title)}'</strong> 일정(이동 버퍼 포함)과 시간이 겹칩니다. 그대로 등록할까요?</p>`,
           `<button type="button" onclick="closeModalById('utilityModal')" class="px-4 py-2 rounded-xl bg-pastel-grayBg text-xs font-semibold">시간 수정하기</button>
            <button type="button" onclick="confirmForceSaveEvent()" class="px-4 py-2 rounded-xl bg-pastel-pinkDeep text-white text-xs font-bold">그대로 등록</button>`
         );
@@ -4443,13 +5457,16 @@ create policy "room_update_policy"
       const ev = getActivePlan().events.find(item => item.id === evId);
       if (!ev) return;
       activeQuickEventId = evId;
+      const isMulti = isMultiDayEvent(ev);
       const slot = getEffectiveEventSlot(ev, currentWeekMonday);
       const wk = getCurrentWeekKey();
       const chk = state.checksByWeek[wk]?.[evId] || {};
 
-      document.getElementById('qsCatBadge').textContent = `${ev.category} · ${ev.isFixed ? '🔒 고정' : '🔄 유동'}`;
+      document.getElementById('qsCatBadge').textContent = `${ev.category} · ${ev.isTentative ? '⏳ 예정(취소 가능)' : isMulti ? '🌙 연속 일정' : (ev.isFixed ? '🔒 고정' : '🔄 유동')}`;
       document.getElementById('qsTitle').textContent = ev.title;
-      document.getElementById('qsTime').textContent = `${DAYS[slot.day]}요일 ${formatHour(slot.start)} ~ ${formatHour(slot.end)} (${calcRecurrenceSummary(ev)})`;
+      document.getElementById('qsTime').textContent = isMulti
+        ? `${getMultiDayRangeLabel(ev)} · ${calcRecurrenceSummary(ev)}`
+        : `${DAYS[slot.day]}요일 ${formatHour(slot.start)} ~ ${formatHour(slot.end)} (${calcRecurrenceSummary(ev)})`;
 
       const detailLines = [];
       if (ev.isSchool) detailLines.push(`🎓 <strong>${escapeHtml(ev.courseType)}</strong> · ${Number(ev.credits)}학점 · 결석 ${Number(ev.absences)}회 / 지각 ${Number(ev.lates)}회`);
@@ -4698,7 +5715,7 @@ create policy "room_update_policy"
               ${rec.picks.map(p => `${DAYS[p.day]} ${formatHour(p.start)}~${formatHour(p.end)}`).join(' · ')}
             </div>
           </div>
-          <button type="button" onclick="applySmartRecommendation(${idx})" class="px-3 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pink-500 text-white font-bold shrink-0">일괄 배치</button>
+          <button type="button" onclick="applySmartRecommendation(${idx})" class="px-3 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white font-bold shrink-0">일괄 배치</button>
         </div>`).join('');
     }
 
@@ -4711,6 +5728,7 @@ create policy "room_update_policy"
           id: uid('ev'), title: rec.title, category: rec.category, isFixed: false,
           day: p.day, start: p.start, end: p.end, bufferBefore: rec.buf, bufferAfter: rec.buf,
           recurrence: 'weekly', recStart: toYMD(addDays(currentWeekMonday, p.day)), recEnd: '',
+          isMultiDay: false, multiStartDate: '', multiEndDate: '',
           isSchool: false, courseType: '교양', credits: 0, location: '', memo: '스마트 추천으로 배치됨',
           studentName: '', absences: 0, lates: 0, maxAbsences: 4, cancelNote: '',
           examDate: '', examRoom: '', examScope: '', tasks: []
@@ -4759,6 +5777,7 @@ create policy "room_update_policy"
           ? 'flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold bg-pastel-pinkSoft text-pastel-pinkText transition-colors'
           : 'flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-semibold text-pastel-grayMuted hover:text-pastel-grayDark transition-colors';
       });
+      if (tab === 'timetable') renderAll();
       if (tab === 'review') renderWeeklyReview();
       if (tab === 'simulator') renderSimulator();
     }
@@ -5221,7 +6240,7 @@ create policy "room_update_policy"
       const ctx = canvas.getContext('2d');
       const isMono = wallpaperState.theme === 'mono';
 
-      ctx.fillStyle = isMono ? '#F8F9FA' : '#FFF5F8';
+      ctx.fillStyle = isMono ? '#F8F9FA' : '#FAF8F5';
       ctx.fillRect(0, 0, W, H);
 
       const topOffset = Math.max(Math.round(H * 0.06), Math.round(H * (wallpaperState.marginPct / 100)));
@@ -5230,13 +6249,13 @@ create policy "room_update_policy"
       const boxW = W - padX * 2;
       const boxH = H - topOffset - padBottom;
 
-      ctx.fillStyle = isMono ? '#374151' : '#B83B68';
+      ctx.fillStyle = isMono ? '#374151' : '#4A3F35';
       ctx.font = `700 ${Math.round(W * 0.028)}px sans-serif`;
       ctx.textAlign = 'left';
       ctx.fillText(`${state.title} · ${getActivePlan().name}`, padX, topOffset - Math.round(H * 0.015));
 
       ctx.fillStyle = '#FFFFFF';
-      ctx.strokeStyle = isMono ? '#D1D5DB' : '#F8BBD0';
+      ctx.strokeStyle = isMono ? '#D1D5DB' : '#D9CFC3';
       ctx.lineWidth = 3;
       drawRoundRect(ctx, padX, topOffset, boxW, boxH, 28);
       ctx.fill();
@@ -5250,7 +6269,7 @@ create policy "room_update_policy"
       ctx.font = `700 ${Math.round(W * 0.02)}px sans-serif`;
       ctx.textAlign = 'center';
       for (let d = 0; d < 7; d++) {
-        ctx.fillStyle = isMono ? '#4B5563' : '#B83B68';
+        ctx.fillStyle = isMono ? '#4B5563' : '#4A3F35';
         ctx.fillText(DAYS[d], padX + timeColW + d * colW + colW / 2, topOffset + headH * 0.65);
       }
 
@@ -5274,10 +6293,12 @@ create policy "room_update_policy"
       ctx.textAlign = 'left';
       active.forEach(ev => {
         const x = padX + timeColW + ev.day * colW + 4;
-        const y = topOffset + headH + (ev.start - START_HOUR) * hourH + 2;
+        const sH = Math.max(START_HOUR, Math.min(END_HOUR, Number(ev.start)));
+        const eH = Math.max(START_HOUR, Math.min(END_HOUR, Number(ev.end)));
+        const y = topOffset + headH + (sH - START_HOUR) * hourH + 2;
         const w = colW - 8;
-        const h = Math.max(24, (ev.end - ev.start) * hourH - 4);
-        const st = CATEGORY_STYLES[ev.category] || CATEGORY_STYLES['기타'];
+        const h = Math.max(24, (eH - sH) * hourH - 4);
+        const st = getEventVisualStyle(ev);
 
         ctx.fillStyle = isMono ? '#F3F4F6' : st.bg;
         ctx.strokeStyle = isMono ? '#9CA3AF' : st.border;
@@ -5369,6 +6390,27 @@ create policy "room_update_policy"
       ];
 
       plan.events.forEach(ev => {
+        if (isMultiDayEvent(ev)) {
+          const sd = parseYMD(ev.multiStartDate), ed = parseYMD(ev.multiEndDate);
+          const sVal = clampHourValue(ev.start, 0, 23.5);
+          const sh = Math.floor(sVal), sm = Math.round((sVal - sh) * 60);
+          const eVal = clampHourValue(ev.end, 0, 24);
+          let eh = Math.floor(eVal), em = Math.round((eVal - eh) * 60);
+          let endDate = ed;
+          if (eh >= 24) { eh = 0; em = 0; endDate = addDays(ed, 1); }
+          const sComp = `${sd.getFullYear()}${pad2(sd.getMonth() + 1)}${pad2(sd.getDate())}`;
+          const eComp = `${endDate.getFullYear()}${pad2(endDate.getMonth() + 1)}${pad2(endDate.getDate())}`;
+          lines.push('BEGIN:VEVENT');
+          lines.push(`UID:${ev.id}@pastel-timetable`);
+          lines.push(`DTSTAMP:${dtstamp}`);
+          lines.push(`DTSTART;TZID=Asia/Seoul:${sComp}T${pad2(sh)}${pad2(sm)}00`);
+          lines.push(`DTEND;TZID=Asia/Seoul:${eComp}T${pad2(eh)}${pad2(em)}00`);
+          lines.push(`SUMMARY:${escapeIcsText(ev.title)}`);
+          if (ev.location) lines.push(`LOCATION:${escapeIcsText(ev.location)}`);
+          if (ev.memo) lines.push(`DESCRIPTION:${escapeIcsText(ev.memo)}`);
+          lines.push('END:VEVENT');
+          return;
+        }
         const baseDate = parseYMD(ev.recStart) || addDays(currentWeekMonday, ev.day);
         const ymdCompact = `${baseDate.getFullYear()}${pad2(baseDate.getMonth() + 1)}${pad2(baseDate.getDate())}`;
         const sh = Math.floor(ev.start), sm = Math.round((ev.start - sh) * 60);
@@ -5443,6 +6485,30 @@ create policy "room_update_policy"
           if (!dtStart || dtStart.allDay) { skippedAllDay++; return; }
           if (!dtEnd || dtEnd.allDay) { skippedOutRange++; return; }
 
+          // 여러 날에 걸친 ICS 일정(1박 2일 등) → 연속 일정으로 가져오기
+          if (dtStart.date < dtEnd.date) {
+            if (getField('RRULE')) { skippedUnsupportedRec++; return; }
+            const spanDays = Math.round((dtEnd.date - dtStart.date) / 86400000);
+            if (spanDays > 366) { skippedOutRange++; return; }
+            const sHr = clampHourValue(dtStart.hourFloat, 0, 23.5);
+            let eHr = dtEnd.hourFloat;
+            let endDate = dtEnd.date;
+            if (eHr <= 0.001) { endDate = addDays(dtEnd.date, -1); eHr = 24; }
+            else eHr = clampHourValue(eHr, 0.5, 24);
+            plan.events.push({
+              id: uid('ics'), title: unescapeIcsText(getField('SUMMARY')) || '가져온 일정', category: '기타', isFixed: true,
+              day: dtStart.dayIdx, start: sHr, end: eHr, bufferBefore: 0, bufferAfter: 0,
+              recurrence: 'once', recStart: toYMD(dtStart.date), recEnd: '',
+              isMultiDay: true, multiStartDate: toYMD(dtStart.date), multiEndDate: toYMD(endDate),
+              isSchool: false, courseType: '교양', credits: 0,
+              location: unescapeIcsText(getField('LOCATION')), memo: unescapeIcsText(getField('DESCRIPTION')),
+              studentName: '', absences: 0, lates: 0, maxAbsences: 4, cancelNote: '',
+              examDate: '', examRoom: '', examScope: '', tasks: []
+            });
+            added++;
+            return;
+          }
+
           const rawS = dtStart.hourFloat;
           const rawE = dtEnd.hourFloat;
           const clampedS = Math.max(START_HOUR, Math.min(END_HOUR, Math.round(rawS * 2) / 2));
@@ -5479,6 +6545,7 @@ create policy "room_update_policy"
               id: uid('ics'), title, category: '기타', isFixed: true,
               day: dIdx, start: clampedS, end: clampedE, bufferBefore: 0, bufferAfter: 0,
               recurrence, recStart: toYMD(dtStart.date), recEnd,
+              isMultiDay: false, multiStartDate: '', multiEndDate: '',
               isSchool: false, courseType: '교양', credits: 0, location, memo,
               studentName: '', absences: 0, lates: 0, maxAbsences: 4, cancelNote: '',
               examDate: '', examRoom: '', examScope: '', tasks: []
@@ -6072,6 +7139,31 @@ create policy "room_update_policy"
       });
       setupPlanTabDrag();
 
+      const monthSecEl = document.getElementById('monthViewSection');
+      if (monthSecEl) {
+        monthSecEl.addEventListener('click', (e) => {
+          const evEl = e.target.closest('[data-action="open-event"]');
+          if (evEl) return openQuickSummary(evEl.dataset.eventId);
+          const dayEl = e.target.closest('[data-action="select-month-day"]');
+          if (dayEl) return selectMonthDay(dayEl.dataset.date);
+        });
+      }
+      const yearSecEl = document.getElementById('yearViewSection');
+      if (yearSecEl) {
+        yearSecEl.addEventListener('click', (e) => {
+          const evEl = e.target.closest('[data-action="open-event"]');
+          if (evEl) return openQuickSummary(evEl.dataset.eventId);
+        });
+      }
+
+      const bannerEl = document.getElementById('multiDayBanner');
+      if (bannerEl) {
+        bannerEl.addEventListener('click', (e) => {
+          const evEl = e.target.closest('[data-action="open-event"]');
+          if (evEl) openQuickSummary(evEl.dataset.eventId);
+        });
+      }
+
       document.getElementById('timetableGridBody').addEventListener('click', (e) => {
         const evEl = e.target.closest('[data-action="open-event"]');
         if (evEl) return openQuickSummary(evEl.dataset.eventId);
@@ -6253,6 +7345,7 @@ create policy "room_update_policy"
 
     // ==================== INITIALIZATION ====================
     function initApp() {
+      applyAppTheme(uiPrefs.theme || 'cream-mocha');
       populateTimeSelects();
       parseSyncInviteHash();
       setupDelegatedListeners();
