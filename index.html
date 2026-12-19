@@ -1515,6 +1515,20 @@
           <div id="driveLastSyncLine" class="hidden text-pastel-pinkText font-semibold"></div>
         </div>
 
+        <!-- 📱 위젯 실시간 피드 (Scriptable iOS 위젯용 Apps Script 웹 앱) -->
+        <div class="p-3.5 rounded-2xl bg-pastel-grayBg/70 border border-pastel-grayBorder space-y-2 text-xs">
+          <div class="font-bold text-pastel-grayDark flex items-center gap-1.5">📱 위젯 실시간 피드 URL <span class="font-normal text-pastel-grayMuted">(선택 · iOS Scriptable 위젯)</span></div>
+          <p class="text-[11px] text-pastel-grayMuted leading-relaxed">Apps Script 웹 앱(<code class="font-mono">/exec?token=...</code>) 주소를 넣으면 시간표를 바꿀 때마다 아이폰 Scriptable 위젯용 JSON을 자동으로 보내요. 주소(토큰 포함)는 다른 기기·Drive와 동기화되지 않고 <strong>이 브라우저에만</strong> 저장됩니다.</p>
+          <input id="widgetFeedUrlInput" type="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec?token=..." oninput="onWidgetFeedUrlInput()" class="w-full px-3 py-2 rounded-xl bg-pastel-card border border-pastel-grayBorder focus:outline-none focus:border-pastel-pinkDeep font-mono text-[11px]" />
+          <div class="flex items-center justify-between gap-2">
+            <span id="widgetFeedStatus" class="text-[11px] text-pastel-grayMuted truncate">아직 설정되지 않음</span>
+            <div class="flex gap-1.5 shrink-0">
+              <button id="btnWidgetFeedSave" type="button" onclick="saveWidgetFeedUrl(true)" class="px-3 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder hover:bg-pastel-pinkSoft font-semibold text-pastel-grayDark">저장</button>
+              <button id="btnWidgetFeedPush" type="button" onclick="pushWidgetFeedNow()" class="px-3 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white font-bold">지금 피드 전송</button>
+            </div>
+          </div>
+        </div>
+
         <details id="driveAdvancedDetails" class="rounded-2xl bg-pastel-grayBg/70 border border-pastel-grayBorder p-3 text-xs">
           <summary class="font-bold text-pastel-grayDark cursor-pointer select-none">⚙️ 고급 설정 · Google OAuth 클라이언트 ID 변경</summary>
           <div class="mt-2.5 space-y-2 text-xs">
@@ -2190,6 +2204,8 @@ create policy "room_update_policy"
         if (typeof SyncManager !== 'undefined') SyncManager.schedulePush();
         if (typeof DriveSync !== 'undefined') DriveSync.scheduleUpload();
       }
+      // Drive 동기화 여부와 별개로, 위젯 피드 URL이 이 기기에 설정돼 있으면 현재 시간표를 자동 푸시
+      if (typeof WidgetFeed !== 'undefined' && WidgetFeed) WidgetFeed.schedulePush();
     }
 
     // ==================== GOOGLE DRIVE AUTO SYNC (Google Identity Services + Drive REST API) ====================
@@ -2853,6 +2869,172 @@ create policy "room_update_policy"
           }
         }
         if (this.isDriveActive()) this.updateHeaderUI();
+      }
+    };
+
+    // ==================== WIDGET REALTIME FEED (Apps Script 웹 앱 JSON 푸시) ====================
+    // iOS Scriptable 위젯이 읽는 Apps Script 웹 앱(/exec?token=...)으로 현재 시간표(plans[0])를 보낸다.
+    // 보안: exec URL·토큰은 공개 레포(index.html)에 절대 하드코딩하지 않고 이 기기 uiPrefs(localStorage)에만 저장한다.
+    function buildWidgetFeedPayload() {
+      const plan = getActivePlan();
+      const events = (plan.events || []).map(ev => {
+        const multiOk = Boolean(ev.isMultiDay) && isValidDateStr(ev.multiStartDate) && isValidDateStr(ev.multiEndDate);
+        let ms = multiOk ? String(ev.multiStartDate) : '';
+        let me = multiOk ? String(ev.multiEndDate) : '';
+        if (multiOk && me < ms) { const tmp = ms; ms = me; me = tmp; }
+        return {
+          id: String(ev.id || ''),
+          title: String(ev.title || '제목 없음'),
+          category: String(ev.category || '기타'),
+          isFixed: Boolean(ev.isFixed),
+          day: Number(ev.day) || 0,
+          start: Number(ev.start),
+          end: Number(ev.end),
+          bufferBefore: Number(ev.bufferBefore) || 0,
+          bufferAfter: Number(ev.bufferAfter) || 0,
+          recurrence: ['weekly', 'biweekly', 'once'].includes(ev.recurrence) ? ev.recurrence : 'weekly',
+          recStart: String(ev.recStart || ''),
+          recEnd: String(ev.recEnd || ''),
+          isMultiDay: multiOk,
+          multiStartDate: ms,
+          multiEndDate: me,
+          isTentative: Boolean(ev.isTentative),
+          pastelColor: String(ev.pastelColor || ''),
+          isSchool: Boolean(ev.isSchool),
+          location: String(ev.location || ''),
+          excludedDates: Array.isArray(ev.excludedDates) ? ev.excludedDates.slice() : [],
+          dateOverrides: (ev.dateOverrides && typeof ev.dateOverrides === 'object' && !Array.isArray(ev.dateOverrides)) ? ev.dateOverrides : {}
+        };
+      });
+      const overridesByWeek = {};
+      const srcOv = (state.overridesByWeek && typeof state.overridesByWeek === 'object') ? state.overridesByWeek : {};
+      Object.keys(srcOv).forEach(wk => {
+        const weekMap = srcOv[wk];
+        if (!weekMap || typeof weekMap !== 'object') return;
+        Object.keys(weekMap).forEach(evId => {
+          const o = weekMap[evId];
+          if (!o || typeof o !== 'object') return;
+          const entry = {};
+          if (Number.isFinite(Number(o.day))) entry.day = Number(o.day);
+          if (Number.isFinite(Number(o.start))) entry.start = Number(o.start);
+          if (Number.isFinite(Number(o.end))) entry.end = Number(o.end);
+          if (!Object.keys(entry).length) return;
+          if (!overridesByWeek[wk]) overridesByWeek[wk] = {};
+          overridesByWeek[wk][evId] = entry;
+        });
+      });
+      const nowIso = new Date().toISOString();
+      return {
+        app: 'pastel-timetable-widget-feed',
+        version: 1,
+        updatedAt: state.updatedAt || '',
+        pushedAt: nowIso,
+        state: {
+          updatedAt: state.updatedAt || '',
+          showWeekend: state.showWeekend !== false,
+          activePlanId: plan.id || 'planA',
+          plans: [{ id: plan.id || 'planA', name: plan.name || '메인 시간표', events }],
+          overridesByWeek
+        }
+      };
+    }
+
+    const WidgetFeed = {
+      timer: null,
+      lastPushedAt: '',
+      lastError: '',
+      lastStatus: 'idle', // idle | pushing | ok | error | unset
+      getUrl() {
+        const raw = (uiPrefs && typeof uiPrefs.widgetFeedUrl === 'string') ? uiPrefs.widgetFeedUrl : '';
+        return String(raw || '').trim();
+      },
+      isConfigured() {
+        return /^https?:\/\/\S+/i.test(this.getUrl());
+      },
+      setUrl(url) {
+        uiPrefs.widgetFeedUrl = String(url || '').trim();
+        saveUiPrefs();
+      },
+      fmtTime(iso) {
+        if (!iso) return '';
+        try {
+          const d = new Date(iso);
+          if (isNaN(d.getTime())) return '';
+          const now = new Date();
+          const hm = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+          return d.toDateString() === now.toDateString() ? hm : `${d.getMonth() + 1}/${d.getDate()} ${hm}`;
+        } catch (e) { return ''; }
+      },
+      schedulePush() {
+        if (!this.isConfigured()) return;
+        if (this.timer) clearTimeout(this.timer);
+        this.timer = setTimeout(() => { this.timer = null; this.pushNow(true); }, 1200);
+      },
+      async pushNow(silent = true) {
+        if (!this.isConfigured()) {
+          this.lastStatus = 'unset';
+          this.updateUI();
+          if (!silent) showToast('위젯 피드 URL을 먼저 입력해 주세요.');
+          return false;
+        }
+        if (isUntouchedState(state) && !hasUserContent(state)) {
+          if (!silent) showToast('보낼 시간표 일정이 아직 없어요.');
+          return false;
+        }
+        if (!navigator.onLine) {
+          this.lastStatus = 'error';
+          this.lastError = '오프라인';
+          this.updateUI();
+          return false;
+        }
+        try {
+          this.lastStatus = 'pushing';
+          this.updateUI();
+          const payload = buildWidgetFeedPayload();
+          await fetch(this.getUrl(), {
+            method: 'POST',
+            mode: 'no-cors',
+            cache: 'no-store',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          this.lastPushedAt = payload.pushedAt;
+          this.lastError = '';
+          this.lastStatus = 'ok';
+          this.updateUI();
+          if (!silent) showToast(`📱 위젯 피드로 현재 시간표 ${payload.state.plans[0].events.length}개 일정을 보냈어요.`);
+          return true;
+        } catch (err) {
+          this.lastStatus = 'error';
+          this.lastError = (err && err.message) || '전송 실패';
+          this.updateUI();
+          if (!silent) showToast('위젯 피드 전송 실패: ' + this.lastError);
+          return false;
+        }
+      },
+      updateUI() {
+        const input = document.getElementById('widgetFeedUrlInput');
+        if (input && document.activeElement !== input) input.value = this.getUrl();
+        const st = document.getElementById('widgetFeedStatus');
+        if (!st) return;
+        if (!this.isConfigured()) {
+          st.textContent = '아직 설정되지 않음';
+          st.className = 'text-[11px] text-pastel-grayMuted truncate';
+          return;
+        }
+        if (this.lastStatus === 'pushing') {
+          st.textContent = '📡 위젯 피드로 전송 중...';
+          st.className = 'text-[11px] text-pastel-warnText truncate';
+        } else if (this.lastStatus === 'ok') {
+          st.textContent = `✅ 마지막 전송 ${this.fmtTime(this.lastPushedAt)} · 일정 바뀌면 자동 전송`;
+          st.className = 'text-[11px] text-pastel-okText font-semibold truncate';
+        } else if (this.lastStatus === 'error') {
+          st.textContent = `⚠️ 전송 실패${this.lastError ? ': ' + this.lastError : ''}`;
+          st.className = 'text-[11px] text-pastel-dangerText truncate';
+        } else {
+          st.textContent = '설정됨 · 아직 전송 전';
+          st.className = 'text-[11px] text-pastel-grayMuted truncate';
+        }
       }
     };
 
@@ -4414,10 +4596,12 @@ create policy "room_update_policy"
           hourRange: p.hourRange === 'full' ? 'full' : 'auto',
           calendarView: ['week', 'month', 'year'].includes(p.calendarView) ? p.calendarView : 'week',
           theme: APP_THEMES.includes(p.theme) ? p.theme : 'cream-mocha',
-          monthShowRecurring: Boolean(p.monthShowRecurring)
+          monthShowRecurring: Boolean(p.monthShowRecurring),
+          // 위젯 실시간 피드 URL(토큰 포함)은 공개 저장소·Drive가 아닌 이 기기 localStorage에만 보관
+          widgetFeedUrl: typeof p.widgetFeedUrl === 'string' ? p.widgetFeedUrl.trim() : ''
         };
       } catch (e) {
-        return { layout: null, hourRange: 'auto', calendarView: 'week', theme: 'cream-mocha', monthShowRecurring: false };
+        return { layout: null, hourRange: 'auto', calendarView: 'week', theme: 'cream-mocha', monthShowRecurring: false, widgetFeedUrl: '' };
       }
     }
 
@@ -7473,6 +7657,7 @@ create policy "room_update_policy"
       switchSyncTab('drive');
       DriveSync.updateUI();
       SyncManager.updateUI();
+      if (typeof WidgetFeed !== 'undefined') WidgetFeed.updateUI();
       openModalById('cloudSyncModal');
       // 이전에 로그인한 적이 있으면 모달을 열었을 때도 무음 갱신을 시도
       if (DriveSync.isConfigured() && !DriveSync.hasValidToken() && DriveSync.shouldAutoReconnect()
@@ -7535,6 +7720,38 @@ create policy "room_update_policy"
       if (DriveSync.uploadTimer) { clearTimeout(DriveSync.uploadTimer); DriveSync.uploadTimer = null; }
       if (DriveSync.hasPendingUpload) { await DriveSync.uploadNow(); }
       await DriveSync.pullLatest(true);
+      // 수동 동기화 시에도 위젯 피드 URL이 설정돼 있으면 현재 시간표를 바로 다시 보낸다
+      if (typeof WidgetFeed !== 'undefined' && WidgetFeed.isConfigured()) await WidgetFeed.pushNow(false);
+    }
+
+    // ---- 위젯 실시간 피드 UI ----
+    function onWidgetFeedUrlInput() {}
+
+    function saveWidgetFeedUrl(showMsg = false) {
+      const input = document.getElementById('widgetFeedUrlInput');
+      const val = input ? String(input.value || '').trim() : '';
+      if (val && !/^https:\/\/script\.google\.com\/macros\/s\/[^\s]+\/exec(\?[^\s]*)?$/i.test(val) && !/^https?:\/\/\S+$/i.test(val)) {
+        return showToast('위젯 피드 URL 형식을 확인해 주세요. (https://script.google.com/macros/s/.../exec?token=...)');
+      }
+      WidgetFeed.setUrl(val);
+      WidgetFeed.lastStatus = val ? 'idle' : 'unset';
+      WidgetFeed.updateUI();
+      if (val && showMsg) {
+        showToast('위젯 피드 URL을 이 기기에 저장했습니다. 지금 전송할게요!');
+        WidgetFeed.pushNow(false);
+      } else if (!val) {
+        showToast('위젯 피드 URL을 지웠습니다.');
+      } else {
+        showToast('위젯 피드 URL이 저장되었습니다.');
+      }
+    }
+
+    async function pushWidgetFeedNow() {
+      const input = document.getElementById('widgetFeedUrlInput');
+      const typed = input ? String(input.value || '').trim() : '';
+      if (typed && typed !== WidgetFeed.getUrl()) WidgetFeed.setUrl(typed);
+      WidgetFeed.updateUI();
+      await WidgetFeed.pushNow(false);
     }
 
     async function finalizeDriveConflict(mode) {
@@ -8055,6 +8272,7 @@ create policy "room_update_policy"
         promptSharedSnapshotImport();
       }
       DriveSync.init();
+      if (typeof WidgetFeed !== 'undefined') WidgetFeed.updateUI();
       if (savedCfg && savedCfg.roomCode && !pendingSyncInvite) {
         SyncManager.connectAndAutoSync(savedCfg);
       } else {
