@@ -35,7 +35,20 @@
               grayBorder: 'rgb(var(--c-border) / <alpha-value>)',
               grayMuted: 'rgb(var(--c-muted) / <alpha-value>)',
               grayDark: 'rgb(var(--c-dark) / <alpha-value>)',
-              pageBg: 'rgb(var(--c-bg) / <alpha-value>)'
+              pageBg: 'rgb(var(--c-bg) / <alpha-value>)',
+              card: 'rgb(var(--c-card) / <alpha-value>)',
+              danger: 'rgb(var(--c-danger) / <alpha-value>)',
+              dangerSoft: 'rgb(var(--c-danger-soft) / <alpha-value>)',
+              dangerBorder: 'rgb(var(--c-danger-border) / <alpha-value>)',
+              dangerText: 'rgb(var(--c-danger-text) / <alpha-value>)',
+              ok: 'rgb(var(--c-ok) / <alpha-value>)',
+              okSoft: 'rgb(var(--c-ok-soft) / <alpha-value>)',
+              okBorder: 'rgb(var(--c-ok-border) / <alpha-value>)',
+              okText: 'rgb(var(--c-ok-text) / <alpha-value>)',
+              warn: 'rgb(var(--c-warn) / <alpha-value>)',
+              warnSoft: 'rgb(var(--c-warn-soft) / <alpha-value>)',
+              warnBorder: 'rgb(var(--c-warn-border) / <alpha-value>)',
+              warnText: 'rgb(var(--c-warn-text) / <alpha-value>)'
             }
           }
         }
@@ -72,6 +85,21 @@
       --c-dark: 45 41 38;
       --c-gauge: #8C7A6B;
       --c-gauge2: #5E5044;
+
+      /* 카드·의미색(오류/성공/주의) 토큰도 테마별 CSS 변수로 통일 */
+      --c-card: 255 255 255;
+      --c-danger: 168 91 91;
+      --c-danger-soft: 250 238 235;
+      --c-danger-border: 231 199 194;
+      --c-danger-text: 154 74 74;
+      --c-ok: 110 138 112;
+      --c-ok-soft: 235 242 235;
+      --c-ok-border: 199 216 199;
+      --c-ok-text: 74 104 77;
+      --c-warn: 186 153 99;
+      --c-warn-soft: 250 244 232;
+      --c-warn-border: 231 218 187;
+      --c-warn-text: 133 106 55;
     }
     [data-theme="sage"] {
       /* 🌿 세이지: 차분한 세이지 올리브 */
@@ -88,6 +116,21 @@
       --c-dark: 40 48 41;
       --c-gauge: #9BB09A;
       --c-gauge2: #5C6F62;
+
+      /* 카드·의미색(오류/성공/주의) 토큰도 테마별 CSS 변수로 통일 */
+      --c-card: 252 253 251;
+      --c-danger: 158 99 91;
+      --c-danger-soft: 249 239 236;
+      --c-danger-border: 227 201 195;
+      --c-danger-text: 139 79 70;
+      --c-ok: 104 138 115;
+      --c-ok-soft: 235 243 236;
+      --c-ok-border: 194 214 199;
+      --c-ok-text: 63 100 75;
+      --c-warn: 170 148 104;
+      --c-warn-soft: 246 243 232;
+      --c-warn-border: 223 214 188;
+      --c-warn-text: 124 104 62;
     }
     [data-theme="pale-blue"] {
       /* 🩵 페일 블루: 은은한 더스티 블루 */
@@ -104,6 +147,21 @@
       --c-dark: 39 47 54;
       --c-gauge: #9AAEBC;
       --c-gauge2: #5B7283;
+
+      /* 카드·의미색(오류/성공/주의) 토큰도 테마별 CSS 변수로 통일 */
+      --c-card: 251 253 254;
+      --c-danger: 165 98 108;
+      --c-danger-soft: 249 239 241;
+      --c-danger-border: 226 200 205;
+      --c-danger-text: 143 77 89;
+      --c-ok: 104 137 134;
+      --c-ok-soft: 234 243 242;
+      --c-ok-border: 195 215 213;
+      --c-ok-text: 65 103 100;
+      --c-warn: 173 149 103;
+      --c-warn-soft: 248 244 234;
+      --c-warn-border: 225 215 191;
+      --c-warn-text: 126 105 60;
     }
     [data-theme="dusty-rose"] {
       /* 🌸 더스티 로즈: 채도 낮은 로즈 */
@@ -120,6 +178,21 @@
       --c-dark: 63 54 57;
       --c-gauge: #D9A7B4;
       --c-gauge2: #C28293;
+
+      /* 카드·의미색(오류/성공/주의) 토큰도 테마별 CSS 변수로 통일 */
+      --c-card: 255 252 252;
+      --c-danger: 183 96 111;
+      --c-danger-soft: 251 238 240;
+      --c-danger-border: 233 199 205;
+      --c-danger-text: 156 72 88;
+      --c-ok: 113 140 121;
+      --c-ok-soft: 236 243 237;
+      --c-ok-border: 199 217 202;
+      --c-ok-text: 70 101 79;
+      --c-warn: 187 150 108;
+      --c-warn-soft: 251 244 235;
+      --c-warn-border: 232 215 193;
+      --c-warn-text: 136 104 62;
     }
     body {
       font-family: var(--app-font);
@@ -128,6 +201,12 @@
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
     }
+    /* 체크박스·라디오·슬라이더 등 네이티브 컨트롤도 테마 포인트 색을 따름 */
+    input[type="checkbox"], input[type="radio"], input[type="range"] {
+      accent-color: rgb(var(--c-deep));
+    }
+    /* 날짜 선택 표시 등 브라우저 기본 강조색 */
+    ::selection { background: rgb(var(--c-mid) / .35); }
     .timetable-cols {
       grid-template-columns: var(--tt-cols, 30px repeat(7, minmax(0, 1fr)));
     }
@@ -140,10 +219,10 @@
     .buffer-hatch {
       background-image: repeating-linear-gradient(
         -45deg,
-        rgba(236, 112, 155, 0.14),
-        rgba(236, 112, 155, 0.14) 5px,
-        rgba(255, 255, 255, 0.45) 5px,
-        rgba(255, 255, 255, 0.45) 10px
+        rgb(var(--c-mid) / 0.22),
+        rgb(var(--c-mid) / 0.22) 5px,
+        rgb(var(--c-card) / 0.5) 5px,
+        rgb(var(--c-card) / 0.5) 10px
       );
     }
     .exam-card {
@@ -157,7 +236,7 @@
     /* 연속 일정(1박 2일 등) 블록: 점선 테두리로 이어짐을 표현 */
     .multi-day-block {
       border-style: dashed !important;
-      box-shadow: 0 2px 10px rgba(236, 112, 155, .18);
+      box-shadow: 0 2px 10px rgb(var(--c-deep) / .18);
     }
     .fade-in {
       animation: fadeIn 0.16s ease-out;
@@ -171,7 +250,7 @@
       height: 6px;
     }
     ::-webkit-scrollbar-thumb {
-      background: #E5E7EB;
+      background: rgb(var(--c-border));
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
@@ -236,7 +315,7 @@
       position: relative;
       z-index: 70;
       transition: none !important;
-      box-shadow: 0 8px 20px rgba(236, 112, 155, .38), 0 2px 6px rgba(0, 0, 0, .08);
+      box-shadow: 0 8px 20px rgb(var(--c-deep) / .38), 0 2px 6px rgba(0, 0, 0, .08);
       opacity: .96;
     }
     body.plan-tab-drag-lock, body.plan-tab-drag-lock * {
@@ -248,7 +327,7 @@
 </head>
 <body class="min-h-screen flex flex-col">
   <!-- ==================== HEADER (SLIM STICKY ON MOBILE) ==================== -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-pastel-grayBorder">
+  <header class="sticky top-0 z-30 bg-pastel-card/95 backdrop-blur-sm border-b border-pastel-grayBorder">
     <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2">
       <!-- Brand & Sync Status -->
       <div class="flex items-center gap-2 min-w-0 flex-1">
@@ -308,7 +387,7 @@
           type="button"
           onclick="toggleExamMode()"
           aria-label="시험기간 모드 전환"
-          class="p-2 sm:px-3 sm:py-2 rounded-xl bg-white hover:bg-pastel-grayBg text-pastel-grayDark border border-pastel-grayBorder text-xs font-semibold flex items-center gap-1.5 transition-colors"
+          class="p-2 sm:px-3 sm:py-2 rounded-xl bg-pastel-card hover:bg-pastel-grayBg text-pastel-grayDark border border-pastel-grayBorder text-xs font-semibold flex items-center gap-1.5 transition-colors"
         >
           <i data-lucide="flame" class="w-3.5 h-3.5"></i>
           <span id="examModeLabel" class="hidden sm:inline">시험모드 OFF</span>
@@ -318,14 +397,14 @@
           type="button"
           onclick="openShareModal()"
           aria-label="스냅샷 링크 공유"
-          class="hidden sm:flex px-3 py-2 rounded-xl bg-white hover:bg-pastel-grayBg text-pastel-grayDark border border-pastel-grayBorder text-xs font-semibold items-center gap-1.5 transition-colors"
+          class="hidden sm:flex px-3 py-2 rounded-xl bg-pastel-card hover:bg-pastel-grayBg text-pastel-grayDark border border-pastel-grayBorder text-xs font-semibold items-center gap-1.5 transition-colors"
         >
           <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
           <span class="hidden md:inline">공유</span>
         </button>
 
         <!-- 테마 선택기 (기기별 저장) -->
-        <select id="themeSelect" onchange="setAppTheme(this.value)" aria-label="앱 테마 선택" class="px-1.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder text-[11px] font-semibold text-pastel-grayDark" title="앱 테마">
+        <select id="themeSelect" onchange="setAppTheme(this.value)" aria-label="앱 테마 선택" class="px-1.5 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder text-[11px] font-semibold text-pastel-grayDark" title="앱 테마">
           <option value="cream-mocha">🤍 크림·모카</option>
           <option value="sage">🌿 세이지</option>
           <option value="pale-blue">🩵 페일 블루</option>
@@ -340,13 +419,13 @@
             onclick="toggleMoreMenu(event)"
             aria-label="더보기 메뉴"
             aria-expanded="false"
-            class="p-2 sm:px-3 sm:py-2 rounded-xl bg-white hover:bg-pastel-grayBg text-pastel-grayDark border border-pastel-grayBorder text-xs font-semibold flex items-center gap-1.5 transition-colors"
+            class="p-2 sm:px-3 sm:py-2 rounded-xl bg-pastel-card hover:bg-pastel-grayBg text-pastel-grayDark border border-pastel-grayBorder text-xs font-semibold flex items-center gap-1.5 transition-colors"
           >
             <i data-lucide="more-horizontal" class="w-4 h-4"></i>
             <span class="hidden sm:inline">더보기</span>
           </button>
 
-          <div id="moreMenuDropdown" class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-pastel-grayBorder shadow-lg py-1.5 z-50 fade-in text-xs">
+          <div id="moreMenuDropdown" class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-pastel-card border border-pastel-grayBorder shadow-lg py-1.5 z-50 fade-in text-xs">
             <button type="button" onclick="closeMoreMenu(); openCloudSyncModal()" class="w-full px-3.5 py-2.5 text-left hover:bg-pastel-pinkSoft/60 flex items-center gap-2.5 text-pastel-pinkText font-bold">
               <i data-lucide="cloud" class="w-4 h-4"></i> Google Drive 자동 저장
             </button>
@@ -379,7 +458,7 @@
   <nav aria-label="보기 및 뷰 전환" class="border-b border-pastel-grayBorder/80 bg-pastel-grayBg/70">
     <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
       <!-- Main View Tabs -->
-      <div class="flex items-center gap-1 bg-white p-1 rounded-xl border border-pastel-grayBorder w-full sm:w-auto justify-between sm:justify-start">
+      <div class="flex items-center gap-1 bg-pastel-card p-1 rounded-xl border border-pastel-grayBorder w-full sm:w-auto justify-between sm:justify-start">
         <button id="tabBtn-timetable" type="button" onclick="switchTab('timetable')" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold bg-pastel-pinkSoft text-pastel-pinkText transition-colors">
           시간표
         </button>
@@ -393,7 +472,7 @@
 
       <!-- 주간 / 월간 / 연간 시간표 뷰 전환 -->
       <div class="flex items-center gap-1.5 w-full sm:w-auto max-w-full">
-        <div id="calendarViewTabs" class="flex items-center gap-1 bg-white p-1 rounded-xl border border-pastel-grayBorder overflow-x-auto max-w-full min-w-0 flex-1 sm:flex-none">
+        <div id="calendarViewTabs" class="flex items-center gap-1 bg-pastel-card p-1 rounded-xl border border-pastel-grayBorder overflow-x-auto max-w-full min-w-0 flex-1 sm:flex-none">
           <button id="calViewBtn-week" type="button" onclick="setCalendarView('week')" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-pastel-pinkSoft text-pastel-pinkText whitespace-nowrap transition-colors">📅 주간 시간표</button>
           <button id="calViewBtn-month" type="button" onclick="setCalendarView('month')" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-pastel-grayMuted hover:text-pastel-grayDark whitespace-nowrap transition-colors">🗓️ 월간 시간표</button>
           <button id="calViewBtn-year" type="button" onclick="setCalendarView('year')" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-pastel-grayMuted hover:text-pastel-grayDark whitespace-nowrap transition-colors">📆 연간 시간표</button>
@@ -410,10 +489,10 @@
           type="text"
           aria-label="폰트 이름 입력"
           placeholder="DX마스터"
-          class="flex-1 sm:flex-none sm:w-28 px-2.5 py-1 rounded-lg bg-white border border-pastel-grayBorder focus:outline-none focus:border-pastel-pinkDeep text-[11px] min-w-0"
+          class="flex-1 sm:flex-none sm:w-28 px-2.5 py-1 rounded-lg bg-pastel-card border border-pastel-grayBorder focus:outline-none focus:border-pastel-pinkDeep text-[11px] min-w-0"
         />
         <button type="button" onclick="applyCustomFont()" class="px-2 py-1 rounded-lg bg-pastel-pinkSoft hover:bg-pastel-pink text-pastel-pinkText font-bold shrink-0">적용</button>
-        <select id="fontPresetSelect" aria-label="폰트 프리셋 선택" onchange="applyPresetFont(this.value)" class="px-2 py-1 rounded-lg bg-white border border-pastel-grayBorder text-[11px] text-pastel-grayDark max-w-[130px]">
+        <select id="fontPresetSelect" aria-label="폰트 프리셋 선택" onchange="applyPresetFont(this.value)" class="px-2 py-1 rounded-lg bg-pastel-card border border-pastel-grayBorder text-[11px] text-pastel-grayDark max-w-[130px]">
           <option value="'DX마스터', 'DXMaster', 'Pretendard', sans-serif">DX마스터 (기본)</option>
           <option value="'Pretendard', sans-serif">Pretendard</option>
           <option value="'NanumSquareRound', sans-serif">나눔스퀘어라운드</option>
@@ -429,7 +508,7 @@
     <!-- Credit Summary & Week Navigation Bar -->
     <section id="weekNavSection" class="grid grid-cols-1 lg:grid-cols-12 gap-3">
       <!-- Week Navigator & Multi-View Filter -->
-      <div class="lg:col-span-6 bg-white rounded-2xl border border-pastel-grayBorder p-3 shadow-sm flex flex-wrap items-center justify-between gap-2">
+      <div class="lg:col-span-6 bg-pastel-card rounded-2xl border border-pastel-grayBorder p-3 shadow-sm flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-1.5 w-full sm:w-auto justify-between sm:justify-start">
           <button type="button" onclick="shiftWeek(-1)" aria-label="이전 주" class="p-1.5 rounded-xl bg-pastel-grayBg hover:bg-pastel-pinkSoft text-pastel-grayDark">
             <i data-lucide="chevron-left" class="w-4 h-4"></i>
@@ -448,7 +527,7 @@
 
         <!-- Multi-View Filter -->
         <div class="grid grid-cols-3 sm:flex items-center gap-1 bg-pastel-grayBg p-1 rounded-xl text-[11px] w-full sm:w-auto text-center">
-          <button id="viewFilter-all" type="button" onclick="setViewFilter('all')" class="px-2.5 py-1 rounded-lg font-bold bg-white text-pastel-pinkText shadow-sm">통합 뷰</button>
+          <button id="viewFilter-all" type="button" onclick="setViewFilter('all')" class="px-2.5 py-1 rounded-lg font-bold bg-pastel-card text-pastel-pinkText shadow-sm">통합 뷰</button>
           <button id="viewFilter-school" type="button" onclick="setViewFilter('school')" class="px-2.5 py-1 rounded-lg font-medium text-pastel-grayMuted">학교 시간표</button>
           <button id="viewFilter-life" type="button" onclick="setViewFilter('life')" class="px-2.5 py-1 rounded-lg font-medium text-pastel-grayMuted">과외·알바·약속</button>
         </div>
@@ -458,7 +537,7 @@
       </div>
 
       <!-- Credit Calculator Widget -->
-      <div id="creditCard" class="lg:col-span-6 bg-white rounded-2xl border border-pastel-grayBorder p-3 shadow-sm hidden sm:flex flex-wrap items-center justify-between gap-3">
+      <div id="creditCard" class="lg:col-span-6 bg-pastel-card rounded-2xl border border-pastel-grayBorder p-3 shadow-sm hidden sm:flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3 flex-wrap text-xs">
           <div>
             <span class="text-[10px] text-pastel-grayMuted block">총 학점 (진행중)</span>
@@ -496,38 +575,38 @@
     <!-- ==================== VIEW 1: TIMETABLE + CHECKLIST ==================== -->
     <section id="view-timetable" class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
       <!-- Timetable Grid Container -->
-      <div id="timetableExportArea" class="xl:col-span-9 bg-white rounded-3xl border border-pastel-grayBorder shadow-sm overflow-hidden">
+      <div id="timetableExportArea" class="xl:col-span-9 bg-pastel-card rounded-3xl border border-pastel-grayBorder shadow-sm overflow-hidden">
         <div class="px-3 sm:px-4 py-2.5 border-b border-pastel-grayBorder bg-pastel-pinkSoft/40 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-2 min-w-0">
-            <span id="activePlanBadge" class="px-2.5 py-0.5 rounded-full bg-white border border-pastel-pink text-pastel-pinkText font-bold text-[11px] shrink-0">플랜 A</span>
+            <span id="activePlanBadge" class="px-2.5 py-0.5 rounded-full bg-pastel-card border border-pastel-pink text-pastel-pinkText font-bold text-[11px] shrink-0">플랜 A</span>
             <span id="gridHint" class="hidden sm:inline text-pastel-grayMuted text-[11px] truncate">빈 칸 클릭 → 일정 추가 · 블록 클릭 → 요약/대시보드</span>
           </div>
 
           <div class="flex items-center gap-1.5 flex-wrap">
             <!-- Weekend Toggle (Mon-Fri vs Mon-Sun) -->
-            <div class="flex items-center bg-white p-0.5 rounded-xl border border-pastel-grayBorder text-[11px]">
+            <div class="flex items-center bg-pastel-card p-0.5 rounded-xl border border-pastel-grayBorder text-[11px]">
               <button id="dayScopeBtn-5" type="button" onclick="setShowWeekend(false)" class="px-2 py-1 rounded-lg font-medium text-pastel-grayMuted">월~금</button>
               <button id="dayScopeBtn-7" type="button" onclick="setShowWeekend(true)" class="px-2 py-1 rounded-lg font-bold bg-pastel-pinkSoft text-pastel-pinkText">월~일</button>
             </div>
 
             <!-- Visible Hour Range Toggle (auto-fit vs full 08~23) -->
-            <button id="rangeBtn" type="button" onclick="toggleHourRange()" class="px-2 py-1 rounded-xl bg-white border border-pastel-grayBorder text-[11px] font-medium text-pastel-grayMuted" title="시간 범위: 일정에 맞춤 / 08~23시 전체">⏱ 자동</button>
+            <button id="rangeBtn" type="button" onclick="toggleHourRange()" class="px-2 py-1 rounded-xl bg-pastel-card border border-pastel-grayBorder text-[11px] font-medium text-pastel-grayMuted" title="시간 범위: 일정에 맞춤 / 08~23시 전체">⏱ 자동</button>
 
             <!-- Grid vs Mobile Daily Agenda Toggle -->
-            <div class="flex items-center bg-white p-0.5 rounded-xl border border-pastel-grayBorder text-[11px]">
+            <div class="flex items-center bg-pastel-card p-0.5 rounded-xl border border-pastel-grayBorder text-[11px]">
               <button id="layoutBtn-grid" type="button" onclick="setTimetableLayout('grid')" class="px-2 py-1 rounded-lg font-bold bg-pastel-pinkSoft text-pastel-pinkText">주간표</button>
               <button id="layoutBtn-agenda" type="button" onclick="setTimetableLayout('agenda')" class="px-2 py-1 rounded-lg font-medium text-pastel-grayMuted">일간</button>
             </div>
 
             <div id="highlightClearBanner" class="hidden flex items-center gap-1.5">
               <span class="text-[11px] font-bold text-pastel-pinkText">✨ 가능 슬롯</span>
-              <button type="button" onclick="clearAvailableHighlights()" class="px-2 py-0.5 rounded-lg bg-white border border-pastel-pink text-[10px] font-bold text-pastel-pinkText">지우기</button>
+              <button type="button" onclick="clearAvailableHighlights()" class="px-2 py-0.5 rounded-lg bg-pastel-card border border-pastel-pink text-[10px] font-bold text-pastel-pinkText">지우기</button>
             </div>
           </div>
         </div>
 
         <!-- Multi-day / All-day Banner (연속 일정 · 밤샘 일정 요약) -->
-        <div id="multiDayBanner" class="hidden px-3 sm:px-4 py-2 border-b border-pastel-pink bg-gradient-to-r from-pastel-pinkSoft/90 to-white flex flex-wrap items-center gap-1.5 text-[11px]"></div>
+        <div id="multiDayBanner" class="hidden px-3 sm:px-4 py-2 border-b border-pastel-pink bg-gradient-to-r from-pastel-pinkSoft/90 to-pastel-card flex flex-wrap items-center gap-1.5 text-[11px]"></div>
 
         <!-- Weekly Grid (Zero Horizontal Scroll on Mobile Portrait) -->
         <div id="timetableGridWrap" class="w-full">
@@ -540,7 +619,7 @@
       </div>
 
       <!-- Right Sidebar: 1-Line Checklist -->
-      <aside id="checklistAside" class="xl:col-span-3 bg-white rounded-3xl border border-pastel-grayBorder shadow-sm p-4 space-y-3">
+      <aside id="checklistAside" class="xl:col-span-3 bg-pastel-card rounded-3xl border border-pastel-grayBorder shadow-sm p-4 space-y-3">
         <div class="flex items-center justify-between">
           <div>
             <h2 class="font-bold text-sm text-pastel-grayDark flex items-center gap-1.5">
@@ -556,7 +635,7 @@
 
         <!-- Filter Buttons -->
         <div class="grid grid-cols-3 gap-1 bg-pastel-grayBg p-1 rounded-xl text-[11px]">
-          <button id="chkFilter-all" type="button" onclick="setChecklistFilter('all')" class="py-1 rounded-lg font-bold bg-white text-pastel-pinkText shadow-sm">전체</button>
+          <button id="chkFilter-all" type="button" onclick="setChecklistFilter('all')" class="py-1 rounded-lg font-bold bg-pastel-card text-pastel-pinkText shadow-sm">전체</button>
           <button id="chkFilter-today" type="button" onclick="setChecklistFilter('today')" class="py-1 rounded-lg font-medium text-pastel-grayMuted">오늘</button>
           <button id="chkFilter-todo" type="button" onclick="setChecklistFilter('todo')" class="py-1 rounded-lg font-medium text-pastel-grayMuted">미완료</button>
         </div>
@@ -575,11 +654,11 @@
     <section id="view-review" class="hidden space-y-4">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <!-- Completion Gauge -->
-        <div class="bg-white rounded-3xl border border-pastel-grayBorder p-5 shadow-sm flex flex-col items-center justify-center text-center">
+        <div class="bg-pastel-card rounded-3xl border border-pastel-grayBorder p-5 shadow-sm flex flex-col items-center justify-center text-center">
           <div class="text-xs font-bold text-pastel-grayMuted mb-3" id="reviewWeekBadge">2026-W51 달성률</div>
           <div class="relative w-32 h-32 flex items-center justify-center">
             <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
-              <circle cx="60" cy="60" r="50" stroke="#F3F4F6" stroke-width="12" fill="none"></circle>
+              <circle cx="60" cy="60" r="50" stroke="rgb(var(--c-border))" stroke-width="12" fill="none"></circle>
               <circle id="reviewGaugeCircle" cx="60" cy="60" r="50" stroke="var(--c-gauge)" stroke-width="12" stroke-linecap="round" fill="none" stroke-dasharray="314" stroke-dashoffset="314"></circle>
             </svg>
             <div class="absolute inset-0 flex flex-col items-center justify-center">
@@ -591,7 +670,7 @@
         </div>
 
         <!-- Category Goals & Time Distribution -->
-        <div class="md:col-span-2 bg-white rounded-3xl border border-pastel-grayBorder p-5 shadow-sm space-y-3">
+        <div class="md:col-span-2 bg-pastel-card rounded-3xl border border-pastel-grayBorder p-5 shadow-sm space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="font-bold text-sm text-pastel-grayDark">카테고리별 목표 시간 & 달성 현황</h3>
             <span class="text-[11px] text-pastel-grayMuted">목표 시간(h)을 직접 수정할 수 있어요</span>
@@ -601,7 +680,7 @@
       </div>
 
       <!-- Weekly Reflection Memo -->
-      <div class="bg-white rounded-3xl border border-pastel-grayBorder p-5 shadow-sm space-y-2.5">
+      <div class="bg-pastel-card rounded-3xl border border-pastel-grayBorder p-5 shadow-sm space-y-2.5">
         <div class="flex items-center justify-between">
           <h3 class="font-bold text-sm text-pastel-grayDark flex items-center gap-1.5">
             <i data-lucide="pen-line" class="w-4 h-4 text-pastel-pinkText"></i>
@@ -622,7 +701,7 @@
     <section id="view-simulator" class="hidden space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <!-- Graduation Progress -->
-        <div class="lg:col-span-5 bg-white rounded-3xl border border-pastel-grayBorder p-5 shadow-sm space-y-4">
+        <div class="lg:col-span-5 bg-pastel-card rounded-3xl border border-pastel-grayBorder p-5 shadow-sm space-y-4">
           <h3 class="font-bold text-sm text-pastel-grayDark flex items-center gap-1.5">
             <i data-lucide="graduation-cap" class="w-4 h-4 text-pastel-pinkText"></i>
             졸업요건 시뮬레이터 (기이수 + 현재 시간표)
@@ -631,24 +710,24 @@
           <div class="grid grid-cols-2 gap-2.5 text-xs">
             <div class="p-2.5 rounded-xl bg-pastel-grayBg/60 border border-pastel-grayBorder">
               <label class="block text-[10px] text-pastel-grayMuted mb-1">졸업 기준 총학점</label>
-              <input id="gradReqTotal" type="number" min="60" max="200" onchange="updateGradConfig()" class="w-full px-2 py-1 rounded-lg bg-white border border-pastel-grayBorder font-bold" />
+              <input id="gradReqTotal" type="number" min="60" max="200" onchange="updateGradConfig()" class="w-full px-2 py-1 rounded-lg bg-pastel-card border border-pastel-grayBorder font-bold" />
             </div>
             <div class="p-2.5 rounded-xl bg-pastel-grayBg/60 border border-pastel-grayBorder">
               <label class="block text-[10px] text-pastel-grayMuted mb-1">기이수 총학점</label>
-              <input id="gradEarnedTotal" type="number" min="0" max="200" onchange="updateGradConfig()" class="w-full px-2 py-1 rounded-lg bg-white border border-pastel-grayBorder font-bold" />
+              <input id="gradEarnedTotal" type="number" min="0" max="200" onchange="updateGradConfig()" class="w-full px-2 py-1 rounded-lg bg-pastel-card border border-pastel-grayBorder font-bold" />
             </div>
             <div class="p-2.5 rounded-xl bg-pastel-grayBg/60 border border-pastel-grayBorder">
               <label class="block text-[10px] text-pastel-grayMuted mb-1">전공 필수 기준 / 기이수</label>
               <div class="flex gap-1">
-                <input id="gradReqMajor" type="number" min="0" max="150" onchange="updateGradConfig()" class="w-1/2 px-2 py-1 rounded-lg bg-white border border-pastel-grayBorder font-bold" />
-                <input id="gradEarnedMajor" type="number" min="0" max="150" onchange="updateGradConfig()" class="w-1/2 px-2 py-1 rounded-lg bg-white border border-pastel-grayBorder font-bold" />
+                <input id="gradReqMajor" type="number" min="0" max="150" onchange="updateGradConfig()" class="w-1/2 px-2 py-1 rounded-lg bg-pastel-card border border-pastel-grayBorder font-bold" />
+                <input id="gradEarnedMajor" type="number" min="0" max="150" onchange="updateGradConfig()" class="w-1/2 px-2 py-1 rounded-lg bg-pastel-card border border-pastel-grayBorder font-bold" />
               </div>
             </div>
             <div class="p-2.5 rounded-xl bg-pastel-grayBg/60 border border-pastel-grayBorder">
               <label class="block text-[10px] text-pastel-grayMuted mb-1">교양 기준 / 기이수</label>
               <div class="flex gap-1">
-                <input id="gradReqGen" type="number" min="0" max="100" onchange="updateGradConfig()" class="w-1/2 px-2 py-1 rounded-lg bg-white border border-pastel-grayBorder font-bold" />
-                <input id="gradEarnedGen" type="number" min="0" max="100" onchange="updateGradConfig()" class="w-1/2 px-2 py-1 rounded-lg bg-white border border-pastel-grayBorder font-bold" />
+                <input id="gradReqGen" type="number" min="0" max="100" onchange="updateGradConfig()" class="w-1/2 px-2 py-1 rounded-lg bg-pastel-card border border-pastel-grayBorder font-bold" />
+                <input id="gradEarnedGen" type="number" min="0" max="100" onchange="updateGradConfig()" class="w-1/2 px-2 py-1 rounded-lg bg-pastel-card border border-pastel-grayBorder font-bold" />
               </div>
             </div>
           </div>
@@ -657,7 +736,7 @@
         </div>
 
         <!-- Candidate Course Enrollment Simulator -->
-        <div class="lg:col-span-7 bg-white rounded-3xl border border-pastel-grayBorder p-5 shadow-sm space-y-4">
+        <div class="lg:col-span-7 bg-pastel-card rounded-3xl border border-pastel-grayBorder p-5 shadow-sm space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="font-bold text-sm text-pastel-grayDark flex items-center gap-1.5">
               <i data-lucide="list-checks" class="w-4 h-4 text-pastel-pinkText"></i>
@@ -666,22 +745,22 @@
           </div>
 
           <form onsubmit="addCandidateCourse(event)" class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-xs bg-pastel-pinkSoft/40 p-3 rounded-2xl border border-pastel-pink">
-            <input id="candTitle" type="text" required placeholder="과목명" class="col-span-2 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
-            <select id="candType" class="px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder">
+            <input id="candTitle" type="text" required placeholder="과목명" class="col-span-2 px-2.5 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
+            <select id="candType" class="px-2 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder">
               <option value="전공필수">전공필수</option>
               <option value="전공선택">전공선택</option>
               <option value="교양">교양</option>
             </select>
-            <input id="candCredits" type="number" min="1" max="6" value="3" placeholder="학점" class="px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
-            <select id="candDay" class="px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder">
+            <input id="candCredits" type="number" min="1" max="6" value="3" placeholder="학점" class="px-2 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
+            <select id="candDay" class="px-2 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder">
               <option value="0">월</option><option value="1">화</option><option value="2">수</option>
               <option value="3">목</option><option value="4">금</option><option value="5">토</option><option value="6">일</option>
             </select>
-            <input id="candRoom" type="text" placeholder="강의실(선택)" class="px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+            <input id="candRoom" type="text" placeholder="강의실(선택)" class="px-2 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
             <div class="col-span-2 sm:col-span-4 flex items-center gap-1.5">
-              <input id="candStart" type="number" min="8" max="22" step="0.5" value="13" class="w-full px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+              <input id="candStart" type="number" min="8" max="22" step="0.5" value="13" class="w-full px-2 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
               <span>~</span>
-              <input id="candEnd" type="number" min="8.5" max="23" step="0.5" value="14.5" class="w-full px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+              <input id="candEnd" type="number" min="8.5" max="23" step="0.5" value="14.5" class="w-full px-2 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
             </div>
             <button type="submit" class="col-span-2 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white font-bold">후보 추가</button>
           </form>
@@ -691,7 +770,7 @@
       </div>
 
       <!-- Remaining Required Courses -->
-      <div class="bg-white rounded-3xl border border-pastel-grayBorder p-5 shadow-sm space-y-4">
+      <div class="bg-pastel-card rounded-3xl border border-pastel-grayBorder p-5 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="min-w-0">
             <h3 class="font-bold text-sm text-pastel-grayDark flex items-center gap-1.5">
@@ -704,8 +783,8 @@
         </div>
 
         <form onsubmit="addRequiredCourse(event)" class="grid grid-cols-2 sm:grid-cols-12 gap-2 text-xs bg-pastel-pinkSoft/40 p-3 rounded-2xl border border-pastel-pink">
-          <input id="reqTitle" type="text" required placeholder="과목명" aria-label="남은 필수 과목명" class="col-span-2 sm:col-span-3 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
-          <select id="reqType" aria-label="이수 구분" class="col-span-1 sm:col-span-2 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder">
+          <input id="reqTitle" type="text" required placeholder="과목명" aria-label="남은 필수 과목명" class="col-span-2 sm:col-span-3 min-w-0 px-2.5 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
+          <select id="reqType" aria-label="이수 구분" class="col-span-1 sm:col-span-2 min-w-0 px-2 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder">
             <option value="전공필수">전공필수</option>
             <option value="전공선택">전공선택</option>
             <option value="교양필수">교양필수</option>
@@ -713,9 +792,9 @@
             <option value="학문의기초">학문의기초</option>
             <option value="일반선택">일반선택</option>
           </select>
-          <input id="reqCredits" type="number" min="0" max="12" step="0.5" value="3" placeholder="학점" aria-label="학점" class="col-span-1 sm:col-span-1 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
-          <input id="reqTerm" type="text" list="recommendedTermOptions" placeholder="권장 시기 (예: 2-1)" aria-label="권장 수강 시기" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
-          <input id="reqNote" type="text" placeholder="메모 (선택)" aria-label="메모" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+          <input id="reqCredits" type="number" min="0" max="12" step="0.5" value="3" placeholder="학점" aria-label="학점" class="col-span-1 sm:col-span-1 min-w-0 px-2 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
+          <input id="reqTerm" type="text" list="recommendedTermOptions" placeholder="권장 시기 (예: 2-1)" aria-label="권장 수강 시기" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
+          <input id="reqNote" type="text" placeholder="메모 (선택)" aria-label="메모" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
           <button type="submit" class="col-span-2 sm:col-span-2 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white font-bold">과목 추가</button>
         </form>
 
@@ -723,7 +802,7 @@
       </div>
 
       <!-- Completed Courses (기이수 내역) -->
-      <div class="bg-white rounded-3xl border border-pastel-grayBorder p-5 shadow-sm space-y-4">
+      <div class="bg-pastel-card rounded-3xl border border-pastel-grayBorder p-5 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="min-w-0">
             <h3 class="font-bold text-sm text-pastel-grayDark flex items-center gap-1.5">
@@ -740,9 +819,9 @@
         <div id="completedSummary" class="flex flex-wrap items-center gap-1.5 text-[11px]"></div>
 
         <form onsubmit="addCompletedCourse(event)" class="grid grid-cols-2 sm:grid-cols-12 gap-2 text-xs bg-pastel-pinkSoft/40 p-3 rounded-2xl border border-pastel-pink">
-          <input id="compTitle" type="text" required placeholder="과목명" aria-label="기이수 과목명" class="col-span-2 sm:col-span-3 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
-          <input id="compSemester" type="text" required list="semesterOptions" placeholder="학기 (예: 2026-1)" aria-label="이수 학기" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
-          <select id="compType" aria-label="이수 구분" class="col-span-1 sm:col-span-2 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder">
+          <input id="compTitle" type="text" required placeholder="과목명" aria-label="기이수 과목명" class="col-span-2 sm:col-span-3 min-w-0 px-2.5 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
+          <input id="compSemester" type="text" required list="semesterOptions" placeholder="학기 (예: 2026-1)" aria-label="이수 학기" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
+          <select id="compType" aria-label="이수 구분" class="col-span-1 sm:col-span-2 min-w-0 px-2 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder">
             <option value="전공필수">전공필수</option>
             <option value="전공선택">전공선택</option>
             <option value="교양필수">교양필수</option>
@@ -750,8 +829,8 @@
             <option value="학문의기초">학문의기초</option>
             <option value="일반선택">일반선택</option>
           </select>
-          <input id="compCredits" type="number" min="0" max="12" step="0.5" value="3" placeholder="학점" aria-label="학점" class="col-span-1 sm:col-span-1 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
-          <select id="compGrade" aria-label="성적" class="col-span-1 sm:col-span-2 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder">
+          <input id="compCredits" type="number" min="0" max="12" step="0.5" value="3" placeholder="학점" aria-label="학점" class="col-span-1 sm:col-span-1 min-w-0 px-2 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
+          <select id="compGrade" aria-label="성적" class="col-span-1 sm:col-span-2 min-w-0 px-2 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder">
             <option value="미공개" selected>성적 미공개</option>
             <option value="A+">A+ (4.5)</option>
             <option value="A0">A0 (4.0)</option>
@@ -765,7 +844,7 @@
             <option value="P">P (평점 제외)</option>
             <option value="NP">NP (평점 제외)</option>
           </select>
-          <input id="compNote" type="text" placeholder="메모 (예: P/F, 일반교양)" aria-label="메모" class="col-span-2 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+          <input id="compNote" type="text" placeholder="메모 (예: P/F, 일반교양)" aria-label="메모" class="col-span-2 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
           <button type="submit" class="col-span-2 sm:col-span-2 sm:col-start-11 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white font-bold">과목 추가</button>
         </form>
 
@@ -784,7 +863,7 @@
 
   <!-- ==================== MODAL: ADD / EDIT EVENT ==================== -->
   <div id="eventModal" data-modal="true" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl border border-pastel-grayBorder shadow-xl w-full max-w-lg max-h-[92vh] overflow-y-auto p-6 space-y-4 fade-in">
+    <div class="bg-pastel-card rounded-3xl border border-pastel-grayBorder shadow-xl w-full max-w-lg max-h-[92vh] overflow-y-auto p-6 space-y-4 fade-in">
       <div class="flex items-center justify-between">
         <h3 id="eventModalTitle" class="font-bold text-base text-pastel-grayDark">일정 추가</h3>
         <button type="button" onclick="closeModalById('eventModal')" aria-label="닫기" class="p-1.5 rounded-xl hover:bg-pastel-grayBg text-pastel-grayMuted">
@@ -801,7 +880,7 @@
           </div>
           <div>
             <label class="block font-semibold text-pastel-grayDark mb-1">카테고리</label>
-            <select id="evCategory" onchange="onCategoryChange()" class="w-full px-3 py-2 rounded-xl border border-pastel-grayBorder bg-white">
+            <select id="evCategory" onchange="onCategoryChange()" class="w-full px-3 py-2 rounded-xl border border-pastel-grayBorder bg-pastel-card">
               <option value="학교 수업">학교 수업</option>
               <option value="과외·알바·약속">과외·알바·약속</option>
               <option value="과외">과외</option>
@@ -816,7 +895,7 @@
             <label class="block font-semibold text-pastel-grayDark mb-1">고정 / 유동 상태</label>
             <div class="grid grid-cols-2 gap-1.5">
               <button id="btnFixedTrue" type="button" onclick="setEditingFixed(true)" class="py-2 rounded-xl border font-bold bg-pastel-pinkSoft border-pastel-pinkDeep text-pastel-pinkText">🔒 고정</button>
-              <button id="btnFixedFalse" type="button" onclick="setEditingFixed(false)" class="py-2 rounded-xl border font-semibold bg-white border-pastel-grayBorder text-pastel-grayMuted">🔄 유동</button>
+              <button id="btnFixedFalse" type="button" onclick="setEditingFixed(false)" class="py-2 rounded-xl border font-semibold bg-pastel-card border-pastel-grayBorder text-pastel-grayMuted">🔄 유동</button>
             </div>
           </div>
         </div>
@@ -824,18 +903,18 @@
         <div id="dayTimeRow" class="grid grid-cols-3 gap-2">
           <div id="evDayWrap">
             <label class="block font-semibold text-pastel-grayDark mb-1">요일</label>
-            <select id="evDay" class="w-full px-2.5 py-2 rounded-xl border border-pastel-grayBorder bg-white">
+            <select id="evDay" class="w-full px-2.5 py-2 rounded-xl border border-pastel-grayBorder bg-pastel-card">
               <option value="0">월요일</option><option value="1">화요일</option><option value="2">수요일</option>
               <option value="3">목요일</option><option value="4">금요일</option><option value="5">토요일</option><option value="6">일요일</option>
             </select>
           </div>
           <div>
             <label id="evStartLabel" class="block font-semibold text-pastel-grayDark mb-1">시작 시각</label>
-            <select id="evStart" class="w-full px-2.5 py-2 rounded-xl border border-pastel-grayBorder bg-white"></select>
+            <select id="evStart" class="w-full px-2.5 py-2 rounded-xl border border-pastel-grayBorder bg-pastel-card"></select>
           </div>
           <div>
             <label id="evEndLabel" class="block font-semibold text-pastel-grayDark mb-1">종료 시각</label>
-            <select id="evEnd" class="w-full px-2.5 py-2 rounded-xl border border-pastel-grayBorder bg-white"></select>
+            <select id="evEnd" class="w-full px-2.5 py-2 rounded-xl border border-pastel-grayBorder bg-pastel-card"></select>
           </div>
         </div>
 
@@ -849,11 +928,11 @@
             <div class="grid grid-cols-2 gap-2">
               <div>
                 <label class="block font-semibold text-pastel-grayDark mb-1">시작 날짜</label>
-                <input id="evMultiStart" type="date" onchange="onMultiDayDateChange()" class="w-full px-2 py-1.5 rounded-xl border border-pastel-grayBorder bg-white" />
+                <input id="evMultiStart" type="date" onchange="onMultiDayDateChange()" class="w-full px-2 py-1.5 rounded-xl border border-pastel-grayBorder bg-pastel-card" />
               </div>
               <div>
                 <label class="block font-semibold text-pastel-grayDark mb-1">종료 날짜</label>
-                <input id="evMultiEnd" type="date" onchange="onMultiDayDateChange()" class="w-full px-2 py-1.5 rounded-xl border border-pastel-grayBorder bg-white" />
+                <input id="evMultiEnd" type="date" onchange="onMultiDayDateChange()" class="w-full px-2 py-1.5 rounded-xl border border-pastel-grayBorder bg-pastel-card" />
               </div>
             </div>
             <p id="multiDayHint" class="text-[10px] font-semibold text-pastel-pinkText/90 leading-relaxed">시작 날짜의 시작 시각부터 종료 날짜의 종료 시각까지 이어져요. 중간 날은 종일로 연결됩니다.</p>
@@ -882,7 +961,7 @@
         <div class="grid grid-cols-2 gap-2 p-3 rounded-2xl bg-pastel-grayBg/60 border border-pastel-grayBorder">
           <div>
             <label class="block font-semibold text-pastel-grayDark mb-1">앞 이동 버퍼</label>
-            <select id="evBufBefore" class="w-full px-2.5 py-1.5 rounded-xl border border-pastel-grayBorder bg-white">
+            <select id="evBufBefore" class="w-full px-2.5 py-1.5 rounded-xl border border-pastel-grayBorder bg-pastel-card">
               <option value="0">없음 (0분)</option>
               <option value="0.5">30분</option>
               <option value="1">1시간</option>
@@ -890,7 +969,7 @@
           </div>
           <div>
             <label class="block font-semibold text-pastel-grayDark mb-1">뒤 이동 버퍼</label>
-            <select id="evBufAfter" class="w-full px-2.5 py-1.5 rounded-xl border border-pastel-grayBorder bg-white">
+            <select id="evBufAfter" class="w-full px-2.5 py-1.5 rounded-xl border border-pastel-grayBorder bg-pastel-card">
               <option value="0">없음 (0분)</option>
               <option value="0.5">30분</option>
               <option value="1">1시간</option>
@@ -902,7 +981,7 @@
         <div id="recurrenceBlock" class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-3 rounded-2xl bg-pastel-grayBg/60 border border-pastel-grayBorder">
           <div>
             <label class="block font-semibold text-pastel-grayDark mb-1">반복 주기</label>
-            <select id="evRecurrence" onchange="onRecurrenceChange()" class="w-full px-2 py-1.5 rounded-xl border border-pastel-grayBorder bg-white">
+            <select id="evRecurrence" onchange="onRecurrenceChange()" class="w-full px-2 py-1.5 rounded-xl border border-pastel-grayBorder bg-pastel-card">
               <option value="weekly">매주</option>
               <option value="biweekly">격주</option>
               <option value="once">1회성</option>
@@ -910,11 +989,11 @@
           </div>
           <div>
             <label id="evRecStartLabel" class="block font-semibold text-pastel-grayDark mb-1">시작 기준일</label>
-            <input id="evRecStart" type="date" onchange="onRecStartDateChange()" class="w-full px-2 py-1.5 rounded-xl border border-pastel-grayBorder bg-white" />
+            <input id="evRecStart" type="date" onchange="onRecStartDateChange()" class="w-full px-2 py-1.5 rounded-xl border border-pastel-grayBorder bg-pastel-card" />
           </div>
           <div>
             <label class="block font-semibold text-pastel-grayDark mb-1">종료일 (선택)</label>
-            <input id="evRecEnd" type="date" class="w-full px-2 py-1.5 rounded-xl border border-pastel-grayBorder bg-white" />
+            <input id="evRecEnd" type="date" class="w-full px-2 py-1.5 rounded-xl border border-pastel-grayBorder bg-pastel-card" />
           </div>
         </div>
 
@@ -927,7 +1006,7 @@
           <div id="schoolFieldsWrap" class="grid grid-cols-2 gap-2">
             <div>
               <label class="block text-[10px] text-pastel-grayMuted mb-1">이수 구분</label>
-              <select id="evCourseType" class="w-full px-2 py-1.5 rounded-xl border border-pastel-grayBorder bg-white">
+              <select id="evCourseType" class="w-full px-2 py-1.5 rounded-xl border border-pastel-grayBorder bg-pastel-card">
                 <option value="전공필수">전공필수</option>
                 <option value="전공선택">전공선택</option>
                 <option value="교양">교양</option>
@@ -935,7 +1014,7 @@
             </div>
             <div>
               <label class="block text-[10px] text-pastel-grayMuted mb-1">학점</label>
-              <input id="evCredits" type="number" min="0" max="6" value="3" class="w-full px-2 py-1.5 rounded-xl border border-pastel-grayBorder bg-white" />
+              <input id="evCredits" type="number" min="0" max="6" value="3" class="w-full px-2 py-1.5 rounded-xl border border-pastel-grayBorder bg-pastel-card" />
             </div>
           </div>
         </div>
@@ -952,7 +1031,7 @@
         </div>
 
         <div class="flex items-center justify-between pt-2">
-          <button id="btnDeleteEv" type="button" onclick="deleteEditingEvent()" class="hidden px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-bold">삭제</button>
+          <button id="btnDeleteEv" type="button" onclick="deleteEditingEvent()" class="hidden px-3.5 py-2 rounded-xl bg-pastel-dangerSoft hover:bg-pastel-dangerSoft text-pastel-dangerText font-bold">삭제</button>
           <div class="flex items-center gap-2 ml-auto">
             <button type="button" onclick="closeModalById('eventModal')" class="px-4 py-2 rounded-xl bg-pastel-grayBg text-pastel-grayDark font-semibold">취소</button>
             <button type="submit" class="px-5 py-2 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white font-bold shadow-sm">저장</button>
@@ -964,7 +1043,7 @@
 
   <!-- ==================== MODAL: QUICK SUMMARY POPUP ==================== -->
   <div id="quickSummaryModal" data-modal="true" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl border border-pastel-grayBorder shadow-xl w-full max-w-md p-5 space-y-3.5 fade-in">
+    <div class="bg-pastel-card rounded-3xl border border-pastel-grayBorder shadow-xl w-full max-w-md p-5 space-y-3.5 fade-in">
       <div class="flex items-start justify-between gap-2">
         <div>
           <span id="qsCatBadge" class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-pastel-pinkSoft text-pastel-pinkText mb-1"></span>
@@ -978,14 +1057,14 @@
 
       <div id="qsDetails" class="p-3 rounded-2xl bg-pastel-grayBg/60 border border-pastel-grayBorder text-xs space-y-1.5"></div>
 
-      <div id="qsRestoreBox" class="hidden p-2.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-2 text-xs">
-        <span class="text-amber-800 font-medium">이번 주만 임시 이동된 일정입니다.</span>
-        <button type="button" onclick="restoreThisWeekOverride()" class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-amber-800 font-bold shrink-0">원래 시간 복구</button>
+      <div id="qsRestoreBox" class="hidden p-2.5 rounded-xl bg-pastel-warnSoft border border-pastel-warnBorder flex items-center justify-between gap-2 text-xs">
+        <span class="text-pastel-warnText font-medium">이번 주만 임시 이동된 일정입니다.</span>
+        <button type="button" onclick="restoreThisWeekOverride()" class="px-2.5 py-1 rounded-lg bg-pastel-card border border-pastel-warnBorder text-pastel-warnText font-bold shrink-0">원래 시간 복구</button>
       </div>
 
       <!-- Start / Finish Check -->
       <div class="grid grid-cols-2 gap-2 text-xs">
-        <button id="qsStartBtn" type="button" onclick="toggleQuickStartCheck()" class="py-2 rounded-xl border border-pastel-grayBorder bg-white hover:bg-pastel-pinkSoft font-semibold text-pastel-grayDark">▶ 시작 체크</button>
+        <button id="qsStartBtn" type="button" onclick="toggleQuickStartCheck()" class="py-2 rounded-xl border border-pastel-grayBorder bg-pastel-card hover:bg-pastel-pinkSoft font-semibold text-pastel-grayDark">▶ 시작 체크</button>
         <button id="qsFinishBtn" type="button" onclick="toggleQuickFinishCheck()" class="py-2 rounded-xl border border-pastel-pink bg-pastel-pinkSoft hover:bg-pastel-pink font-bold text-pastel-pinkText">✔ 마무리 체크</button>
       </div>
 
@@ -993,7 +1072,7 @@
         <button id="qsDashboardBtn" type="button" onclick="openCourseDashboardFromQuick()" class="px-3.5 py-2 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white font-bold">자세히 보기 (대시보드)</button>
         <div class="flex items-center gap-1.5">
           <button type="button" onclick="editFromQuickSummary()" class="px-3 py-2 rounded-xl bg-pastel-grayBg hover:bg-pastel-pinkSoft text-pastel-grayDark font-semibold">수정</button>
-          <button type="button" onclick="deleteFromQuickSummary()" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-semibold">삭제</button>
+          <button type="button" onclick="deleteFromQuickSummary()" class="px-3 py-2 rounded-xl bg-pastel-dangerSoft hover:bg-pastel-dangerSoft text-pastel-dangerText font-semibold">삭제</button>
         </div>
       </div>
     </div>
@@ -1001,7 +1080,7 @@
 
   <!-- ==================== MODAL: COURSE MINI-DASHBOARD ==================== -->
   <div id="courseDashboardModal" data-modal="true" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl border border-pastel-grayBorder shadow-xl w-full max-w-xl max-h-[92vh] overflow-y-auto p-6 space-y-4 fade-in">
+    <div class="bg-pastel-card rounded-3xl border border-pastel-grayBorder shadow-xl w-full max-w-xl max-h-[92vh] overflow-y-auto p-6 space-y-4 fade-in">
       <div class="flex items-center justify-between">
         <div>
           <h3 id="cdTitle" class="font-bold text-base text-pastel-grayDark">과목 미니 대시보드</h3>
@@ -1018,19 +1097,19 @@
           <span class="font-bold text-pastel-grayDark">출결 관리</span>
           <div class="flex items-center gap-1.5 text-[11px]">
             <span class="text-pastel-grayMuted">F 경고 기준 결석:</span>
-            <input id="cdMaxAbsences" type="number" min="1" max="20" value="4" onchange="updateCourseMeta()" class="w-12 px-1.5 py-0.5 rounded-lg bg-white border border-pastel-grayBorder text-center font-bold" />
+            <input id="cdMaxAbsences" type="number" min="1" max="20" value="4" onchange="updateCourseMeta()" class="w-12 px-1.5 py-0.5 rounded-lg bg-pastel-card border border-pastel-grayBorder text-center font-bold" />
             <span class="text-pastel-grayMuted">회</span>
           </div>
         </div>
         <div class="grid grid-cols-2 gap-2">
-          <div class="p-2.5 rounded-xl bg-white border border-pastel-grayBorder flex items-center justify-between">
+          <div class="p-2.5 rounded-xl bg-pastel-card border border-pastel-grayBorder flex items-center justify-between">
             <span>결석 <strong id="cdAbsences" class="text-pastel-pinkText">0</strong>회</span>
             <div class="flex gap-1">
               <button type="button" onclick="adjustAttendance('absences', -1)" class="w-6 h-6 rounded-lg bg-pastel-grayBg font-bold">-</button>
               <button type="button" onclick="adjustAttendance('absences', 1)" class="w-6 h-6 rounded-lg bg-pastel-pinkSoft text-pastel-pinkText font-bold">+</button>
             </div>
           </div>
-          <div class="p-2.5 rounded-xl bg-white border border-pastel-grayBorder flex items-center justify-between">
+          <div class="p-2.5 rounded-xl bg-pastel-card border border-pastel-grayBorder flex items-center justify-between">
             <span>지각 <strong id="cdLates" class="text-pastel-grayDark">0</strong>회</span>
             <div class="flex gap-1">
               <button type="button" onclick="adjustAttendance('lates', -1)" class="w-6 h-6 rounded-lg bg-pastel-grayBg font-bold">-</button>
@@ -1038,16 +1117,16 @@
             </div>
           </div>
         </div>
-        <div id="cdFWarning" class="hidden p-2 rounded-xl bg-red-50 border border-red-200 text-red-600 font-bold text-[11px]"></div>
+        <div id="cdFWarning" class="hidden p-2 rounded-xl bg-pastel-dangerSoft border border-pastel-dangerBorder text-pastel-dangerText font-bold text-[11px]"></div>
       </div>
 
       <!-- Exam Info (Linked to Exam Mode) -->
       <div class="p-3.5 rounded-2xl bg-pastel-pinkSoft/40 border border-pastel-pink space-y-2 text-xs">
         <div class="font-bold text-pastel-pinkText">시험 정보 (시험모드 ON 시 시간표에 표시)</div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <input id="cdExamDate" type="date" onchange="updateCourseMeta()" class="px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
-          <input id="cdExamRoom" type="text" placeholder="시험장소" onchange="updateCourseMeta()" class="px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
-          <input id="cdExamScope" type="text" placeholder="시험범위 (예: 1~6장)" onchange="updateCourseMeta()" class="px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+          <input id="cdExamDate" type="date" onchange="updateCourseMeta()" class="px-2.5 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
+          <input id="cdExamRoom" type="text" placeholder="시험장소" onchange="updateCourseMeta()" class="px-2.5 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
+          <input id="cdExamScope" type="text" placeholder="시험범위 (예: 1~6장)" onchange="updateCourseMeta()" class="px-2.5 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
         </div>
       </div>
 
@@ -1072,7 +1151,7 @@
 
   <!-- ==================== MODAL: SMART SLOT FINDER ==================== -->
   <div id="smartModal" data-modal="true" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl border border-pastel-grayBorder shadow-xl w-full max-w-lg max-h-[92vh] overflow-y-auto p-6 space-y-4 fade-in">
+    <div class="bg-pastel-card rounded-3xl border border-pastel-grayBorder shadow-xl w-full max-w-lg max-h-[92vh] overflow-y-auto p-6 space-y-4 fade-in">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base text-pastel-grayDark flex items-center gap-1.5">
           <i data-lucide="sparkles" class="w-4 h-4 text-pastel-pinkText"></i>
@@ -1095,7 +1174,7 @@
           </div>
           <div>
             <label class="block font-semibold mb-1">회당 시간 (시간)</label>
-            <select id="smDuration" class="w-full px-3 py-2 rounded-xl border border-pastel-grayBorder bg-white">
+            <select id="smDuration" class="w-full px-3 py-2 rounded-xl border border-pastel-grayBorder bg-pastel-card">
               <option value="1">1시간</option>
               <option value="1.5">1시간 30분</option>
               <option value="2" selected>2시간</option>
@@ -1104,7 +1183,7 @@
           </div>
           <div>
             <label class="block font-semibold mb-1">선호 시간대</label>
-            <select id="smPref" class="w-full px-3 py-2 rounded-xl border border-pastel-grayBorder bg-white">
+            <select id="smPref" class="w-full px-3 py-2 rounded-xl border border-pastel-grayBorder bg-pastel-card">
               <option value="any">상관없음 (08~22시)</option>
               <option value="morning">오전 집중 (08~12시)</option>
               <option value="afternoon">오후 집중 (12~18시)</option>
@@ -1113,7 +1192,7 @@
           </div>
           <div>
             <label class="block font-semibold mb-1">카테고리</label>
-            <select id="smCategory" class="w-full px-3 py-2 rounded-xl border border-pastel-grayBorder bg-white">
+            <select id="smCategory" class="w-full px-3 py-2 rounded-xl border border-pastel-grayBorder bg-pastel-card">
               <option value="과외·알바·약속">과외·알바·약속</option>
               <option value="공부">공부</option>
               <option value="운동">운동</option>
@@ -1124,7 +1203,7 @@
           </div>
           <div>
             <label class="block font-semibold mb-1">앞/뒤 이동 버퍼</label>
-            <select id="smBuffer" class="w-full px-3 py-2 rounded-xl border border-pastel-grayBorder bg-white">
+            <select id="smBuffer" class="w-full px-3 py-2 rounded-xl border border-pastel-grayBorder bg-pastel-card">
               <option value="0">없음</option>
               <option value="0.5">각 30분</option>
             </select>
@@ -1147,7 +1226,7 @@
 
   <!-- ==================== MODAL: TUTORING QUIZ ==================== -->
   <div id="quizModal" data-modal="true" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl border border-pastel-grayBorder shadow-xl w-full max-w-lg max-h-[92vh] overflow-y-auto p-6 space-y-4 fade-in">
+    <div class="bg-pastel-card rounded-3xl border border-pastel-grayBorder shadow-xl w-full max-w-lg max-h-[92vh] overflow-y-auto p-6 space-y-4 fade-in">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base text-pastel-grayDark">과외 퀴즈 현황 연동</h3>
         <button type="button" onclick="closeModalById('quizModal')" aria-label="닫기" class="p-1.5 rounded-xl hover:bg-pastel-grayBg text-pastel-grayMuted">
@@ -1176,7 +1255,7 @@
 
   <!-- ==================== MODAL: WALLPAPER GENERATOR ==================== -->
   <div id="wallpaperModal" data-modal="true" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl border border-pastel-grayBorder shadow-xl w-full max-w-2xl max-h-[92vh] overflow-y-auto p-6 space-y-4 fade-in">
+    <div class="bg-pastel-card rounded-3xl border border-pastel-grayBorder shadow-xl w-full max-w-2xl max-h-[92vh] overflow-y-auto p-6 space-y-4 fade-in">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base text-pastel-grayDark">기기별 맞춤 배경화면 추출 (PNG)</h3>
         <button type="button" onclick="closeModalById('wallpaperModal')" aria-label="닫기" class="p-1.5 rounded-xl hover:bg-pastel-grayBg text-pastel-grayMuted">
@@ -1226,7 +1305,7 @@
 
   <!-- ==================== MODAL: CALENDAR (.ICS & WEBHOOK) ==================== -->
   <div id="calendarSyncModal" data-modal="true" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl border border-pastel-grayBorder shadow-xl w-full max-w-lg max-h-[92vh] overflow-y-auto p-6 space-y-4 fade-in">
+    <div class="bg-pastel-card rounded-3xl border border-pastel-grayBorder shadow-xl w-full max-w-lg max-h-[92vh] overflow-y-auto p-6 space-y-4 fade-in">
       <div class="flex items-center justify-between">
         <div>
           <h3 class="font-bold text-base text-pastel-grayDark">캘린더 연동 (.ics 표준 & Webhook 베타)</h3>
@@ -1252,9 +1331,9 @@
       <div class="p-3.5 rounded-2xl bg-pastel-grayBg/60 border border-pastel-grayBorder space-y-2.5 text-xs">
         <div class="font-bold text-pastel-grayDark">Google Apps Script 단방향 전송 (베타)</div>
         <p class="text-[11px] text-pastel-grayMuted">현재 플랜 일정을 JSON POST로 Webhook에 전송합니다. (양방향 자동 동기화가 아닌 단방향 전송 기능입니다.)</p>
-        <input id="webhookUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl bg-white border border-pastel-grayBorder" />
+        <input id="webhookUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
         <div class="flex justify-end gap-2">
-          <button type="button" onclick="saveCalendarSyncConfig()" class="px-3 py-1.5 rounded-xl bg-white border border-pastel-grayBorder font-semibold">URL 저장</button>
+          <button type="button" onclick="saveCalendarSyncConfig()" class="px-3 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder font-semibold">URL 저장</button>
           <button type="button" onclick="sendPlanToWebhook()" class="px-3.5 py-1.5 rounded-xl bg-pastel-pinkDeep text-white font-bold">Webhook으로 보내기</button>
         </div>
       </div>
@@ -1263,7 +1342,7 @@
 
   <!-- ==================== MODAL: EXPORT & BACKUP ==================== -->
   <div id="exportModal" data-modal="true" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl border border-pastel-grayBorder shadow-xl w-full max-w-md p-6 space-y-4 fade-in">
+    <div class="bg-pastel-card rounded-3xl border border-pastel-grayBorder shadow-xl w-full max-w-md p-6 space-y-4 fade-in">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base text-pastel-grayDark">PDF 출력 & JSON 백업/복원</h3>
         <button type="button" onclick="closeModalById('exportModal')" aria-label="닫기" class="p-1.5 rounded-xl hover:bg-pastel-grayBg text-pastel-grayMuted">
@@ -1282,13 +1361,13 @@
       <div class="space-y-2 text-xs pt-2 border-t border-pastel-grayBorder">
         <div class="font-bold text-pastel-grayDark">전체 데이터 백업/복원 (JSON)</div>
         <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="exportToJson()" class="py-2.5 rounded-xl bg-white hover:bg-pastel-grayBg border border-pastel-grayBorder font-bold">💾 JSON 백업</button>
-          <label class="py-2.5 rounded-xl bg-white hover:bg-pastel-grayBg border border-pastel-grayBorder font-bold text-center cursor-pointer">
+          <button type="button" onclick="exportToJson()" class="py-2.5 rounded-xl bg-pastel-card hover:bg-pastel-grayBg border border-pastel-grayBorder font-bold">💾 JSON 백업</button>
+          <label class="py-2.5 rounded-xl bg-pastel-card hover:bg-pastel-grayBg border border-pastel-grayBorder font-bold text-center cursor-pointer">
             📂 JSON 복원
             <input type="file" accept=".json,application/json" onchange="importFromJson(event)" class="hidden" />
           </label>
         </div>
-        <button id="btnRestoreAutoBackup" type="button" onclick="restoreAutoBackup()" class="hidden w-full py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-bold">
+        <button id="btnRestoreAutoBackup" type="button" onclick="restoreAutoBackup()" class="hidden w-full py-2 rounded-xl bg-pastel-warnSoft hover:bg-pastel-warnSoft border border-pastel-warnBorder text-pastel-warnText font-bold">
           ↩ 직전 자동 백업 복구하기
         </button>
       </div>
@@ -1297,7 +1376,7 @@
 
   <!-- ==================== MODAL: SNAPSHOT SHARE ==================== -->
   <div id="shareModal" data-modal="true" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl border border-pastel-grayBorder shadow-xl w-full max-w-md p-6 space-y-4 fade-in">
+    <div class="bg-pastel-card rounded-3xl border border-pastel-grayBorder shadow-xl w-full max-w-md p-6 space-y-4 fade-in">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base text-pastel-grayDark">스냅샷 링크 공유</h3>
         <button type="button" onclick="closeModalById('shareModal')" aria-label="닫기" class="p-1.5 rounded-xl hover:bg-pastel-grayBg text-pastel-grayMuted">
@@ -1325,7 +1404,7 @@
 
   <!-- ==================== MODAL: GOOGLE DRIVE AUTO SAVE (+ SUPABASE REALTIME) ==================== -->
   <div id="cloudSyncModal" data-modal="true" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl border border-pastel-grayBorder shadow-xl w-full max-w-lg max-h-[92vh] overflow-y-auto p-6 space-y-4 fade-in">
+    <div class="bg-pastel-card rounded-3xl border border-pastel-grayBorder shadow-xl w-full max-w-lg max-h-[92vh] overflow-y-auto p-6 space-y-4 fade-in">
       <div class="flex items-center justify-between">
         <div>
           <h3 class="font-bold text-base text-pastel-grayDark flex items-center gap-2">
@@ -1341,7 +1420,7 @@
 
       <!-- Sync provider tabs -->
       <div class="flex items-center gap-1 bg-pastel-grayBg p-1 rounded-xl border border-pastel-grayBorder">
-        <button id="syncTabBtn-drive" type="button" onclick="switchSyncTab('drive')" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-white text-pastel-pinkText shadow-sm">Google Drive (기본)</button>
+        <button id="syncTabBtn-drive" type="button" onclick="switchSyncTab('drive')" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-pastel-card text-pastel-pinkText shadow-sm">Google Drive (기본)</button>
         <button id="syncTabBtn-supabase" type="button" onclick="switchSyncTab('supabase')" class="flex-1 py-1.5 rounded-lg text-xs font-semibold text-pastel-grayMuted">Supabase 실시간 (고급)</button>
       </div>
 
@@ -1349,13 +1428,13 @@
       <div id="syncPane-drive" class="space-y-4">
         <div id="driveStatusCard" class="p-3.5 rounded-2xl bg-pastel-grayBg/70 border border-pastel-grayBorder flex items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-2 min-w-0">
-            <span id="driveStatusDot" class="w-2.5 h-2.5 rounded-full bg-gray-400 shrink-0"></span>
+            <span id="driveStatusDot" class="w-2.5 h-2.5 rounded-full bg-pastel-grayMuted shrink-0"></span>
             <div class="min-w-0">
               <div id="driveStatusLabel" class="font-bold text-pastel-grayDark">Google Drive 미연결 (로컬 저장 중)</div>
               <div id="driveStatusSub" class="text-[11px] text-pastel-grayMuted truncate">'Google로 로그인' 버튼을 누르면 바로 시작됩니다.</div>
             </div>
           </div>
-          <button id="btnDriveSyncNow" type="button" onclick="driveManualSync()" class="hidden px-3 py-1.5 rounded-xl bg-white border border-pastel-grayBorder hover:bg-pastel-pinkSoft text-pastel-grayDark font-semibold shrink-0">
+          <button id="btnDriveSyncNow" type="button" onclick="driveManualSync()" class="hidden px-3 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder hover:bg-pastel-pinkSoft text-pastel-grayDark font-semibold shrink-0">
             지금 동기화
           </button>
         </div>
@@ -1365,7 +1444,7 @@
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303C33.65 32.657 29.22 36 24 36c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>
             <span id="btnGoogleLoginLabel">Google로 로그인</span>
           </button>
-          <button id="btnDriveDisconnect" type="button" onclick="disconnectGoogleDrive()" class="hidden py-2.5 px-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-semibold border border-red-100">
+          <button id="btnDriveDisconnect" type="button" onclick="disconnectGoogleDrive()" class="hidden py-2.5 px-3 rounded-xl bg-pastel-dangerSoft hover:bg-pastel-dangerSoft text-pastel-dangerText font-semibold border border-pastel-dangerBorder">
             연결 해제
           </button>
         </div>
@@ -1384,11 +1463,11 @@
           <div class="mt-2.5 space-y-2 text-xs">
             <label for="googleClientIdInput" class="block font-semibold text-pastel-grayDark">Google OAuth 클라이언트 ID</label>
             <div class="flex gap-2">
-              <input id="googleClientIdInput" type="text" autocomplete="off" spellcheck="false" placeholder="1234567890-xxxxxxxxxxxxxxxx.apps.googleusercontent.com" oninput="onGoogleClientIdInput()" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-pastel-grayBorder focus:outline-none focus:border-pastel-pinkDeep font-mono text-[11px]" />
+              <input id="googleClientIdInput" type="text" autocomplete="off" spellcheck="false" placeholder="1234567890-xxxxxxxxxxxxxxxx.apps.googleusercontent.com" oninput="onGoogleClientIdInput()" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-pastel-card border border-pastel-grayBorder focus:outline-none focus:border-pastel-pinkDeep font-mono text-[11px]" />
               <button type="button" onclick="saveGoogleClientId(true)" class="px-3 py-2 rounded-xl bg-pastel-pinkSoft hover:bg-pastel-pink border border-pastel-pink text-pastel-pinkText font-bold shrink-0">저장</button>
             </div>
             <p class="text-[11px] text-pastel-grayMuted leading-relaxed">기본 Client ID가 앱에 내장돼 있어 보통은 바꿀 필요가 없어요. 비밀 키가 아니라 브라우저에 공개돼도 안전한 ID입니다.</p>
-            <button type="button" onclick="resetGoogleClientIdToDefault()" class="w-full py-2 rounded-xl bg-white hover:bg-pastel-pinkSoft border border-pastel-grayBorder font-semibold text-pastel-grayDark">기본 Client ID로 되돌리기</button>
+            <button type="button" onclick="resetGoogleClientIdToDefault()" class="w-full py-2 rounded-xl bg-pastel-card hover:bg-pastel-pinkSoft border border-pastel-grayBorder font-semibold text-pastel-grayDark">기본 Client ID로 되돌리기</button>
           </div>
         </details>
 
@@ -1402,8 +1481,8 @@
               <li><strong>API 및 서비스 → 사용자 인증 정보 → 사용자 인증 정보 만들기 → OAuth 클라이언트 ID</strong> → 애플리케이션 유형 <strong>웹 애플리케이션</strong></li>
               <li><strong>승인된 자바스크립트 원본</strong>에 아래 주소를 그대로 추가(끝에 <code>/</code> 없이):
                 <div class="mt-1 flex items-center gap-1.5">
-                  <code id="driveOriginValue" class="flex-1 px-2 py-1.5 rounded-lg bg-white border border-pastel-grayBorder font-mono text-[11px] text-pastel-grayDark break-all">https://hyeonjin653-boop.github.io</code>
-                  <button type="button" onclick="copyDriveOrigin()" class="px-2 py-1.5 rounded-lg bg-white border border-pastel-grayBorder hover:bg-pastel-pinkSoft font-bold shrink-0">복사</button>
+                  <code id="driveOriginValue" class="flex-1 px-2 py-1.5 rounded-lg bg-pastel-card border border-pastel-grayBorder font-mono text-[11px] text-pastel-grayDark break-all">https://hyeonjin653-boop.github.io</code>
+                  <button type="button" onclick="copyDriveOrigin()" class="px-2 py-1.5 rounded-lg bg-pastel-card border border-pastel-grayBorder hover:bg-pastel-pinkSoft font-bold shrink-0">복사</button>
                 </div>
               </li>
               <li><strong>만들기</strong> → 생성된 클라이언트 ID(<code class="font-mono">...apps.googleusercontent.com</code>)를 복사해 위 입력칸에 붙여넣고 <strong>저장</strong></li>
@@ -1418,21 +1497,21 @@
         <form onsubmit="connectCloudSync(event)" class="space-y-3 text-xs">
         <div>
         <label class="block font-semibold text-pastel-grayDark mb-1">Supabase Project URL *</label>
-        <input id="sbUrlInput" type="url" required placeholder="https://xxxxxxxxxxxx.supabase.co" class="w-full px-3 py-2 rounded-xl bg-white border border-pastel-grayBorder focus:outline-none focus:border-pastel-pinkDeep" />
+        <input id="sbUrlInput" type="url" required placeholder="https://xxxxxxxxxxxx.supabase.co" class="w-full px-3 py-2 rounded-xl bg-pastel-card border border-pastel-grayBorder focus:outline-none focus:border-pastel-pinkDeep" />
         </div>
         <div>
         <label class="block font-semibold text-pastel-grayDark mb-1">Supabase Anon Public Key *</label>
-        <input id="sbKeyInput" type="password" required placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full px-3 py-2 rounded-xl bg-white border border-pastel-grayBorder focus:outline-none focus:border-pastel-pinkDeep font-mono" />
+        <input id="sbKeyInput" type="password" required placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full px-3 py-2 rounded-xl bg-pastel-card border border-pastel-grayBorder focus:outline-none focus:border-pastel-pinkDeep font-mono" />
         </div>
         <div>
         <div class="flex items-center justify-between mb-1">
         <label class="font-semibold text-pastel-grayDark">동기화 방 코드 (최소 8자, 비밀번호처럼 관리) *</label>
         <button type="button" onclick="generateRandomRoomCode()" class="text-[11px] text-pastel-pinkText font-bold hover:underline">랜덤 생성</button>
         </div>
-        <input id="sbRoomInput" type="text" required minlength="8" placeholder="예: pastel-9k4m-x2p8-q7w3" class="w-full px-3 py-2 rounded-xl bg-white border border-pastel-grayBorder focus:outline-none focus:border-pastel-pinkDeep font-mono" />
+        <input id="sbRoomInput" type="text" required minlength="8" placeholder="예: pastel-9k4m-x2p8-q7w3" class="w-full px-3 py-2 rounded-xl bg-pastel-card border border-pastel-grayBorder focus:outline-none focus:border-pastel-pinkDeep font-mono" />
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-        <button id="btnDisconnectCloud" type="button" onclick="disconnectCloudSync()" class="hidden px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-semibold">
+        <button id="btnDisconnectCloud" type="button" onclick="disconnectCloudSync()" class="hidden px-3.5 py-2 rounded-xl bg-pastel-dangerSoft hover:bg-pastel-dangerSoft text-pastel-dangerText font-semibold">
         연결 해제
         </button>
         <button type="submit" class="ml-auto px-4 py-2 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white font-bold shadow-sm">
@@ -1448,7 +1527,7 @@
         <p class="text-[11px] text-pastel-grayMuted leading-relaxed">
         이 링크를 다른 기기에서 열어 수락하면 키를 다시 입력하지 않고 즉시 같은 방에 실시간 연결됩니다.
         </p>
-        <button type="button" onclick="copySyncInviteLink()" class="w-full py-2 rounded-xl bg-white hover:bg-pastel-pink border border-pastel-pink text-pastel-pinkText font-bold transition-colors">
+        <button type="button" onclick="copySyncInviteLink()" class="w-full py-2 rounded-xl bg-pastel-card hover:bg-pastel-pink border border-pastel-pink text-pastel-pinkText font-bold transition-colors">
         실시간 동기화 연결 링크 복사
         </button>
         </div>
@@ -1460,7 +1539,7 @@
         Supabase 대시보드 → <strong>SQL Editor</strong>에 아래 SQL을 붙여넣고 <strong>Run</strong>을 1회만 실행하세요.
         </p>
         <pre id="supabaseSqlPreview" class="p-2.5 rounded-xl bg-pastel-grayDark text-white/85 text-[10px] font-mono overflow-x-auto leading-relaxed"></pre>
-        <button type="button" onclick="copySupabaseSql()" class="px-3 py-1.5 rounded-lg bg-white border border-pastel-grayBorder hover:bg-pastel-pinkSoft text-pastel-grayDark font-bold text-[11px]">
+        <button type="button" onclick="copySupabaseSql()" class="px-3 py-1.5 rounded-lg bg-pastel-card border border-pastel-grayBorder hover:bg-pastel-pinkSoft text-pastel-grayDark font-bold text-[11px]">
         SQL 복사하기
         </button>
         </div>
@@ -1471,7 +1550,7 @@
 
   <!-- ==================== UTILITY MODAL ==================== -->
   <div id="utilityModal" data-modal="true" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl border border-pastel-grayBorder shadow-xl w-full max-w-md p-6 space-y-4 fade-in">
+    <div class="bg-pastel-card rounded-3xl border border-pastel-grayBorder shadow-xl w-full max-w-md p-6 space-y-4 fade-in">
       <div class="flex items-center justify-between">
         <h3 id="utilityModalTitle" class="font-bold text-base text-pastel-grayDark"></h3>
         <button type="button" onclick="closeModalById('utilityModal')" aria-label="닫기" class="p-1.5 rounded-xl hover:bg-pastel-grayBg text-pastel-grayMuted">
@@ -2613,18 +2692,18 @@ create policy "room_update_policy"
         if (!badge) return;
         const timeStr = this.lastSyncedAt ? ` · 마지막 동기화 ${this.formatTime(this.lastSyncedAt)}` : '';
         if (this.status === 'connected') {
-          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors shrink-0 cursor-pointer';
-          badgeDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse';
+          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-pastel-okSoft text-pastel-okText border border-pastel-okBorder hover:bg-pastel-okSoft transition-colors shrink-0 cursor-pointer';
+          badgeDot.className = 'w-1.5 h-1.5 rounded-full bg-pastel-okSoft0 animate-pulse';
           badgeText.textContent = '드라이브 동기화';
           headerSub.textContent = `Google Drive 자동 저장 연결됨 (${DRIVE_FILE_NAME})${timeStr}`;
         } else if (this.status === 'syncing' || this.status === 'connecting') {
-          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 shrink-0 cursor-pointer';
-          badgeDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500';
+          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-pastel-warnSoft text-pastel-warnText border border-pastel-warnBorder shrink-0 cursor-pointer';
+          badgeDot.className = 'w-1.5 h-1.5 rounded-full bg-pastel-warnSoft0';
           badgeText.textContent = this.status === 'connecting' ? 'Drive 연결 중...' : 'Drive 저장 중...';
           headerSub.textContent = this.statusSub || 'Google Drive와 동기화하는 중입니다...';
         } else if (this.status === 'error') {
-          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 shrink-0 cursor-pointer';
-          badgeDot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500';
+          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-pastel-dangerSoft text-pastel-dangerText border border-pastel-dangerBorder shrink-0 cursor-pointer';
+          badgeDot.className = 'w-1.5 h-1.5 rounded-full bg-pastel-dangerSoft0';
           badgeText.textContent = 'Drive 오류';
           headerSub.textContent = `Google Drive 동기화 오류 — ${this.statusSub || '다시 로그인해 주세요.'}`;
         } else {
@@ -2637,7 +2716,7 @@ create policy "room_update_policy"
       updateUI() {
         const dot = document.getElementById('driveStatusDot');
         if (dot) {
-          const dotClass = { connected: 'bg-emerald-500 animate-pulse', syncing: 'bg-amber-500', connecting: 'bg-amber-500', error: 'bg-rose-500' }[this.status] || 'bg-gray-400';
+          const dotClass = { connected: 'bg-pastel-okSoft0 animate-pulse', syncing: 'bg-pastel-warnSoft0', connecting: 'bg-pastel-warnSoft0', error: 'bg-pastel-dangerSoft0' }[this.status] || 'bg-pastel-grayMuted';
           dot.className = `w-2.5 h-2.5 rounded-full shrink-0 ${dotClass}`;
           const label = document.getElementById('driveStatusLabel');
           const sub = document.getElementById('driveStatusSub');
@@ -2826,19 +2905,19 @@ create policy "room_update_policy"
         // --- Supabase 탭(고급) 상태 카드 ---
         if (cardDot) {
           if (this.status === 'connected') {
-            cardDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0';
+            cardDot.className = 'w-2.5 h-2.5 rounded-full bg-pastel-okSoft0 animate-pulse shrink-0';
             cardLabel.textContent = `실시간 동기화 중 (방: ${roomLabel})`;
             cardSub.textContent = customSub || `변경 사항이 연결된 모든 기기에 자동 반영됩니다${timeStr}`;
           } else if (this.status === 'syncing' || this.status === 'connecting') {
-            cardDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0';
+            cardDot.className = 'w-2.5 h-2.5 rounded-full bg-pastel-warnSoft0 shrink-0';
             cardLabel.textContent = this.status === 'connecting' ? 'Supabase 방에 연결하는 중...' : '변경 사항 동기화 중...';
             cardSub.textContent = customSub || '잠시만 기다려 주세요.';
           } else if (this.status === 'offline') {
-            cardDot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0';
+            cardDot.className = 'w-2.5 h-2.5 rounded-full bg-pastel-dangerSoft0 shrink-0';
             cardLabel.textContent = '연결 끊김 / 오프라인 (로컬 저장 유지)';
             cardSub.textContent = customSub || '네트워크 또는 Supabase 프로젝트 상태를 확인해 주세요.';
           } else {
-            cardDot.className = 'w-2.5 h-2.5 rounded-full bg-gray-400 shrink-0';
+            cardDot.className = 'w-2.5 h-2.5 rounded-full bg-pastel-grayMuted shrink-0';
             cardLabel.textContent = '로컬 전용 모드 (미연결)';
             cardSub.textContent = customSub || '연결하면 폰·태블릿·PC와 실시간 자동 동기화됩니다.';
           }
@@ -2853,18 +2932,18 @@ create policy "room_update_policy"
           return;
         }
         if (this.status === 'connected') {
-          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors shrink-0 cursor-pointer';
-          badgeDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse';
+          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-pastel-okSoft text-pastel-okText border border-pastel-okBorder hover:bg-pastel-okSoft transition-colors shrink-0 cursor-pointer';
+          badgeDot.className = 'w-1.5 h-1.5 rounded-full bg-pastel-okSoft0 animate-pulse';
           badgeText.textContent = '실시간 동기화';
           headerSub.textContent = `Supabase 실시간 동기화 연결됨 (방: ${roomLabel}) · 폰/태블릿/PC 자동 반영`;
         } else if (this.status === 'syncing' || this.status === 'connecting') {
-          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 shrink-0 cursor-pointer';
-          badgeDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500';
+          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-pastel-warnSoft text-pastel-warnText border border-pastel-warnBorder shrink-0 cursor-pointer';
+          badgeDot.className = 'w-1.5 h-1.5 rounded-full bg-pastel-warnSoft0';
           badgeText.textContent = this.status === 'connecting' ? '연결 중...' : '동기화 중...';
           headerSub.textContent = 'Supabase 실시간 동기화 처리 중...';
         } else if (this.status === 'offline') {
-          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 shrink-0 cursor-pointer';
-          badgeDot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500';
+          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-pastel-dangerSoft text-pastel-dangerText border border-pastel-dangerBorder shrink-0 cursor-pointer';
+          badgeDot.className = 'w-1.5 h-1.5 rounded-full bg-pastel-dangerSoft0';
           badgeText.textContent = '오프라인 (로컬)';
           headerSub.textContent = '오프라인 상태 — 브라우저에 안전 저장 중 (온라인 복구 시 자동 동기화)';
         } else {
@@ -3307,7 +3386,7 @@ create policy "room_update_policy"
         const btn = document.getElementById(`viewFilter-${f}`);
         if (!btn) return;
         btn.className = state.viewFilter === f
-          ? 'px-2.5 py-1 rounded-lg font-bold bg-white text-pastel-pinkText shadow-sm'
+          ? 'px-2.5 py-1 rounded-lg font-bold bg-pastel-card text-pastel-pinkText shadow-sm'
           : 'px-2.5 py-1 rounded-lg font-medium text-pastel-grayMuted';
       });
     }
@@ -3360,10 +3439,10 @@ create policy "room_update_policy"
         const badge = getMultiDayBadgeText(seg);
         const range = getMultiDayRangeLabel(seg);
         const locHtml = seg.location
-          ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-white/90 border border-pastel-pink text-[10px] font-bold text-pastel-pinkText truncate max-w-[150px] sm:max-w-[220px]">📍 ${escapeHtml(seg.location)}</span>`
+          ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-pastel-card/90 border border-pastel-pink text-[10px] font-bold text-pastel-pinkText truncate max-w-[150px] sm:max-w-[220px]">📍 ${escapeHtml(seg.location)}</span>`
           : '';
         items.push(`
-          <button type="button" data-action="open-event" data-event-id="${escapeHtml(seg.id)}" class="inline-flex items-center gap-1 flex-wrap max-w-full px-2 py-1 rounded-xl bg-white/90 hover:bg-white border border-pastel-pink shadow-sm text-left transition-colors">
+          <button type="button" data-action="open-event" data-event-id="${escapeHtml(seg.id)}" class="inline-flex items-center gap-1 flex-wrap max-w-full px-2 py-1 rounded-xl bg-pastel-card/90 hover:bg-pastel-card border border-pastel-pink shadow-sm text-left transition-colors">
             <span class="font-extrabold text-pastel-pinkText whitespace-nowrap">🌙 ${escapeHtml(badge)}</span>
             <span class="font-semibold text-pastel-grayDark truncate max-w-[42vw] sm:max-w-[220px]">${escapeHtml(seg.title)}</span>
             <span class="text-[10px] text-pastel-grayMuted font-semibold whitespace-nowrap">${escapeHtml(range)}</span>
@@ -3389,7 +3468,7 @@ create policy "room_update_policy"
         const full = uiPrefs.hourRange === 'full';
         rangeBtn.textContent = full ? '⏱ 08~23시' : `⏱ 자동 ${pad2(VS)}~${pad2(VE)}시`;
         rangeBtn.className = full
-          ? 'px-2 py-1 rounded-xl bg-white border border-pastel-grayBorder text-[11px] font-medium text-pastel-grayMuted'
+          ? 'px-2 py-1 rounded-xl bg-pastel-card border border-pastel-grayBorder text-[11px] font-medium text-pastel-grayMuted'
           : 'px-2 py-1 rounded-xl bg-pastel-pinkSoft border border-pastel-pink text-[11px] font-bold text-pastel-pinkText';
         rangeBtn.classList.toggle('hidden', timetableLayout !== 'grid');
       }
@@ -3497,7 +3576,7 @@ create policy "room_update_policy"
           if (gap >= 1 && gap <= 3 && cur.end >= 10 && nxt.start <= 20) {
             const top = (cur.end - VS) * HH + 3;
             bodyHtml += `
-              <button type="button" data-action="open-gap" data-day="${d}" data-start="${cur.end}" data-end="${nxt.start}" class="absolute left-0.5 right-0.5 sm:left-1.5 sm:right-1.5 py-0.5 sm:py-1 px-1 sm:px-2 rounded-lg sm:rounded-xl bg-white/95 hover:bg-pastel-pinkSoft border border-pastel-pink text-[9px] sm:text-[10px] font-bold text-pastel-pinkText shadow-sm z-10 truncate text-center" style="top:${top}px">
+              <button type="button" data-action="open-gap" data-day="${d}" data-start="${cur.end}" data-end="${nxt.start}" class="absolute left-0.5 right-0.5 sm:left-1.5 sm:right-1.5 py-0.5 sm:py-1 px-1 sm:px-2 rounded-lg sm:rounded-xl bg-pastel-card/95 hover:bg-pastel-pinkSoft border border-pastel-pink text-[9px] sm:text-[10px] font-bold text-pastel-pinkText shadow-sm z-10 truncate text-center" style="top:${top}px">
                 <span class="sm:hidden">✨${gap}h</span>
                 <span class="hidden sm:inline">✨ ${gap}h 공강 추천</span>
               </button>`;
@@ -3544,8 +3623,8 @@ create policy "room_update_policy"
             const q = state.quizzes.find(item => item.student === ev.studentName);
             if (q) {
               quizBadgeHtml = q.pending
-                ? `<div class="mt-0.5 px-1 sm:px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[8px] sm:text-[9px] font-bold truncate">미제출 (${q.done}/${q.total})</div>`
-                : `<div class="mt-0.5 px-1 sm:px-1.5 py-0.5 rounded bg-white/80 text-pastel-pinkText text-[8px] sm:text-[9px] font-bold truncate">퀴즈 ${q.done}/${q.total}</div>`;
+                ? `<div class="mt-0.5 px-1 sm:px-1.5 py-0.5 rounded bg-pastel-dangerSoft text-pastel-dangerText text-[8px] sm:text-[9px] font-bold truncate">미제출 (${q.done}/${q.total})</div>`
+                : `<div class="mt-0.5 px-1 sm:px-1.5 py-0.5 rounded bg-pastel-card/80 text-pastel-pinkText text-[8px] sm:text-[9px] font-bold truncate">퀴즈 ${q.done}/${q.total}</div>`;
             }
           }
 
@@ -3563,10 +3642,10 @@ create policy "room_update_policy"
             ? `🌙 ${formatHour(ev.end)}까지`
             : `🌙 계속 → ${DAYS[(ev.day + 1) % 7]}`;
           const continueBottomHtml = continuesBottom
-            ? `<div class="absolute left-0 right-0 bottom-0 px-1 py-[1px] text-[8px] sm:text-[9px] font-extrabold leading-tight text-center bg-white/70 truncate">${continueBottomText}</div>`
+            ? `<div class="absolute left-0 right-0 bottom-0 px-1 py-[1px] text-[8px] sm:text-[9px] font-extrabold leading-tight text-center bg-pastel-card/70 truncate">${continueBottomText}</div>`
             : '';
           const locPillHtml = (ev.location && !examActive)
-            ? `<div class="mt-0.5 px-1 py-[1px] rounded-md bg-white/75 text-[8px] sm:text-[9px] font-bold leading-tight truncate">📍 ${escapeHtml(ev.location)}</div>`
+            ? `<div class="mt-0.5 px-1 py-[1px] rounded-md bg-pastel-card/75 text-[8px] sm:text-[9px] font-bold leading-tight truncate">📍 ${escapeHtml(ev.location)}</div>`
             : '';
           const timeSubHtml = (!ev.location && !isMultiSeg && height >= 44)
             ? `<div class="text-[10px] opacity-85 truncate leading-tight mt-0.5">${subLine}</div>`
@@ -3586,7 +3665,7 @@ create policy "room_update_policy"
               ${multiBadgeHtml}
               <div class="flex items-start justify-between gap-0.5">
                 <div class="min-w-0 flex items-start gap-1 flex-wrap">
-                  ${isTentative ? `<span class="shrink-0 px-1 py-[1px] rounded-md bg-white/85 border border-dashed text-[8px] font-extrabold leading-tight">예정</span>` : ''}
+                  ${isTentative ? `<span class="shrink-0 px-1 py-[1px] rounded-md bg-pastel-card/85 border border-dashed text-[8px] font-extrabold leading-tight">예정</span>` : ''}
                   <span class="ev-title font-bold text-[11px] leading-[1.25] ${height >= 70 ? 'line-clamp-3' : 'line-clamp-2'} ${isDone ? 'line-through' : ''}">${escapeHtml(ev.title)}</span>
                 </div>
                 <span class="hidden sm:inline text-[9px] shrink-0">${isTentative ? '⏳' : isMultiSeg ? '🌙' : (ev.isFixed ? '🔒' : '🔄')}${ev.isOverridden ? '⏱' : ''}</span>
@@ -3638,7 +3717,7 @@ create policy "room_update_policy"
             <div class="text-xs font-bold">${DAYS[d]}</div>
             <div class="text-[10px] ${isSel ? 'text-white/85' : 'text-pastel-grayMuted'}">${dt.getMonth() + 1}/${dt.getDate()}</div>
             <div class="mt-1 flex justify-center">
-              <span class="w-1.5 h-1.5 rounded-full ${cnt > 0 ? (isSel ? 'bg-white' : 'bg-pastel-pinkDeep') : 'bg-transparent'}"></span>
+              <span class="w-1.5 h-1.5 rounded-full ${cnt > 0 ? (isSel ? 'bg-pastel-card' : 'bg-pastel-pinkDeep') : 'bg-transparent'}"></span>
             </div>
           </button>`;
       }
@@ -3683,8 +3762,8 @@ create policy "room_update_policy"
             const q = state.quizzes.find(item => item.student === ev.studentName);
             if (q) {
               quizHtml = q.pending
-                ? `<div class="mt-1.5 inline-block px-2 py-0.5 rounded-lg bg-rose-100 text-rose-700 text-[10px] font-bold">미제출 알림 (${q.done}/${q.total})</div>`
-                : `<div class="mt-1.5 inline-block px-2 py-0.5 rounded-lg bg-white/80 text-pastel-pinkText text-[10px] font-bold">퀴즈 ${q.done}/${q.total} · 🔥${q.streak}일</div>`;
+                ? `<div class="mt-1.5 inline-block px-2 py-0.5 rounded-lg bg-pastel-dangerSoft text-pastel-dangerText text-[10px] font-bold">미제출 알림 (${q.done}/${q.total})</div>`
+                : `<div class="mt-1.5 inline-block px-2 py-0.5 rounded-lg bg-pastel-card/80 text-pastel-pinkText text-[10px] font-bold">퀴즈 ${q.done}/${q.total} · 🔥${q.streak}일</div>`;
             }
           }
 
@@ -3693,9 +3772,9 @@ create policy "room_update_policy"
               <div class="flex items-start justify-between gap-2">
                 <div data-action="open-event" data-event-id="${escapeHtml(ev.id)}" class="flex-1 min-w-0 cursor-pointer">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="px-2 py-0.5 rounded-lg bg-white/85 text-[10px] font-bold">${escapeHtml(timeBadgeText)}</span>
+                    <span class="px-2 py-0.5 rounded-lg bg-pastel-card/85 text-[10px] font-bold">${escapeHtml(timeBadgeText)}</span>
                     <span class="text-[10px] font-semibold opacity-80">${escapeHtml(ev.category)} ${isTentative ? '⏳ 예정' : isMultiSeg ? '🌙 연속' : (ev.isFixed ? '🔒' : '🔄')}</span>
-                    ${ev.isOverridden ? '<span class="text-[10px] font-bold text-amber-700">⏱임시이동</span>' : ''}
+                    ${ev.isOverridden ? '<span class="text-[10px] font-bold text-pastel-warnText">⏱임시이동</span>' : ''}
                   </div>
                   <div class="font-bold text-sm mt-1 ${isDone ? 'line-through' : ''}">${escapeHtml(ev.title)}</div>
                   ${multiInfo}
@@ -3704,10 +3783,10 @@ create policy "room_update_policy"
                   ${quizHtml}
                 </div>
                 <div class="flex flex-col gap-1.5 shrink-0">
-                  <button type="button" data-action="toggle-check" data-event-id="${escapeHtml(ev.id)}" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${isDone ? 'bg-pastel-pinkDeep text-white' : 'bg-white text-pastel-pinkText border border-pastel-pink'}">
+                  <button type="button" data-action="toggle-check" data-event-id="${escapeHtml(ev.id)}" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${isDone ? 'bg-pastel-pinkDeep text-white' : 'bg-pastel-card text-pastel-pinkText border border-pastel-pink'}">
                     ${isDone ? '✔ 완료' : '체크'}
                   </button>
-                  ${!isDone ? `<button type="button" data-action="snooze-event" data-event-id="${escapeHtml(ev.id)}" class="px-2.5 py-1 rounded-xl bg-white/80 text-pastel-grayDark text-[10px] font-semibold border border-pastel-grayBorder">미루기</button>` : ''}
+                  ${!isDone ? `<button type="button" data-action="snooze-event" data-event-id="${escapeHtml(ev.id)}" class="px-2.5 py-1 rounded-xl bg-pastel-card/80 text-pastel-grayDark text-[10px] font-semibold border border-pastel-grayBorder">미루기</button>` : ''}
                 </div>
               </div>
             </div>`;
@@ -3926,10 +4005,10 @@ create policy "room_update_policy"
         const moreHtml = moreCount > 0 ? `<div class="text-[9px] font-bold text-pastel-grayMuted pl-1">+${moreCount}개</div>` : '';
         const selected = selectedMonthDayYmd === ymd;
         cellsHtml += `
-          <div data-action="select-month-day" data-date="${ymd}" class="min-h-[82px] sm:min-h-[104px] p-1 sm:p-1.5 border-r border-b border-pastel-grayBorder cursor-pointer transition-colors ${inMonth ? 'bg-white hover:bg-pastel-pinkSoft/30' : 'bg-pastel-grayBg/40 text-pastel-grayMuted'} ${selected ? 'ring-2 ring-inset ring-pastel-pinkDeep bg-pastel-pinkSoft/30' : ''}">
+          <div data-action="select-month-day" data-date="${ymd}" class="min-h-[82px] sm:min-h-[104px] p-1 sm:p-1.5 border-r border-b border-pastel-grayBorder cursor-pointer transition-colors ${inMonth ? 'bg-pastel-card hover:bg-pastel-pinkSoft/30' : 'bg-pastel-grayBg/40 text-pastel-grayMuted'} ${selected ? 'ring-2 ring-inset ring-pastel-pinkDeep bg-pastel-pinkSoft/30' : ''}">
             <div class="flex items-center justify-between gap-1 mb-1">
-              <span class="text-[11px] sm:text-xs font-extrabold shrink-0 ${isToday ? 'inline-flex items-center justify-center w-5 h-5 rounded-full bg-pastel-pinkDeep text-white' : holiday ? 'text-[#A85B5B]' : isWeekend ? 'text-pastel-grayMuted' : 'text-pastel-grayDark'}">${dt.getDate()}</span>
-              ${holiday ? `<span class="text-[8px] sm:text-[9px] font-bold text-[#A85B5B] truncate">${escapeHtml(holiday)}</span>` : ''}
+              <span class="text-[11px] sm:text-xs font-extrabold shrink-0 ${isToday ? 'inline-flex items-center justify-center w-5 h-5 rounded-full bg-pastel-pinkDeep text-white' : holiday ? 'text-pastel-dangerText' : isWeekend ? 'text-pastel-grayMuted' : 'text-pastel-grayDark'}">${dt.getDate()}</span>
+              ${holiday ? `<span class="text-[8px] sm:text-[9px] font-bold text-pastel-dangerText truncate">${escapeHtml(holiday)}</span>` : ''}
             </div>
             <div class="space-y-[2px]">${chips}${moreHtml}</div>
           </div>`;
@@ -3961,7 +4040,7 @@ create policy "room_update_policy"
             <span class="min-w-0 flex-1">
               <span class="block text-xs font-bold ${isTent ? 'italic' : ''}">${escapeHtml(ev.title)}</span>
               <span class="mt-0.5 flex items-center gap-1 flex-wrap text-[10px] font-semibold opacity-90">
-                ${tags.map(t => `<span class="px-1.5 py-[1px] rounded-md bg-white/70 border border-dashed">${escapeHtml(t)}</span>`).join('')}
+                ${tags.map(t => `<span class="px-1.5 py-[1px] rounded-md bg-pastel-card/70 border border-dashed">${escapeHtml(t)}</span>`).join('')}
                 ${ev.location ? `<span class="truncate">📍 ${escapeHtml(ev.location)}</span>` : ''}
                 ${isMulti ? `<span class="truncate">📅 ${escapeHtml(getMultiDayRangeLabel(ev))}</span>` : ''}
               </span>
@@ -3970,7 +4049,7 @@ create policy "room_update_policy"
       }).join('') : `<div class="py-6 text-center text-xs text-pastel-grayMuted bg-pastel-grayBg/40 rounded-2xl border border-dashed border-pastel-grayBorder">이 날은 등록된 일정이 없어요.</div>`;
 
       sec.innerHTML = `
-        <div class="bg-white rounded-3xl border border-pastel-grayBorder shadow-sm p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2">
+        <div class="bg-pastel-card rounded-3xl border border-pastel-grayBorder shadow-sm p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-1.5">
             <button type="button" onclick="shiftMonth(-1)" aria-label="이전 달" class="p-1.5 rounded-xl bg-pastel-grayBg hover:bg-pastel-pinkSoft text-pastel-grayDark"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
             <div class="text-center px-1">
@@ -3988,14 +4067,14 @@ create policy "room_update_policy"
             <button type="button" onclick="openMonthDayAddModal('${selectedMonthDayYmd}')" class="px-2.5 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white text-[11px] font-bold">＋ 이 날 일정 추가</button>
           </div>
         </div>
-        <div class="bg-white rounded-3xl border border-pastel-grayBorder shadow-sm overflow-hidden">
+        <div class="bg-pastel-card rounded-3xl border border-pastel-grayBorder shadow-sm overflow-hidden">
           <div class="grid grid-cols-7 bg-pastel-grayBg/70 text-[10px] sm:text-[11px] font-bold text-pastel-grayDark border-b border-pastel-grayBorder">
             ${DAYS.map((d, i) => `<div class="py-1.5 text-center border-r last:border-r-0 border-pastel-grayBorder ${i >= 5 ? 'text-pastel-grayMuted' : ''}">${d}</div>`).join('')}
           </div>
           <div class="grid grid-cols-7">${cellsHtml}</div>
         </div>
         <p class="text-[10px] text-pastel-grayMuted px-1">💡 날짜 칸을 누르면 그날의 반복+비반복 전체 일정이 아래에 보여요. 칩을 누르면 바로 상세/수정할 수 있어요. 공휴일은 2025~2027년 기준이에요.</p>
-        <div class="bg-white rounded-3xl border border-pastel-grayBorder shadow-sm p-4 space-y-2.5">
+        <div class="bg-pastel-card rounded-3xl border border-pastel-grayBorder shadow-sm p-4 space-y-2.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <h3 class="text-sm font-bold text-pastel-grayDark">📅 ${escapeHtml(selTitle)} 일정 전체 (${selEvents.length}개)</h3>
             <div class="flex items-center gap-1.5">
@@ -4040,7 +4119,7 @@ create policy "room_update_policy"
               <span class="min-w-0 flex-1">
                 <span class="block text-[11px] font-bold truncate">${escapeHtml(title)}</span>
                 <span class="mt-0.5 flex items-center gap-1 flex-wrap text-[9px] font-semibold opacity-90">
-                  ${badges.map(b => `<span class="px-1 py-[1px] rounded bg-white/70 border border-dashed">${escapeHtml(b)}</span>`).join('')}
+                  ${badges.map(b => `<span class="px-1 py-[1px] rounded bg-pastel-card/70 border border-dashed">${escapeHtml(b)}</span>`).join('')}
                   ${isMulti ? `<span class="truncate">📅 ${escapeHtml(getMultiDayRangeLabel(ev))}</span>` : ''}
                   ${ev.location ? `<span class="truncate">📍 ${escapeHtml(ev.location)}</span>` : ''}
                 </span>
@@ -4052,19 +4131,19 @@ create policy "room_update_policy"
           const d = parseYMD(ymd);
           return {
             sortYmd: ymd,
-            html: `<div class="flex items-center gap-2 px-2 py-1 text-[10px] font-bold text-[#A85B5B]"><span class="whitespace-nowrap">${d.getMonth() + 1}/${d.getDate()}(${DAYS[(d.getDay() + 6) % 7]})</span><span class="truncate">공휴일 · ${escapeHtml(KR_HOLIDAYS[ymd])}</span></div>`
+            html: `<div class="flex items-center gap-2 px-2 py-1 text-[10px] font-bold text-pastel-dangerText"><span class="whitespace-nowrap">${d.getMonth() + 1}/${d.getDate()}(${DAYS[(d.getDay() + 6) % 7]})</span><span class="truncate">공휴일 · ${escapeHtml(KR_HOLIDAYS[ymd])}</span></div>`
           };
         });
         const allItems = [...eventItems, ...holidayItems].sort((a, b) => a.sortYmd.localeCompare(b.sortYmd));
         const isCurMonth = y === now.getFullYear() && m === now.getMonth();
         cards += `
-          <div class="bg-white rounded-2xl border ${isCurMonth ? 'border-pastel-pinkDeep ring-1 ring-pastel-pink' : 'border-pastel-grayBorder'} shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-pastel-card rounded-2xl border ${isCurMonth ? 'border-pastel-pinkDeep ring-1 ring-pastel-pink' : 'border-pastel-grayBorder'} shadow-sm overflow-hidden flex flex-col">
             <div class="px-3 py-2.5 border-b border-pastel-grayBorder bg-pastel-pinkSoft/40 flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <div class="text-sm font-extrabold text-pastel-grayDark">${m + 1}월${isCurMonth ? ' <span class="text-[9px] font-bold text-pastel-pinkText">이번 달</span>' : ''}</div>
                 <div class="text-[10px] text-pastel-grayMuted">일정 ${entries.length}개 · 공휴일 ${holidayKeys.length}일</div>
               </div>
-              <button type="button" onclick="openMonthFromYear(${y}, ${m})" class="px-2.5 py-1 rounded-lg bg-white hover:bg-pastel-pinkSoft border border-pastel-pink text-[10px] font-bold text-pastel-pinkText whitespace-nowrap shrink-0">월간 보기 →</button>
+              <button type="button" onclick="openMonthFromYear(${y}, ${m})" class="px-2.5 py-1 rounded-lg bg-pastel-card hover:bg-pastel-pinkSoft border border-pastel-pink text-[10px] font-bold text-pastel-pinkText whitespace-nowrap shrink-0">월간 보기 →</button>
             </div>
             <div class="p-2.5 space-y-1.5 flex-1">
               ${allItems.length ? allItems.map(it => it.html).join('') : `<div class="text-[10px] text-pastel-grayMuted text-center py-4">등록된 일정이 없어요</div>`}
@@ -4072,7 +4151,7 @@ create policy "room_update_policy"
           </div>`;
       }
       sec.innerHTML = `
-        <div class="bg-white rounded-3xl border border-pastel-grayBorder shadow-sm p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2">
+        <div class="bg-pastel-card rounded-3xl border border-pastel-grayBorder shadow-sm p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 flex-wrap">
             <button type="button" onclick="shiftYear(-1)" aria-label="이전 해" class="p-1.5 rounded-xl bg-pastel-grayBg hover:bg-pastel-pinkSoft text-pastel-grayDark"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
             <div class="text-center px-1">
@@ -4097,7 +4176,7 @@ create policy "room_update_policy"
     function renderEventColorPalette() {
       const wrap = document.getElementById('evColorPalette');
       if (!wrap) return;
-      const baseBtn = `<button type="button" onclick="selectEventColor('')" class="px-1.5 py-1.5 rounded-xl border text-[10px] font-bold ${editingColorKey === '' ? 'border-pastel-pinkDeep ring-2 ring-pastel-pink' : 'border-pastel-grayBorder'} bg-white text-pastel-grayDark">기본</button>`;
+      const baseBtn = `<button type="button" onclick="selectEventColor('')" class="px-1.5 py-1.5 rounded-xl border text-[10px] font-bold ${editingColorKey === '' ? 'border-pastel-pinkDeep ring-2 ring-pastel-pink' : 'border-pastel-grayBorder'} bg-pastel-card text-pastel-grayDark">기본</button>`;
       const swatches = Object.keys(EVENT_PASTEL_COLORS).map(key => {
         const c = EVENT_PASTEL_COLORS[key];
         const active = editingColorKey === key;
@@ -4239,7 +4318,7 @@ create policy "room_update_policy"
         const btn = document.getElementById(`chkFilter-${f}`);
         if (!btn) return;
         btn.className = checklistFilter === f
-          ? 'py-1 rounded-lg font-bold bg-white text-pastel-pinkText shadow-sm'
+          ? 'py-1 rounded-lg font-bold bg-pastel-card text-pastel-pinkText shadow-sm'
           : 'py-1 rounded-lg font-medium text-pastel-grayMuted';
       });
 
@@ -4275,7 +4354,7 @@ create policy "room_update_policy"
           : `<span class="text-[10px] font-bold text-pastel-pinkText mr-1">${DAYS[ev.day]} ${formatHour(ev.start)}</span>`;
         const locHtml = ev.location ? `<span class="text-[10px] text-pastel-grayMuted font-semibold ml-1">📍 ${escapeHtml(ev.location)}</span>` : '';
         return `
-          <div class="flex items-center gap-2 px-2.5 py-2.5 sm:py-2 rounded-xl border ${isMulti ? 'multi-day-block ' : ''}${isTentative ? 'tentative-block ' : ''}${isDone ? 'bg-pastel-grayBg/60 border-pastel-grayBorder opacity-70' : 'bg-white border-pastel-grayBorder hover:border-pastel-pink'} text-xs transition-colors">
+          <div class="flex items-center gap-2 px-2.5 py-2.5 sm:py-2 rounded-xl border ${isMulti ? 'multi-day-block ' : ''}${isTentative ? 'tentative-block ' : ''}${isDone ? 'bg-pastel-grayBg/60 border-pastel-grayBorder opacity-70' : 'bg-pastel-card border-pastel-grayBorder hover:border-pastel-pink'} text-xs transition-colors">
             <button type="button" data-action="toggle-check" data-event-id="${escapeHtml(ev.id)}" aria-label="${escapeHtml(ev.title)} 완료 체크" class="w-6 h-6 sm:w-4 sm:h-4 rounded-md border flex items-center justify-center shrink-0 ${isDone ? 'bg-pastel-pinkDeep border-pastel-pinkDeep text-white' : 'border-pastel-pinkMid bg-pastel-pinkSoft/40'}">
               ${isDone ? '✓' : ''}
             </button>
@@ -4322,7 +4401,7 @@ create policy "room_update_policy"
         '이번 주 체크 초기화',
         `<p><strong>${escapeHtml(getISOWeekLabel(currentWeekMonday))}</strong>의 모든 시작·완료 체크 기록을 초기화할까요?</p>`,
         `<button type="button" onclick="closeModalById('utilityModal')" class="px-4 py-2 rounded-xl bg-pastel-grayBg text-xs font-semibold">취소</button>
-         <button type="button" onclick="doResetWeekChecks()" class="px-4 py-2 rounded-xl bg-red-500 text-white text-xs font-bold">초기화</button>`
+         <button type="button" onclick="doResetWeekChecks()" class="px-4 py-2 rounded-xl bg-pastel-dangerSoft0 text-white text-xs font-bold">초기화</button>`
       );
     }
 
@@ -4485,23 +4564,23 @@ create policy "room_update_policy"
           recStart: toYMD(addDays(currentWeekMonday, Number(c.day))), recEnd: ''
         };
         const conflict = alreadyAdded ? null : findConflictingAcrossWeeks(testEv);
-        let badge = `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">반영 가능</span>`;
+        let badge = `<span class="px-2 py-0.5 rounded-full bg-pastel-okSoft text-pastel-okText text-[10px] font-bold">반영 가능</span>`;
         if (alreadyAdded) badge = `<span class="px-2 py-0.5 rounded-full bg-pastel-grayBg text-pastel-grayMuted text-[10px] font-bold">이미 반영됨</span>`;
-        else if (conflict) badge = `<span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[10px] font-bold">충돌: ${escapeHtml(conflict.event.title)}</span>`;
+        else if (conflict) badge = `<span class="px-2 py-0.5 rounded-full bg-pastel-dangerSoft text-pastel-dangerText text-[10px] font-bold">충돌: ${escapeHtml(conflict.event.title)}</span>`;
 
         return `
           <div class="p-3 rounded-2xl border border-pastel-grayBorder bg-pastel-grayBg/40 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <strong class="text-pastel-grayDark">${escapeHtml(c.title)}</strong>
-                <span class="text-[10px] px-1.5 py-0.5 rounded bg-white border border-pastel-grayBorder">${escapeHtml(c.courseType)} · ${Number(c.credits)}학점</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-pastel-card border border-pastel-grayBorder">${escapeHtml(c.courseType)} · ${Number(c.credits)}학점</span>
                 ${badge}
               </div>
               <div class="text-[11px] text-pastel-grayMuted mt-0.5">${DAYS[Number(c.day)]} ${formatHour(Number(c.start))}~${formatHour(Number(c.end))} ${c.location ? `· ${escapeHtml(c.location)}` : ''}</div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" data-action="apply-cand" data-cand-id="${escapeHtml(c.id)}" ${alreadyAdded || conflict ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl text-[11px] font-bold ${alreadyAdded || conflict ? 'bg-gray-200 text-gray-400 cursor-not-allowed' : 'bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white'}">시간표 반영</button>
-              <button type="button" data-action="del-cand" data-cand-id="${escapeHtml(c.id)}" class="px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder hover:text-red-500 text-[11px]">삭제</button>
+              <button type="button" data-action="apply-cand" data-cand-id="${escapeHtml(c.id)}" ${alreadyAdded || conflict ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl text-[11px] font-bold ${alreadyAdded || conflict ? 'bg-pastel-grayBg text-pastel-grayMuted cursor-not-allowed' : 'bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white'}">시간표 반영</button>
+              <button type="button" data-action="del-cand" data-cand-id="${escapeHtml(c.id)}" class="px-2 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder hover:text-pastel-danger text-[11px]">삭제</button>
             </div>
           </div>`;
       }).join('');
@@ -4615,8 +4694,8 @@ create policy "room_update_policy"
       const t = String(type || '');
       if (t.includes('전공필수')) return 'bg-pastel-pinkSoft text-pastel-pinkText border-pastel-pink';
       if (t.includes('전공')) return 'bg-pastel-pinkSoft text-pastel-pinkText border-pastel-pink';
-      if (t.includes('교양필수')) return 'bg-amber-50 text-amber-700 border-amber-200';
-      if (t.includes('교양')) return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      if (t.includes('교양필수')) return 'bg-pastel-warnSoft text-pastel-warnText border-pastel-warnBorder';
+      if (t.includes('교양')) return 'bg-pastel-okSoft text-pastel-okText border-pastel-okBorder';
       if (t.includes('학문')) return 'bg-sky-50 text-sky-700 border-sky-200';
       return 'bg-pastel-grayBg text-pastel-grayMuted border-pastel-grayBorder';
     }
@@ -4642,11 +4721,11 @@ create policy "room_update_policy"
       const g = normalizeGrade(grade);
       if (g === DEFAULT_GRADE) return 'bg-pastel-grayBg text-pastel-grayMuted border-dashed border-pastel-grayBorder';
       if (g === 'P' || g === 'NP') return 'bg-sky-50 text-sky-700 border-sky-200';
-      if (g === 'F') return 'bg-rose-50 text-rose-600 border-rose-200';
+      if (g === 'F') return 'bg-pastel-dangerSoft text-pastel-dangerText border-pastel-dangerBorder';
       const p = GRADE_POINTS[g];
-      if (p >= 4.0) return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      if (p >= 4.0) return 'bg-pastel-okSoft text-pastel-okText border-pastel-okBorder';
       if (p >= 3.0) return 'bg-pastel-pinkSoft text-pastel-pinkText border-pastel-pink';
-      return 'bg-amber-50 text-amber-700 border-amber-200';
+      return 'bg-pastel-warnSoft text-pastel-warnText border-pastel-warnBorder';
     }
 
     // 4.5 만점 평점 계산: 미공개·P·NP는 분모(산출 학점)에서 제외, F는 0점으로 포함
@@ -4731,10 +4810,10 @@ create policy "room_update_policy"
       if (sumEl) {
         sumEl.innerHTML = `
           <span class="px-2 py-0.5 rounded-full bg-pastel-pinkSoft text-pastel-pinkText border border-pastel-pink font-bold">${s.count}과목 · ${formatCredits(s.total)}학점</span>
-          <span class="px-2 py-0.5 rounded-full bg-white text-pastel-grayDark border border-pastel-pink font-bold">전체 평점 <strong class="text-pastel-pinkText">${formatGpa(gpa.gpa)}</strong>${gpa.hasGraded ? ` <span class="text-pastel-grayMuted font-normal">(산출 ${formatCredits(gpa.gradedCredits)}학점)</span>` : ''}</span>
-          <span class="px-2 py-0.5 rounded-full bg-white text-pastel-grayDark border border-pastel-grayBorder">전공 <strong>${formatCredits(s.major)}</strong></span>
-          <span class="px-2 py-0.5 rounded-full bg-white text-pastel-grayDark border border-pastel-grayBorder">교양 <strong>${formatCredits(s.gen)}</strong></span>
-          <span class="px-2 py-0.5 rounded-full bg-white text-pastel-grayMuted border border-pastel-grayBorder">기타(학문의기초·일반선택) <strong>${formatCredits(s.other)}</strong></span>
+          <span class="px-2 py-0.5 rounded-full bg-pastel-card text-pastel-grayDark border border-pastel-pink font-bold">전체 평점 <strong class="text-pastel-pinkText">${formatGpa(gpa.gpa)}</strong>${gpa.hasGraded ? ` <span class="text-pastel-grayMuted font-normal">(산출 ${formatCredits(gpa.gradedCredits)}학점)</span>` : ''}</span>
+          <span class="px-2 py-0.5 rounded-full bg-pastel-card text-pastel-grayDark border border-pastel-grayBorder">전공 <strong>${formatCredits(s.major)}</strong></span>
+          <span class="px-2 py-0.5 rounded-full bg-pastel-card text-pastel-grayDark border border-pastel-grayBorder">교양 <strong>${formatCredits(s.gen)}</strong></span>
+          <span class="px-2 py-0.5 rounded-full bg-pastel-card text-pastel-grayMuted border border-pastel-grayBorder">기타(학문의기초·일반선택) <strong>${formatCredits(s.other)}</strong></span>
           <span class="text-pastel-grayMuted ml-1">→ 시뮬레이터 입력값: 총 <strong>${formatCredits(g.earnedTotal)}</strong> · 전공 <strong>${formatCredits(g.earnedMajor)}</strong> · 교양 <strong>${formatCredits(g.earnedGen)}</strong></span>`;
       }
 
@@ -4765,7 +4844,7 @@ create policy "room_update_policy"
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="px-2 py-0.5 rounded-lg bg-pastel-pinkSoft text-pastel-pinkText border border-pastel-pink text-[11px] font-bold">${escapeHtml(formatTermLabel(key))}</span>
                 <span class="text-[11px] text-pastel-grayMuted">${items.length}과목 · ${formatCredits(semTotal)}학점</span>
-                <span class="px-2 py-0.5 rounded-full border text-[11px] font-semibold ${semGpa.gradedCredits ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-pastel-grayBg text-pastel-grayMuted border-dashed border-pastel-grayBorder'}" title="${escapeHtml(formatTermLabel(key))} 평점">평점 ${formatGpa(semGpa.gpa)}${semGpa.gradedCredits ? ` <span class="font-normal">(산출 ${formatCredits(semGpa.gradedCredits)}학점)</span>` : ''}</span>
+                <span class="px-2 py-0.5 rounded-full border text-[11px] font-semibold ${semGpa.gradedCredits ? 'bg-pastel-okSoft text-pastel-okText border-pastel-okBorder' : 'bg-pastel-grayBg text-pastel-grayMuted border-dashed border-pastel-grayBorder'}" title="${escapeHtml(formatTermLabel(key))} 평점">평점 ${formatGpa(semGpa.gpa)}${semGpa.gradedCredits ? ` <span class="font-normal">(산출 ${formatCredits(semGpa.gradedCredits)}학점)</span>` : ''}</span>
               </div>
             </div>
             <div class="space-y-1.5">${items.map(renderCompletedCourseRow).join('')}</div>
@@ -4777,15 +4856,15 @@ create policy "room_update_policy"
       if (editingCompletedId === c.id) {
         return `
           <form onsubmit="saveCompletedCourseEdit(event)" data-id="${escapeHtml(c.id)}" class="grid grid-cols-2 sm:grid-cols-12 gap-2 p-3 rounded-2xl border border-pastel-pinkDeep bg-pastel-pinkSoft/50 text-xs">
-            <input data-field="title" type="text" required value="${escapeHtml(c.title)}" aria-label="과목명" class="col-span-2 sm:col-span-3 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
-            <input data-field="semester" type="text" required list="semesterOptions" value="${escapeHtml(c.semester)}" aria-label="이수 학기" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
-            <select data-field="courseType" aria-label="이수 구분" class="col-span-1 sm:col-span-2 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder">${courseTypeOptionsHtml(c.courseType)}</select>
-            <input data-field="credits" type="number" min="0" max="12" step="0.5" value="${Number(c.credits) || 0}" aria-label="학점" class="col-span-1 sm:col-span-1 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
-            <select data-field="grade" aria-label="성적" class="col-span-1 sm:col-span-2 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder">${gradeOptionsHtml(c.grade)}</select>
-            <input data-field="note" type="text" value="${escapeHtml(c.note || '')}" placeholder="메모" aria-label="메모" class="col-span-2 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+            <input data-field="title" type="text" required value="${escapeHtml(c.title)}" aria-label="과목명" class="col-span-2 sm:col-span-3 min-w-0 px-2.5 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
+            <input data-field="semester" type="text" required list="semesterOptions" value="${escapeHtml(c.semester)}" aria-label="이수 학기" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
+            <select data-field="courseType" aria-label="이수 구분" class="col-span-1 sm:col-span-2 min-w-0 px-2 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder">${courseTypeOptionsHtml(c.courseType)}</select>
+            <input data-field="credits" type="number" min="0" max="12" step="0.5" value="${Number(c.credits) || 0}" aria-label="학점" class="col-span-1 sm:col-span-1 min-w-0 px-2 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
+            <select data-field="grade" aria-label="성적" class="col-span-1 sm:col-span-2 min-w-0 px-2 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder">${gradeOptionsHtml(c.grade)}</select>
+            <input data-field="note" type="text" value="${escapeHtml(c.note || '')}" placeholder="메모" aria-label="메모" class="col-span-2 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
             <div class="col-span-2 sm:col-span-2 sm:col-start-11 flex items-center gap-1.5">
               <button type="submit" class="flex-1 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white font-bold">저장</button>
-              <button type="button" onclick="cancelCompletedCourseEdit()" class="px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder font-semibold text-pastel-grayDark">취소</button>
+              <button type="button" onclick="cancelCompletedCourseEdit()" class="px-2.5 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder font-semibold text-pastel-grayDark">취소</button>
             </div>
           </form>`;
       }
@@ -4794,13 +4873,13 @@ create policy "room_update_policy"
           <div class="min-w-0 flex-1 flex items-center gap-1.5 flex-wrap">
             <strong class="text-pastel-grayDark ev-title">${escapeHtml(c.title)}</strong>
             <span class="px-1.5 py-0.5 rounded-md border text-[10px] font-bold ${courseTypeBadgeClass(c.courseType)}">${escapeHtml(c.courseType || '구분 없음')}</span>
-            <span class="px-1.5 py-0.5 rounded-md bg-white border border-pastel-grayBorder text-[10px] font-semibold text-pastel-grayDark">${formatCredits(c.credits)}학점</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-pastel-card border border-pastel-grayBorder text-[10px] font-semibold text-pastel-grayDark">${formatCredits(c.credits)}학점</span>
             ${c.note ? `<span class="text-[10px] text-pastel-grayMuted">${escapeHtml(c.note)}</span>` : ''}
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <select data-action="set-completed-grade" data-id="${escapeHtml(c.id)}" aria-label="${escapeHtml(c.title)} 성적" title="성적 바로 선택" class="px-2 py-1 rounded-xl border text-[11px] font-bold cursor-pointer ${gradeBadgeClass(c.grade)}">${gradeOptionsHtml(c.grade)}</select>
-            <button type="button" data-action="edit-completed" data-id="${escapeHtml(c.id)}" class="px-2.5 py-1 rounded-xl bg-white border border-pastel-grayBorder hover:bg-pastel-pinkSoft text-[11px] font-semibold text-pastel-grayDark">수정</button>
-            <button type="button" data-action="del-completed" data-id="${escapeHtml(c.id)}" class="px-2.5 py-1 rounded-xl bg-white border border-pastel-grayBorder hover:text-red-500 text-[11px]">삭제</button>
+            <button type="button" data-action="edit-completed" data-id="${escapeHtml(c.id)}" class="px-2.5 py-1 rounded-xl bg-pastel-card border border-pastel-grayBorder hover:bg-pastel-pinkSoft text-[11px] font-semibold text-pastel-grayDark">수정</button>
+            <button type="button" data-action="del-completed" data-id="${escapeHtml(c.id)}" class="px-2.5 py-1 rounded-xl bg-pastel-card border border-pastel-grayBorder hover:text-pastel-danger text-[11px]">삭제</button>
           </div>
         </div>`;
     }
@@ -4921,7 +5000,7 @@ create policy "room_update_policy"
       if (sumEl) {
         sumEl.innerHTML = `
           <span class="px-2 py-0.5 rounded-full bg-pastel-pinkSoft text-pastel-pinkText border border-pastel-pink font-bold">남은 ${s.activeCount}과목 · ${formatCredits(s.activeCredits)}학점</span>
-          ${s.doneCount ? `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">이수 완료 ${s.doneCount}과목</span>` : ''}`;
+          ${s.doneCount ? `<span class="px-2 py-0.5 rounded-full bg-pastel-okSoft text-pastel-okText border border-pastel-okBorder font-semibold">이수 완료 ${s.doneCount}과목</span>` : ''}`;
       }
 
       if (!list.length) {
@@ -4962,14 +5041,14 @@ create policy "room_update_policy"
       if (editingRequiredId === r.id) {
         return `
           <form onsubmit="saveRequiredCourseEdit(event)" data-id="${escapeHtml(r.id)}" class="grid grid-cols-2 sm:grid-cols-12 gap-2 p-3 rounded-2xl border border-pastel-pinkDeep bg-pastel-pinkSoft/50 text-xs">
-            <input data-field="title" type="text" required value="${escapeHtml(r.title)}" aria-label="과목명" class="col-span-2 sm:col-span-3 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
-            <select data-field="courseType" aria-label="이수 구분" class="col-span-1 sm:col-span-2 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder">${courseTypeOptionsHtml(r.courseType)}</select>
-            <input data-field="credits" type="number" min="0" max="12" step="0.5" value="${Number(r.credits) || 0}" aria-label="학점" class="col-span-1 sm:col-span-1 min-w-0 px-2 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
-            <input data-field="recommendedTerm" type="text" list="recommendedTermOptions" value="${escapeHtml(r.recommendedTerm || '')}" placeholder="권장 시기 (예: 2-1)" aria-label="권장 수강 시기" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
-            <input data-field="note" type="text" value="${escapeHtml(r.note || '')}" placeholder="메모" aria-label="메모" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder" />
+            <input data-field="title" type="text" required value="${escapeHtml(r.title)}" aria-label="과목명" class="col-span-2 sm:col-span-3 min-w-0 px-2.5 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
+            <select data-field="courseType" aria-label="이수 구분" class="col-span-1 sm:col-span-2 min-w-0 px-2 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder">${courseTypeOptionsHtml(r.courseType)}</select>
+            <input data-field="credits" type="number" min="0" max="12" step="0.5" value="${Number(r.credits) || 0}" aria-label="학점" class="col-span-1 sm:col-span-1 min-w-0 px-2 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
+            <input data-field="recommendedTerm" type="text" list="recommendedTermOptions" value="${escapeHtml(r.recommendedTerm || '')}" placeholder="권장 시기 (예: 2-1)" aria-label="권장 수강 시기" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
+            <input data-field="note" type="text" value="${escapeHtml(r.note || '')}" placeholder="메모" aria-label="메모" class="col-span-1 sm:col-span-2 min-w-0 px-2.5 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder" />
             <div class="col-span-2 sm:col-span-2 flex items-center gap-1.5">
               <button type="submit" class="flex-1 py-1.5 rounded-xl bg-pastel-pinkDeep hover:bg-pastel-pinkDeepHover text-white font-bold">저장</button>
-              <button type="button" onclick="cancelRequiredCourseEdit()" class="px-2.5 py-1.5 rounded-xl bg-white border border-pastel-grayBorder font-semibold text-pastel-grayDark">취소</button>
+              <button type="button" onclick="cancelRequiredCourseEdit()" class="px-2.5 py-1.5 rounded-xl bg-pastel-card border border-pastel-grayBorder font-semibold text-pastel-grayDark">취소</button>
             </div>
           </form>`;
       }
@@ -4977,19 +5056,19 @@ create policy "room_update_policy"
       return `
         <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-2xl border ${done ? 'border-pastel-grayBorder bg-pastel-grayBg/60' : 'border-pastel-pink bg-pastel-pinkSoft/30'} text-xs">
           <div class="min-w-0 flex-1 flex items-center gap-1.5 flex-wrap">
-            <button type="button" data-action="toggle-req-done" data-id="${escapeHtml(r.id)}" aria-label="${done ? '이수 완료 해제' : '이수 완료 체크'}" aria-pressed="${done ? 'true' : 'false'}" title="${done ? '이수 완료 해제' : '이수 완료로 표시'}" class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 text-[11px] font-bold ${done ? 'bg-pastel-pinkDeep border-pastel-pinkDeep text-white' : 'border-pastel-pinkMid bg-white text-transparent hover:text-pastel-pinkMid'}">✓</button>
+            <button type="button" data-action="toggle-req-done" data-id="${escapeHtml(r.id)}" aria-label="${done ? '이수 완료 해제' : '이수 완료 체크'}" aria-pressed="${done ? 'true' : 'false'}" title="${done ? '이수 완료 해제' : '이수 완료로 표시'}" class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 text-[11px] font-bold ${done ? 'bg-pastel-pinkDeep border-pastel-pinkDeep text-white' : 'border-pastel-pinkMid bg-pastel-card text-transparent hover:text-pastel-pinkMid'}">✓</button>
             <strong class="${done ? 'line-through text-pastel-grayMuted' : 'text-pastel-grayDark'} ev-title">${escapeHtml(r.title)}</strong>
             <span class="px-1.5 py-0.5 rounded-md border text-[10px] font-bold ${courseTypeBadgeClass(r.courseType)}">${escapeHtml(r.courseType || '구분 없음')}</span>
-            <span class="px-1.5 py-0.5 rounded-md bg-white border border-pastel-grayBorder text-[10px] font-semibold text-pastel-grayDark">${formatCredits(r.credits)}학점</span>
-            ${r.recommendedTerm ? `<span class="px-1.5 py-0.5 rounded-md bg-white border border-pastel-pink text-pastel-pinkText text-[10px] font-semibold">권장 ${escapeHtml(r.recommendedTerm)}</span>` : ''}
-            ${done ? '<span class="px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">이수 완료</span>' : ''}
+            <span class="px-1.5 py-0.5 rounded-md bg-pastel-card border border-pastel-grayBorder text-[10px] font-semibold text-pastel-grayDark">${formatCredits(r.credits)}학점</span>
+            ${r.recommendedTerm ? `<span class="px-1.5 py-0.5 rounded-md bg-pastel-card border border-pastel-pink text-pastel-pinkText text-[10px] font-semibold">권장 ${escapeHtml(r.recommendedTerm)}</span>` : ''}
+            ${done ? '<span class="px-1.5 py-0.5 rounded-md bg-pastel-okSoft text-pastel-okText border border-pastel-okBorder text-[10px] font-bold">이수 완료</span>' : ''}
             ${r.note ? `<span class="text-[10px] text-pastel-grayMuted">${escapeHtml(r.note)}</span>` : ''}
           </div>
           <div class="flex items-center gap-1 shrink-0 flex-wrap justify-end">
             <button type="button" data-action="move-req-to-completed" data-id="${escapeHtml(r.id)}" title="이미 들은 과목(기이수)으로 옮기기" class="px-2.5 py-1 rounded-xl bg-pastel-pinkSoft border border-pastel-pink hover:bg-pastel-pink text-[11px] font-bold text-pastel-pinkText">기이수로</button>
-            <button type="button" data-action="send-req-to-candidate" data-id="${escapeHtml(r.id)}" title="수강신청 후보 과목 폼에 과목명·구분·학점을 채우기" class="px-2.5 py-1 rounded-xl bg-white border border-pastel-grayBorder hover:bg-pastel-pinkSoft text-[11px] font-semibold text-pastel-grayDark">수강 후보로</button>
-            <button type="button" data-action="edit-req" data-id="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-xl bg-white border border-pastel-grayBorder hover:bg-pastel-pinkSoft text-[11px] font-semibold text-pastel-grayDark">수정</button>
-            <button type="button" data-action="del-req" data-id="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-xl bg-white border border-pastel-grayBorder hover:text-red-500 text-[11px]">삭제</button>
+            <button type="button" data-action="send-req-to-candidate" data-id="${escapeHtml(r.id)}" title="수강신청 후보 과목 폼에 과목명·구분·학점을 채우기" class="px-2.5 py-1 rounded-xl bg-pastel-card border border-pastel-grayBorder hover:bg-pastel-pinkSoft text-[11px] font-semibold text-pastel-grayDark">수강 후보로</button>
+            <button type="button" data-action="edit-req" data-id="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-xl bg-pastel-card border border-pastel-grayBorder hover:bg-pastel-pinkSoft text-[11px] font-semibold text-pastel-grayDark">수정</button>
+            <button type="button" data-action="del-req" data-id="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-xl bg-pastel-card border border-pastel-grayBorder hover:text-pastel-danger text-[11px]">삭제</button>
           </div>
         </div>`;
     }
@@ -5078,7 +5157,7 @@ create policy "room_update_policy"
         `<div class="space-y-2.5 leading-relaxed">
           <p><strong>${escapeHtml(r.title)}</strong> <span class="text-pastel-grayMuted">(${escapeHtml(r.courseType)} · ${formatCredits(r.credits)}학점)</span>을(를) <strong>이미 들은 과목</strong> 목록에 추가합니다. 남은 필수 목록에서는 빠져요.</p>
           <label for="moveReqSemester" class="block font-semibold text-pastel-grayDark">이수 학기</label>
-          <input id="moveReqSemester" type="text" list="semesterOptions" value="${escapeHtml(suggested)}" placeholder="예: 2027-1" class="w-full px-3 py-2 rounded-xl bg-white border border-pastel-grayBorder focus:outline-none focus:border-pastel-pinkDeep" />
+          <input id="moveReqSemester" type="text" list="semesterOptions" value="${escapeHtml(suggested)}" placeholder="예: 2027-1" class="w-full px-3 py-2 rounded-xl bg-pastel-card border border-pastel-grayBorder focus:outline-none focus:border-pastel-pinkDeep" />
           <p class="text-[11px] text-pastel-grayMuted">학기는 나중에 '이미 들은 과목' 목록의 [수정]에서 바꿀 수 있어요.</p>
         </div>`,
         `<button type="button" onclick="cancelMoveRequiredToCompleted()" class="px-4 py-2 rounded-xl bg-pastel-grayBg text-xs font-semibold">취소</button>
@@ -5264,10 +5343,10 @@ create policy "room_update_policy"
       editingFixedFlag = Boolean(flag);
       document.getElementById('btnFixedTrue').className = editingFixedFlag
         ? 'py-2 rounded-xl border font-bold bg-pastel-pinkSoft border-pastel-pinkDeep text-pastel-pinkText'
-        : 'py-2 rounded-xl border font-semibold bg-white border-pastel-grayBorder text-pastel-grayMuted';
+        : 'py-2 rounded-xl border font-semibold bg-pastel-card border-pastel-grayBorder text-pastel-grayMuted';
       document.getElementById('btnFixedFalse').className = !editingFixedFlag
         ? 'py-2 rounded-xl border font-bold bg-pastel-pinkSoft border-pastel-pinkDeep text-pastel-pinkText'
-        : 'py-2 rounded-xl border font-semibold bg-white border-pastel-grayBorder text-pastel-grayMuted';
+        : 'py-2 rounded-xl border font-semibold bg-pastel-card border-pastel-grayBorder text-pastel-grayMuted';
     }
 
     function onCategoryChange() {
@@ -5572,7 +5651,7 @@ create policy "room_update_policy"
           </label>
           <div class="flex items-center gap-1.5 shrink-0">
             ${t.due ? `<span class="text-[10px] font-bold text-pastel-pinkText">${escapeHtml(calcDDay(t.due))}</span>` : ''}
-            <button type="button" data-action="del-course-task" data-task-id="${escapeHtml(t.id)}" class="text-pastel-grayMuted hover:text-red-500">✕</button>
+            <button type="button" data-action="del-course-task" data-task-id="${escapeHtml(t.id)}" class="text-pastel-grayMuted hover:text-pastel-danger">✕</button>
           </div>
         </div>`).join('');
     }
@@ -5687,7 +5766,7 @@ create policy "room_update_policy"
 
       if (slotsByDay.length < freq) {
         document.getElementById('smartResultsBox').innerHTML = `
-          <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 font-semibold">
+          <div class="p-3 rounded-2xl bg-pastel-dangerSoft border border-pastel-dangerBorder text-pastel-dangerText font-semibold">
             조건에 맞는 빈 요일이 ${slotsByDay.length}개뿐이라 주 ${freq}회 배치가 어렵습니다. 시간대나 회당 시간을 조정해 보세요.
           </div>`;
         return;
@@ -5811,10 +5890,10 @@ create policy "room_update_policy"
       const btn = document.getElementById('examModeBtn');
       const lbl = document.getElementById('examModeLabel');
       if (state.examMode) {
-        btn.className = 'p-2 sm:px-3 sm:py-2 rounded-xl bg-rose-500 text-white border border-rose-500 text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors';
+        btn.className = 'p-2 sm:px-3 sm:py-2 rounded-xl bg-pastel-dangerSoft0 text-white border border-pastel-danger text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors';
         lbl.textContent = '시험모드 ON';
       } else {
-        btn.className = 'p-2 sm:px-3 sm:py-2 rounded-xl bg-white hover:bg-pastel-grayBg text-pastel-grayDark border border-pastel-grayBorder text-xs font-semibold flex items-center gap-1.5 transition-colors';
+        btn.className = 'p-2 sm:px-3 sm:py-2 rounded-xl bg-pastel-card hover:bg-pastel-grayBg text-pastel-grayDark border border-pastel-grayBorder text-xs font-semibold flex items-center gap-1.5 transition-colors';
         lbl.textContent = '시험모드 OFF';
       }
     }
@@ -6057,7 +6136,7 @@ create policy "room_update_policy"
         const last = i === state.plans.length - 1;
         const active = p.id === state.activePlanId;
         return `
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${active ? 'bg-pastel-pinkSoft/70 border-pastel-pink' : 'bg-white border-pastel-grayBorder'}">
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${active ? 'bg-pastel-pinkSoft/70 border-pastel-pink' : 'bg-pastel-card border-pastel-grayBorder'}">
             <div class="min-w-0 flex items-center gap-2">
               <span class="w-5 h-5 rounded-full bg-pastel-pinkSoft text-pastel-pinkText text-[10px] font-bold flex items-center justify-center shrink-0">${i + 1}</span>
               <div class="min-w-0">
@@ -6066,8 +6145,8 @@ create policy "room_update_policy"
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="movePlanFromOrderModal('${escapeHtml(p.id)}', -1)" ${first ? 'disabled aria-disabled="true"' : ''} aria-label="${escapeHtml(p.name)} 왼쪽으로 이동" class="px-3 py-1.5 rounded-lg border text-[11px] font-bold ${first ? 'bg-gray-100 border-gray-200 text-gray-300 cursor-not-allowed' : 'bg-white border-pastel-grayBorder hover:bg-pastel-pinkSoft text-pastel-grayDark'}">◀ 왼쪽</button>
-              <button type="button" onclick="movePlanFromOrderModal('${escapeHtml(p.id)}', 1)" ${last ? 'disabled aria-disabled="true"' : ''} aria-label="${escapeHtml(p.name)} 오른쪽으로 이동" class="px-3 py-1.5 rounded-lg border text-[11px] font-bold ${last ? 'bg-gray-100 border-gray-200 text-gray-300 cursor-not-allowed' : 'bg-white border-pastel-grayBorder hover:bg-pastel-pinkSoft text-pastel-grayDark'}">오른쪽 ▶</button>
+              <button type="button" onclick="movePlanFromOrderModal('${escapeHtml(p.id)}', -1)" ${first ? 'disabled aria-disabled="true"' : ''} aria-label="${escapeHtml(p.name)} 왼쪽으로 이동" class="px-3 py-1.5 rounded-lg border text-[11px] font-bold ${first ? 'bg-pastel-grayBg border-pastel-grayBorder text-pastel-grayMuted opacity-60 cursor-not-allowed' : 'bg-pastel-card border-pastel-grayBorder hover:bg-pastel-pinkSoft text-pastel-grayDark'}">◀ 왼쪽</button>
+              <button type="button" onclick="movePlanFromOrderModal('${escapeHtml(p.id)}', 1)" ${last ? 'disabled aria-disabled="true"' : ''} aria-label="${escapeHtml(p.name)} 오른쪽으로 이동" class="px-3 py-1.5 rounded-lg border text-[11px] font-bold ${last ? 'bg-pastel-grayBg border-pastel-grayBorder text-pastel-grayMuted opacity-60 cursor-not-allowed' : 'bg-pastel-card border-pastel-grayBorder hover:bg-pastel-pinkSoft text-pastel-grayDark'}">오른쪽 ▶</button>
             </div>
           </div>`;
       }).join('');
@@ -6098,8 +6177,8 @@ create policy "room_update_policy"
           <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-pastel-grayBg/70 border border-pastel-grayBorder">
             <span class="text-pastel-grayMuted">탭 순서 (${idx + 1} / ${state.plans.length})</span>
             <div class="flex items-center gap-1.5">
-              <button type="button" onclick="movePlanFromModal('${escapeHtml(planId)}', -1)" ${canLeft ? '' : 'disabled'} class="px-2.5 py-1.5 rounded-lg border ${canLeft ? 'bg-white border-pastel-grayBorder hover:bg-pastel-pinkSoft text-pastel-grayDark' : 'bg-gray-100 border-gray-200 text-gray-300 cursor-not-allowed'} font-semibold">◀ 왼쪽으로</button>
-              <button type="button" onclick="movePlanFromModal('${escapeHtml(planId)}', 1)" ${canRight ? '' : 'disabled'} class="px-2.5 py-1.5 rounded-lg border ${canRight ? 'bg-white border-pastel-grayBorder hover:bg-pastel-pinkSoft text-pastel-grayDark' : 'bg-gray-100 border-gray-200 text-gray-300 cursor-not-allowed'} font-semibold">오른쪽으로 ▶</button>
+              <button type="button" onclick="movePlanFromModal('${escapeHtml(planId)}', -1)" ${canLeft ? '' : 'disabled'} class="px-2.5 py-1.5 rounded-lg border ${canLeft ? 'bg-pastel-card border-pastel-grayBorder hover:bg-pastel-pinkSoft text-pastel-grayDark' : 'bg-pastel-grayBg border-pastel-grayBorder text-pastel-grayMuted opacity-60 cursor-not-allowed'} font-semibold">◀ 왼쪽으로</button>
+              <button type="button" onclick="movePlanFromModal('${escapeHtml(planId)}', 1)" ${canRight ? '' : 'disabled'} class="px-2.5 py-1.5 rounded-lg border ${canRight ? 'bg-pastel-card border-pastel-grayBorder hover:bg-pastel-pinkSoft text-pastel-grayDark' : 'bg-pastel-grayBg border-pastel-grayBorder text-pastel-grayMuted opacity-60 cursor-not-allowed'} font-semibold">오른쪽으로 ▶</button>
             </div>
           </div>
         </div>`,
@@ -6127,7 +6206,7 @@ create policy "room_update_policy"
         '현재 플랜 복제',
         `<div class="space-y-2">
           <p><strong>${escapeHtml(getActivePlan().name)}</strong>의 모든 일정을 어느 플랜으로 덮어써서 복제할까요?</p>
-          <select id="cloneTargetSelect" class="w-full px-3 py-2 rounded-xl border border-pastel-grayBorder bg-white">${opts}</select>
+          <select id="cloneTargetSelect" class="w-full px-3 py-2 rounded-xl border border-pastel-grayBorder bg-pastel-card">${opts}</select>
         </div>`,
         `<button type="button" onclick="closeModalById('utilityModal')" class="px-4 py-2 rounded-xl bg-pastel-grayBg text-xs font-semibold">취소</button>
          <button type="button" onclick="confirmClonePlan()" class="px-4 py-2 rounded-xl bg-pastel-pinkDeep text-white text-xs font-bold">복제하기</button>`
@@ -6164,9 +6243,9 @@ create policy "room_update_policy"
           <div>
             <strong>${escapeHtml(q.student)}</strong>
             <span class="ml-2 text-pastel-pinkText font-semibold">퀴즈 ${Number(q.done)}/${Number(q.total)} · 🔥${Number(q.streak)}일</span>
-            ${q.pending ? '<span class="ml-1 text-rose-600 font-bold">(미제출)</span>' : ''}
+            ${q.pending ? '<span class="ml-1 text-pastel-dangerText font-bold">(미제출)</span>' : ''}
           </div>
-          <button type="button" data-action="del-quiz" data-quiz-idx="${idx}" class="text-pastel-grayMuted hover:text-red-500">삭제</button>
+          <button type="button" data-action="del-quiz" data-quiz-idx="${idx}" class="text-pastel-grayMuted hover:text-pastel-danger">삭제</button>
         </div>`).join('');
     }
 
@@ -6223,11 +6302,11 @@ create policy "room_update_policy"
     function updateWallpaperButtons() {
       document.querySelectorAll('.wp-ratio-btn').forEach(btn => {
         const active = btn.dataset.val === wallpaperState.ratio;
-        btn.className = `wp-ratio-btn py-2 rounded-xl border font-bold ${active ? 'bg-pastel-pinkSoft border-pastel-pinkDeep text-pastel-pinkText' : 'bg-white border-pastel-grayBorder text-pastel-grayMuted'}`;
+        btn.className = `wp-ratio-btn py-2 rounded-xl border font-bold ${active ? 'bg-pastel-pinkSoft border-pastel-pinkDeep text-pastel-pinkText' : 'bg-pastel-card border-pastel-grayBorder text-pastel-grayMuted'}`;
       });
       document.querySelectorAll('.wp-theme-btn').forEach(btn => {
         const active = btn.dataset.val === wallpaperState.theme;
-        btn.className = `wp-theme-btn py-2 rounded-xl border font-bold ${active ? 'bg-pastel-pinkSoft border-pastel-pinkDeep text-pastel-pinkText' : 'bg-white border-pastel-grayBorder text-pastel-grayMuted'}`;
+        btn.className = `wp-theme-btn py-2 rounded-xl border font-bold ${active ? 'bg-pastel-pinkSoft border-pastel-pinkDeep text-pastel-pinkText' : 'bg-pastel-card border-pastel-grayBorder text-pastel-grayMuted'}`;
       });
     }
 
@@ -6239,8 +6318,16 @@ create policy "room_update_policy"
       canvas.height = H;
       const ctx = canvas.getContext('2d');
       const isMono = wallpaperState.theme === 'mono';
+      // 배경화면도 현재 테마의 CSS 변수 색을 그대로 사용 → 테마 변경 시 같이 바뀜
+      const rootCss = getComputedStyle(document.documentElement);
+      const cssRgb = (name, fallback) => { const v = (rootCss.getPropertyValue(name) || '').trim(); return v ? `rgb(${v})` : fallback; };
+      const themeBg = cssRgb('--c-bg', '#FAF8F5');
+      const themeCard = cssRgb('--c-card', '#FFFFFF');
+      const themeBorder = cssRgb('--c-border', '#EAE4DC');
+      const themeText = cssRgb('--c-text', '#4A3F35');
+      const themeMuted = cssRgb('--c-muted', '#8C8278');
 
-      ctx.fillStyle = isMono ? '#F8F9FA' : '#FAF8F5';
+      ctx.fillStyle = isMono ? '#F8F9FA' : themeBg;
       ctx.fillRect(0, 0, W, H);
 
       const topOffset = Math.max(Math.round(H * 0.06), Math.round(H * (wallpaperState.marginPct / 100)));
@@ -6249,13 +6336,13 @@ create policy "room_update_policy"
       const boxW = W - padX * 2;
       const boxH = H - topOffset - padBottom;
 
-      ctx.fillStyle = isMono ? '#374151' : '#4A3F35';
+      ctx.fillStyle = isMono ? '#374151' : themeText;
       ctx.font = `700 ${Math.round(W * 0.028)}px sans-serif`;
       ctx.textAlign = 'left';
       ctx.fillText(`${state.title} · ${getActivePlan().name}`, padX, topOffset - Math.round(H * 0.015));
 
-      ctx.fillStyle = '#FFFFFF';
-      ctx.strokeStyle = isMono ? '#D1D5DB' : '#D9CFC3';
+      ctx.fillStyle = isMono ? '#FFFFFF' : themeCard;
+      ctx.strokeStyle = isMono ? '#D1D5DB' : themeBorder;
       ctx.lineWidth = 3;
       drawRoundRect(ctx, padX, topOffset, boxW, boxH, 28);
       ctx.fill();
@@ -6269,11 +6356,11 @@ create policy "room_update_policy"
       ctx.font = `700 ${Math.round(W * 0.02)}px sans-serif`;
       ctx.textAlign = 'center';
       for (let d = 0; d < 7; d++) {
-        ctx.fillStyle = isMono ? '#4B5563' : '#4A3F35';
+        ctx.fillStyle = isMono ? '#4B5563' : themeText;
         ctx.fillText(DAYS[d], padX + timeColW + d * colW + colW / 2, topOffset + headH * 0.65);
       }
 
-      ctx.strokeStyle = '#F3F4F6';
+      ctx.strokeStyle = isMono ? '#E5E7EB' : themeBorder;
       ctx.lineWidth = 1.5;
       ctx.font = `500 ${Math.round(W * 0.015)}px sans-serif`;
       for (let h = START_HOUR; h <= END_HOUR; h++) {
@@ -6283,7 +6370,7 @@ create policy "room_update_policy"
         ctx.lineTo(padX + boxW, y);
         ctx.stroke();
         if (h < END_HOUR) {
-          ctx.fillStyle = '#9CA3AF';
+          ctx.fillStyle = isMono ? '#9CA3AF' : themeMuted;
           ctx.textAlign = 'right';
           ctx.fillText(`${pad2(h)}`, padX + timeColW - 10, y + hourH * 0.45);
         }
@@ -6700,7 +6787,7 @@ create policy "room_update_policy"
             <button type="button" onclick="applySharedSnapshot('plan')" class="w-full py-2.5 px-3 rounded-xl border border-pastel-pink bg-pastel-pinkSoft hover:bg-pastel-pink text-pastel-pinkText font-bold text-left">
               📑 플랜 B/C로 가져오기 (내 플랜 A 유지)
             </button>
-            <button type="button" onclick="applySharedSnapshot('overwrite')" class="w-full py-2.5 px-3 rounded-xl border border-pastel-grayBorder bg-white hover:bg-pastel-grayBg text-pastel-grayDark font-bold text-left">
+            <button type="button" onclick="applySharedSnapshot('overwrite')" class="w-full py-2.5 px-3 rounded-xl border border-pastel-grayBorder bg-pastel-card hover:bg-pastel-grayBg text-pastel-grayDark font-bold text-left">
               🔄 전체 덮어쓰기 (기존 데이터 자동 백업)
             </button>
           </div>
@@ -6756,10 +6843,10 @@ create policy "room_update_policy"
       const btnSb = document.getElementById('syncTabBtn-supabase');
       if (btnDrive && btnSb) {
         btnDrive.className = isDrive
-          ? 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-white text-pastel-pinkText shadow-sm'
+          ? 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-pastel-card text-pastel-pinkText shadow-sm'
           : 'flex-1 py-1.5 rounded-lg text-xs font-semibold text-pastel-grayMuted hover:text-pastel-grayDark';
         btnSb.className = !isDrive
-          ? 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-white text-pastel-pinkText shadow-sm'
+          ? 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-pastel-card text-pastel-pinkText shadow-sm'
           : 'flex-1 py-1.5 rounded-lg text-xs font-semibold text-pastel-grayMuted hover:text-pastel-grayDark';
       }
       if (isDrive) DriveSync.updateUI(); else SyncManager.updateUI();
@@ -6915,7 +7002,7 @@ create policy "room_update_policy"
                 <button type="button" onclick="finalizeCloudConnect('pull')" class="w-full py-2.5 px-3 rounded-xl border border-pastel-pink bg-pastel-pinkSoft hover:bg-pastel-pink text-pastel-pinkText font-bold text-left">
                   ☁️ 클라우드 시간표 불러오기 (내 로컬 자동 백업)
                 </button>
-                <button type="button" onclick="finalizeCloudConnect('push')" class="w-full py-2.5 px-3 rounded-xl border border-pastel-grayBorder bg-white hover:bg-pastel-grayBg text-pastel-grayDark font-bold text-left">
+                <button type="button" onclick="finalizeCloudConnect('push')" class="w-full py-2.5 px-3 rounded-xl border border-pastel-grayBorder bg-pastel-card hover:bg-pastel-grayBg text-pastel-grayDark font-bold text-left">
                   📤 내 현재 시간표로 클라우드 덮어쓰기
                 </button>
               </div>
